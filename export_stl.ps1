@@ -1,44 +1,47 @@
 <#
-  export_stl.ps1  –  exportiert alle Druckteile des Stecksystems (v6, parametrisch)
-  aus organizer.scad als STL in .\stl (jedes Teil in Drucklage) – 20 Druckteile,
-  davon die Bodenplatte (base_plate, 7 mm dick, unterste Platte, nur mit Taschen), die Platte
-  (plate, Netzteil-Fach und obere Schubladen-Ebenen, nur mit Löchern) und die Rack-Platte
-  (rack_plate, zweischichtig mit Waben- und Rillenschicht, 15 durchgehende schmale Rillen
-  von vorn nach hinten, mit Zapfen, zum Drucken gewendet).
-  Die drei Uhrenhalter (watch_galaxy, watch_withings, watch_xplora) stehen zum Drucken
-  aufrecht auf ihrem Rillen-Fuss (Rippen + Fussplatte, Druckhöhe 99,9 mm); die
-  Saeule nimmt das geschlossene Uhrenband auf, der Lade-Puck sitzt vorn in der U-Aufnahme.
+  export_stl.ps1  –  exports all print parts of the slot-together system (v6.6, parametric)
+  from organizer.scad as STL into .\stl (each part in print orientation) – 20 parts,
+  including the base plate (base_plate, 7 mm thick, bottom plate, pockets only), the plate
+  (plate, power-supply compartment and upper drawer levels, holes only) and the rack plate
+  (rack_plate, two layers with a honeycomb layer and a groove layer, 15 continuous narrow
+  grooves from left to right, with tenons, flipped for printing). The rack plate has
+  2 layers with honeycomb cells (two honeycomb rows between the groove columns) and
+  15 continuous grooves.
+  The three watch holders (watch_galaxy, watch_withings, watch_xplora) stand upright for
+  printing on their groove foot (3 ribs + foot plate 10 x 12 mm; slim 10 x 10 mm stem on the
+  right under the Ø50 mm round platform, offset 18 mm, platform tilted 45° with the display
+  facing the front, adapter pocket + cable slot).
 
-  Aufruf (im Projektordner):   pwsh -File .\export_stl.ps1
-  Einzelne Teile:              pwsh -File .\export_stl.ps1 -Parts fin,fin_rear
-  Massive Variante (ohne Waben): pwsh -File .\export_stl.ps1 -Solid
+  Usage (in the project folder):   pwsh -File .\export_stl.ps1
+  Single parts:                    pwsh -File .\export_stl.ps1 -Parts fin,fin_rear
+  Solid variant (without honeycomb): pwsh -File .\export_stl.ps1 -Solid
 
-  OpenSCAD muss im Suchpfad liegen (openscad) oder via -OpenScad angegeben werden.
+  OpenSCAD must be on the search path (openscad) or specified via -OpenScad.
 #>
 param(
   [string]$OpenScad = 'openscad',
   [string]$Scad     = (Join-Path $PSScriptRoot 'organizer.scad'),
   [string]$OutDir   = (Join-Path $PSScriptRoot 'stl'),
   [string[]]$Parts  = @('base_plate', 'plate', 'rack_plate', 'wall_back', 'wall_side', 'wall_side_r',
-                       'psu_wall_fb', 'psu_wall_side', 'psu_wall_cable',
+                       'psu_wall_front', 'psu_wall_back', 'psu_wall_side',
                        'fin', 'fin_rear',
                        'watch_galaxy', 'watch_withings', 'watch_xplora',
                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'roller'),
   [switch]$Solid
 )
 $ErrorActionPreference = 'Stop'
-# Per Komma übergebene Teileliste zulassen (-Parts a,b,c)
+# Allow a comma-separated parts list (-Parts a,b,c)
 $Parts = @($Parts | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
 
 foreach ($p in $Parts) {
   $out = Join-Path $OutDir "$p.stl"
   $t0  = Get-Date
-  # OpenSCAD 2026, Backend je Teil (geprueft mit stlcheck.ps1: geschlossen, konsistent verwindet):
-  # CGAL: saubere Netze fuer alle Teile ausser der Blende (Manifold hinterlaesst an den tangential
-  #       beruehrten Rundungsrohren der Fins, der Rack-Platte und der rechten Waende entartete Dreiecke).
-  # Manifold: nur die Blende (mit der CGAL-Version von OpenSCAD 2026 entstehen dort Null-Volumen-Schalen;
-  #       mit OpenSCAD 2021.01 war CGAL auch hier sauber).
+  # OpenSCAD 2026, backend per part (checked with stlcheck.ps1: closed, consistently wound):
+  # CGAL: clean meshes for all parts except the front panel (Manifold leaves degenerate triangles on the
+  #       tangentially touching filleted tubes of the fins, the rack plate and the right walls).
+  # Manifold: only the front panel (with CGAL from OpenSCAD 2026, zero-volume shells appear there;
+  #       with OpenSCAD 2021.01, CGAL was clean here too).
   $backend = if ($p -eq 'drawer_front') { 'Manifold' } else { 'CGAL' }
   $args = @('-o', $out, '--render', "--backend=$backend", '-D', ('part="{0}"' -f $p))
   if ($Solid) { $args += @('-D', 'wall_style="solid"') }
@@ -46,7 +49,9 @@ foreach ($p in $Parts) {
   $log = & $OpenScad @args 2>&1
   $err = $log | Select-String -Pattern '^\s*ERROR:|WARNING|Status:\s+(?!NoError)\S'
   if ($err) { Write-Host ($err -join "`n") }
+  $fatal = $log | Select-String -Pattern '^\s*ERROR:|Status:\s+(?!NoError)\S'
+  if ($fatal -or -not (Test-Path $out)) { throw "STL export failed for part '$p'" }
   $dt = [int]((Get-Date) - $t0).TotalSeconds
-  $sz = if (Test-Path $out) { [int]((Get-Item $out).Length / 1KB) } else { 0 }
+  $sz = [int]((Get-Item $out).Length / 1KB)
   Write-Host ("{0,-16} {1,5} s  {2,6} KB" -f $p, $dt, $sz)
 }

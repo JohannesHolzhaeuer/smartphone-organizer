@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Bestehenden Release-Tag neu bauen (leer lassen fuer normalen release-please-Lauf)'
+        description: 'Rebuild and overwrite assets for an existing release tag (leave empty for a normal release-please run)'
         required: false
         default: ''
 
@@ -22,6 +22,10 @@ jobs:
       tag_name: ${{ steps.release.outputs.tag_name }}
       version: ${{ steps.release.outputs.version }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: googleapis/release-please-action@v4
         id: release
         with:
@@ -37,94 +41,87 @@ jobs:
         with:
           ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
 
-      - name: OpenSCAD 2026 installieren
+      - name: Setup OpenSCAD 2026.11-RC1
+        uses: ./.github/actions/setup-openscad
+
+      - name: Run unit tests and enforce 100% coverage
         shell: pwsh
         run: |
-          $url = 'https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86-64.zip'
-          $zip = Join-Path $env:RUNNER_TEMP 'openscad.zip'
-          Invoke-WebRequest -Uri $url -OutFile $zip
-          $sha = ((Invoke-RestMethod "$url.sha256") -split '\s+')[0].ToLower()
-          $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $sha) { throw "OpenSCAD-Pruefsumme stimmt nicht: $got != $sha" }
-          $dir = Join-Path $env:RUNNER_TEMP 'openscad'
-          Expand-Archive -Path $zip -DestinationPath $dir
-          $exe = Get-ChildItem $dir -Recurse -Filter 'openscad.com' | Select-Object -First 1
-          if (-not $exe) { throw 'openscad.com nicht gefunden' }
-          # Windows-Runner haben keine GPU/kein OpenGL-Framebuffer: Mesa (llvmpipe) daneben legen
-          $mesaUrl = 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z'
-          $mesaZip = Join-Path $env:RUNNER_TEMP 'mesa3d.7z'
-          Invoke-WebRequest -Uri $mesaUrl -OutFile $mesaZip
-          $mesaSha = 'c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08'
-          if ((Get-FileHash $mesaZip -Algorithm SHA256).Hash.ToLower() -ne $mesaSha) { throw 'Mesa-Pruefsumme stimmt nicht' }
-          $mesaDir = Join-Path $env:RUNNER_TEMP 'mesa'
-          & 'C:\Program Files\7-Zip\7z.exe' x $mesaZip "-o$mesaDir" -y 'x64\opengl32.dll' 'x64\libgallium_wgl.dll' | Select-Object -Last 2
-          Copy-Item (Join-Path $mesaDir 'x64\opengl32.dll') $exe.DirectoryName -Force
-          Copy-Item (Join-Path $mesaDir 'x64\libgallium_wgl.dll') $exe.DirectoryName -Force
-          & $exe.FullName --version
-          "OPENSCAD=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          'GALLIUM_DRIVER=llvmpipe' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          New-Item -ItemType Directory -Force -Path ./tests/out | Out-Null
+          $log = './tests/out/test.log'
+          $res = & ./tests/run_tests.ps1 -OpenScad $env:OPENSCAD 2>&1
+          $testExit = $LASTEXITCODE
+          $res | ForEach-Object { Write-Host $_ }
+          $res | Set-Content -Path $log -Encoding utf8
+          & ./tests/coverage.ps1 -TestLog $log -MinCoverage 100
+          if ($LASTEXITCODE -ne 0) { throw 'Coverage gate failed' }
+          if ($testExit -ne 0) { throw 'Unit tests failed' }
 
-      - name: STLs exportieren
+      - name: Export STLs
         shell: pwsh
         run: |
           & ./export_stl.ps1 -OpenScad $env:OPENSCAD
+          if ($LASTEXITCODE -ne 0) { throw 'STL export failed' }
           $n = @(Get-ChildItem ./stl/*.stl).Count
-          if ($n -ne 20) { throw "Erwartet 20 STL-Dateien, gefunden: $n" }
+          if ($n -ne 20) { throw "Expected 20 STL files, found: $n" }
 
-      - name: STL-Netze pruefen
+      - name: Check STL meshes
         shell: pwsh
         run: |
           $paths = @(Get-ChildItem ./stl/*.stl | ForEach-Object { $_.FullName })
           $chk = & ./tests/stlcheck.ps1 @paths
           $chk | ForEach-Object { Write-Host $_ }
-          if ($chk | Select-String 'offen [1-9]|nicht-manigfalt [1-9]|\(invertiert\) [1-9]|Normale entgegengesetzt: [1-9]|entartet: [1-9]|Normale 0: [1-9]') {
-            throw 'STL-Netzpruefung fehlgeschlagen'
+          if ($chk | Select-String 'open [1-9]|non-manifold [1-9]|\(inverted\) [1-9]|normal reversed: [1-9]|degenerate: [1-9]|zero normal: [1-9]') {
+            throw 'STL mesh check failed'
           }
 
-      - name: Steckverbindungen pruefen
-        shell: pwsh
-        run: |
-          $res = & ./tests/run_tests.ps1 -OpenScad $env:OPENSCAD
-          $res | ForEach-Object { Write-Host $_ }
-          if ($res | Select-String 'FEHLER') { throw 'Stecktests fehlgeschlagen' }
-
-      - name: 3MF-Platten erzeugen
+      - name: Build 3MF plates and project file
         shell: pwsh
         run: |
           $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
           $ver = ($tag -replace '^v', '')
           $mm = (($ver -split '\.')[0..1] -join '.')
           & ./make_3mf.ps1 -Version $mm
+          if ($LASTEXITCODE -ne 0) { throw '3MF build failed' }
           $n = @(Get-ChildItem ./plates/*.3mf).Count
-          if ($n -ne 12) { throw "Erwartet 12 3MF-Dateien, gefunden: $n" }
+          if ($n -ne 12) { throw "Expected 12 3MF files, found: $n" }
+          $proj = Get-ChildItem ./plates -Filter "smartphone-organizer_v$mm.3mf"
+          if (-not $proj) { throw "Combined project file smartphone-organizer_v$mm.3mf missing" }
 
-      - name: 3MF-Platten pruefen
+      - name: Check 3MF plates (Bambu Studio diagnostics)
         shell: pwsh
         run: |
           $fail = $false
           Get-ChildItem ./plates/*.3mf | ForEach-Object {
             $res = & ./tests/bbscheck.ps1 -F32 $_.FullName
             $res | ForEach-Object { Write-Host $_ }
-            if ($res | Select-String 'ERGEBNIS: FLAG') { $fail = $true }
+            if ($res | Select-String 'RESULT: FLAG') { $fail = $true }
           }
-          if ($fail) { throw '3MF-Pruefung fehlgeschlagen' }
+          if ($fail) { throw '3MF check failed' }
 
-      - name: Bilder rendern
+      - name: Render README images
         shell: pwsh
         run: |
           & ./render_images.ps1 -OpenScad $env:OPENSCAD
+          if ($LASTEXITCODE -ne 0) { throw 'Image rendering failed' }
           $n = @(Get-ChildItem ./img/v6_*.png).Count
-          if ($n -lt 30) { throw "Zu wenige Bilder gerendert: $n" }
+          if ($n -lt 30) { throw "Too few images rendered: $n" }
 
-      - name: Release-Anhaenge packen und hochladen
+      - name: Check documentation against built assets
+        shell: pwsh
+        run: |
+          & ./tests/doccheck.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Documentation checks failed' }
+
+      - name: Pack and upload release assets (overwrite with newest build)
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
           New-Item -ItemType Directory -Force -Path release | Out-Null
-          Compress-Archive -Path stl/*    -DestinationPath "release/smartphone-organizer_${tag}_stl.zip"
-          Compress-Archive -Path plates/* -DestinationPath "release/smartphone-organizer_${tag}_plates.zip"
-          Compress-Archive -Path img/*    -DestinationPath "release/smartphone-organizer_${tag}_images.zip"
+          Compress-Archive -Path stl/*    -DestinationPath "release/smartphone-organizer_${tag}_stl.zip" -Force
+          Compress-Archive -Path plates/* -DestinationPath "release/smartphone-organizer_${tag}_plates.zip" -Force
+          Compress-Archive -Path img/*    -DestinationPath "release/smartphone-organizer_${tag}_images.zip" -Force
           $files = @(Get-ChildItem release/*.zip | ForEach-Object { $_.FullName })
           gh release upload $tag @files --clobber

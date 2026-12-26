@@ -1,60 +1,110 @@
 <#
-  run_tests.ps1  -  prueft die Steckverbindungen des Stecksystems (v6, Zapfen unten / Taschen oben)
+  run_tests.ps1  -  checks the snap-fit joints of the modular system (v6, tenons at the bottom / pockets at the top).
 
-  Jeder Test rendert die Schnittmenge zweier benachbarter Baugruppen mit OpenSCAD:
-  eine leere Schnittmenge ("LEER (ok)") heisst, die Teile kollidieren nicht.
-  Die engage_*-Tests messen, wie viel Zapfenvolumen in dem Teil darunter steckt (erwartet:
-  engage_base ca. 1,1 cm^3, engage_stack ca. 0,7 cm^3, engage_rack ca. 0,7 cm^3, engage_fin > 0);
-  drawer_pushed prueft den Anschlag (Blende an den Wandvorderkanten, ca. 3,8 cm^3);
-  drawer_stop die Auszugssperre (Fanglaschen an den Anschlagbloecken, erwartet > 0);
-  cable_wall prueft, dass die Kabel-Langloecher frei durch die Netzteil-Kabel-Wand gehen (leer);
-  pocket_closed prueft, dass die geschlossenen Taschen aller sechs Wandtypen an beiden Wandflaechen Material haben (ca. 0,1 cm^3);
-  fin_free prueft, dass Fin und Uhrenhalter auch ausserhalb des Standardrasters in die durchgehenden
-  Rillen passen (leer).
+  Each test renders the intersection of two adjacent assemblies with OpenSCAD:
+  an empty intersection ("EMPTY (ok)") means the parts do not collide.
+  The engage_* tests measure how much tenon volume is inside the part below (expected:
+  engage_base about 1.1 cm^3, engage_stack about 0.7 cm^3, engage_rack about 0.7 cm^3, engage_fin > 0);
+  drawer_pushed checks the stop (front panel against the wall front edges, about 3.8 cm^3);
+  drawer_stop checks the pull-out stop (catch tabs on the stop blocks, expected > 0);
+  cable_wall checks that the USB slots of the front wall and the C7 hole of the rear power-supply wall are clear (empty);
+  devices checks that the devices (including the wide ones overhanging front/back) do not hit the fins or
+  cable holders (empty);
+  pocket_closed checks that the closed pockets of all six wall types have material on both wall faces (about 0.1 cm^3);
+  rack_hex checks that every hex cell of the rack plate, including the two rows between each pair of groove
+  columns, is open (empty);
+  fin_free checks that a fin and a watch holder fit into the continuous grooves outside the standard grid (empty);
+  watch_* check the three watch holders (v6.6: display faces front, slim stem on the right under the
+  cantilevered platform): adapter and watch case fit (empty), feet sit in the rack plate (about 0.6 cm^3),
+  holders stand side by side in columns 0, 2 and 4 and collide with neither fins nor each other (empty).
 
-  Aufruf (im Projektordner):
+  Every test has a declared expectation (empty or solid); the run fails if any test misses its
+  expectation. A 100% coverage means all tests ran and passed.
+
+  Usage (in the project folder):
       pwsh -File .\tests\run_tests.ps1
       pwsh -File .\tests\run_tests.ps1 -OpenScad 'D:\...\OpenSCAD-2026.11-RC1-x86-64\openscad.com'   # OpenSCAD 2026 (Manifold)
-      pwsh -File .\tests\run_tests.ps1 -Tests stack,rack      # nur einzelne Tests
+      pwsh -File .\tests\run_tests.ps1 -Tests stack,rack      # only selected tests
       pwsh -File .\tests\run_tests.ps1 -Tests devices,fins -Variant 'n_slots=4,slot_4="tablet"' -Tag _v4
-          # Variante: zusaetzliche Modellparameter per -D (siehe organizer.scad)
-  Die Testliste und ihre Erklaerung stehen in .\tests\joint_test.scad.
-  Sonderpruefungen (eigene Skripte, Aufruf im Dateikopf):
-    mirror_check.scad  rechte Waende (Spiegelbild-Teile) starr montiert = modellierte Wand
-    skin_side.scad / stl_skin.scad  Waben-Haut liegt innen (Modell) bzw. in Drucklage auf dem Bett (STLs, wo moeglich)
+          # variant: additional model parameters via -D (see organizer.scad)
+  The test list and its explanations are in .\tests\joint_test.scad.
+  Special checks (separate scripts, see file headers):
+    mirror_check.scad  right walls (mirror-image parts) rigidly mounted = modeled wall
+    skin_side.scad / stl_skin.scad  honeycomb skin is inside (model) or on the print bed (STLs, where possible)
 #>
 param(
   [string]$OpenScad = 'openscad',
-  [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','fins','fin_free','engage_fin',
+  [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','rack_hex','fins','fin_free','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
                         'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side'),
-  # Variante: zusaetzliche -D-Setzungen (durch Komma getrennt), z. B. 'n_slots=4,slot_4="tablet",n_usb=4'
+  # Variant: additional -D assignments (comma separated), e.g. 'n_slots=4,slot_4="tablet",n_usb=4'
   [string]$Variant = '',
   [string]$Tag = ''
 )
 $ErrorActionPreference = 'Stop'
-# Per Komma übergebene Testliste zulassen (-Tests a,b,c)
-$Tests = @($Tests | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+# Allow comma-separated test lists (-Tests a,b,c)
+$Tests = @($Tests | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
 $varArgs = @()
 if ($Variant) { $varArgs = @($Variant -split ',' | ForEach-Object { '-D'; $_.Trim() }) }
 $here = $PSScriptRoot
 $outDir = Join-Path $here 'out'
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
+# Declared expectation per test: empty = no overlap, solid = positive engagement volume
+$expectEmpty = @('level1','corners','corners_open','stack','rack','rack_hex','fins','fin_free',
+                 'drawer','roller_parts','drawer_pulled','drawer_parts','two_levels',
+                 'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side')
+$expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop',
+                 'holder_pad','pocket_closed','watch_foot')
+$expectations = @{}
+foreach ($t in $expectEmpty) { $expectations[$t] = 'empty' }
+foreach ($t in $expectSolid) { $expectations[$t] = 'solid' }
+
 $jobs = foreach ($t in $Tests) {
-  Start-ThreadJob -ArgumentList $t, $OpenScad, $here, $outDir, $varArgs, $Tag -ScriptBlock {
-    param($t, $OpenScad, $here, $outDir, $varArgs, $Tag)
-    $out = Join-Path $outDir ("jt_{0}{1}.stl" -f $t, $Tag)
-    if (Test-Path $out) { Remove-Item $out -Force }
+  $expect = if ($expectations.ContainsKey($t)) { $expectations[$t] } else { 'unknown' }
+  Start-ThreadJob -ArgumentList $t, $expect, $OpenScad, $here, $outDir, $varArgs, $Tag -ScriptBlock {
+    param($t, $expect, $OpenScad, $here, $outDir, $varArgs, $Tag)
+    $out = Join-Path $outDir ("jt_{0}{1}_{2}.stl" -f $t, $Tag, $PID)
+    if (Test-Path $out) { Remove-Item $out -Force -ErrorAction SilentlyContinue }
     $t0 = Get-Date
     $log = & $OpenScad --render -o $out '-D' ('which="{0}"' -f $t) @varArgs (Join-Path $here 'joint_test.scad') 2>&1
     $empty = [bool]($log | Select-String 'Top level object is empty')
-    # OpenSCAD 2021: "ERROR:" / "Ignoring unknown"; ab 2026 zusaetzlich "Status: <Fehler>" (NoError = ok)
+    # OpenSCAD 2021: "ERROR:" / "Ignoring unknown"; 2026 additionally "Status: <error>" (NoError = ok)
     $err   = $log | Select-String '^\s*ERROR:|Ignoring unknown|Status:\s+(?!NoError)\S'
     $vol = if (Test-Path $out) { & (Join-Path $here 'measure_stl.ps1') -Path $out } else { '' }
-    $res = if ($err) { "FEHLER: $($err -join ' | ')" } elseif ($empty) { 'LEER (ok)' } else { $vol }
-    "{0,-14} {1,4} s  {2}" -f $t, [int]((Get-Date) - $t0).TotalSeconds, $res
+    $res = if ($err) { "ERROR: $($err -join ' | ')" } elseif ($empty) { 'EMPTY (ok)' } else { "$vol" }
+    $ok = $false
+    if (-not $err) {
+      $isEmpty = [bool]($res -match '^\s*(EMPTY|LEER)\b')
+      if ($expect -eq 'empty') {
+        $ok = $isEmpty
+      } elseif ($expect -eq 'solid') {
+        $m = [regex]::Match($res, '([0-9]+(?:[.,][0-9]+)?)\s*(cm\^3|mm\^3)')
+        if ($m.Success -and -not $isEmpty) {
+          $v = [double]::Parse($m.Groups[1].Value.Replace(',', '.'), [System.Globalization.CultureInfo]::InvariantCulture)
+          if ($m.Groups[2].Value -eq 'mm^3') { $v = $v / 1000.0 }
+          $ok = $v -gt 0.001
+        }
+      }
+    }
+    [pscustomobject]@{
+      Name = $t; Sec = [int]((Get-Date) - $t0).TotalSeconds; Ok = $ok; Expect = $expect
+      Result = $res
+    }
   }
 }
-$jobs | Receive-Job -Wait -AutoRemoveJob
+$results = @($jobs | Receive-Job -Wait -AutoRemoveJob)
+$passed = 0
+foreach ($r in $results) {
+  $status = if ($r.Ok) { 'PASS' } else { 'FAIL' }
+  if ($r.Ok) { $passed++ }
+  $note = if ($r.Ok -or $r.Expect -eq 'unknown') { '' } else { "  (expected $($r.Expect))" }
+  "{0,-16} {1,4} s  {2}  {3}{4}" -f $r.Name, $r.Sec, $status, $r.Result, $note
+}
+$total = $results.Count
+$pct = if ($total -gt 0) { 100.0 * $passed / $total } else { 0.0 }
+$summary = "COVERAGE: {0}/{1} tests passed ({2}%)" -f $passed, $total, $pct.ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+Write-Output $summary
+if ($passed -ne $total -or $total -eq 0) { exit 1 }
+exit 0
