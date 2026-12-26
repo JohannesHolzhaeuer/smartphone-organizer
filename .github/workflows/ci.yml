@@ -109,7 +109,7 @@ jobs:
           $mm = [regex]::Match((Get-Content ./make_3mf.ps1 -Raw), "\[string\]\`$Version\s*=\s*'([^']+)'").Groups[1].Value
           if (-not $mm) { throw 'make_3mf.ps1 default version not found' }
           & ./make_3mf.ps1 -Version $mm
-          if ($LASTEXITCODE -ne 0) { throw '3MF build failed' }
+          if (-not $?) { throw '3MF build failed' }
           $n = @(Get-ChildItem ./plates/*.3mf).Count
           if ($n -ne 12) { throw "Expected 12 3MF files, found: $n" }
           $proj = Get-ChildItem ./plates -Filter "smartphone-organizer_v$mm.3mf"

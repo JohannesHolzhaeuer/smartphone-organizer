@@ -82,7 +82,7 @@ jobs:
           $ver = ($tag -replace '^v', '')
           $mm = (($ver -split '\.')[0..1] -join '.')
           & ./make_3mf.ps1 -Version $mm
-          if ($LASTEXITCODE -ne 0) { throw '3MF build failed' }
+          if (-not $?) { throw '3MF build failed' }
           $n = @(Get-ChildItem ./plates/*.3mf).Count
           if ($n -ne 12) { throw "Expected 12 3MF files, found: $n" }
           $proj = Get-ChildItem ./plates -Filter "smartphone-organizer_v$mm.3mf"
