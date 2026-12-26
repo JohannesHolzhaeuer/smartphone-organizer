@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Rebuild and overwrite assets for an existing release tag (leave empty for a normal release-please run)'
+        description: 'Rebuild and overwrite assets for an existing draft release tag (leave empty for a normal release-please run; published releases are immutable)'
         required: false
         default: ''
 
@@ -113,15 +113,22 @@ jobs:
           & ./tests/doccheck.ps1
           if ($LASTEXITCODE -ne 0) { throw 'Documentation checks failed' }
 
-      - name: Pack and upload release assets (overwrite with newest build)
+      - name: Pack, upload to draft release, and publish (immutable-release safe)
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
+          $isDraft = gh release view $tag --json isDraft --jq '.isDraft'
+          if ($LASTEXITCODE -ne 0) { throw "Release $tag not found" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
           Compress-Archive -Path stl/*    -DestinationPath "release/smartphone-organizer_${tag}_stl.zip" -Force
           Compress-Archive -Path plates/* -DestinationPath "release/smartphone-organizer_${tag}_plates.zip" -Force
           Compress-Archive -Path img/*    -DestinationPath "release/smartphone-organizer_${tag}_images.zip" -Force
           $files = @(Get-ChildItem release/*.zip | ForEach-Object { $_.FullName })
           gh release upload $tag @files --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed (published releases are immutable; only draft releases can receive assets)' }
+          if ($isDraft -eq 'true') {
+            gh release edit $tag --draft=false --latest
+            if ($LASTEXITCODE -ne 0) { throw 'Publishing draft release failed' }
+          }
