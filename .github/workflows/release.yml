@@ -63,7 +63,7 @@ jobs:
           & ./export_stl.ps1 -OpenScad $env:OPENSCAD
           if ($LASTEXITCODE -ne 0) { throw 'STL export failed' }
           $n = @(Get-ChildItem ./stl/*.stl).Count
-          if ($n -ne 20) { throw "Expected 20 STL files, found: $n" }
+          if ($n -ne 23) { throw "Expected 23 STL files, found: $n" }
 
       - name: Check STL meshes
         shell: pwsh

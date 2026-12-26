@@ -19,10 +19,10 @@
                     underside, flipped for printing)
     plate_9.3mf    4 fins
     plate_10.3mf   3 fins (including the tall tablet fin)
-    plate_11.3mf   3 watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), upright,
-                    slim round Ø10 mm stem on the right under the Ø50 mm round platform,
-                    platform offset 18 mm and floating, tilted 45°, display facing the front,
-                    adapter pocket + cable slot
+    plate_11.3mf   3 watch holder bases (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi),
+                    upright, slim round Ø10 mm stem on the right under the Ø50 mm carrier
+                    disc, offset 18 mm and floating, tilted 45°, central pivot pin; plus
+                    3 rotating adapter trays, flat, with adapter pocket + cable slot
 
   Usage (in the project folder):   pwsh -File .\make_3mf.ps1
   Optional:                        pwsh -File .\make_3mf.ps1 -Open   (opens Bambu Studio directly)
@@ -96,10 +96,13 @@ $plates.Add(@{ name = 'Plate: Rack - Fins (Part 1)'; items = @(
 $plates.Add(@{ name = 'Plate: Rack - Fins (Part 2)'; items = @(
     @{ stl = 'fin'; label = 'Fin 5' }, @{ stl = 'fin'; label = 'Fin 6' },
     @{ stl = 'fin_rear'; label = 'Fin 7 (tablet, tall)' } ) })
-$plates.Add(@{ name = 'Plate: Rack - Watch holders'; items = @(
-    @{ stl = 'watch_galaxy'; label = 'Watch holder Galaxy Watch 7' },
-    @{ stl = 'watch_withings'; label = 'Watch holder Withings ScanWatch' },
-    @{ stl = 'watch_xplora'; label = 'Watch holder Xplora Kidzi' } ) })
+$plates.Add(@{ name = 'Plate: Rack - Watch holders'; grid = $true; items = @(
+    @{ stl = 'watch_galaxy_base'; label = 'Watch holder Galaxy Watch 7 base' },
+    @{ stl = 'watch_withings_base'; label = 'Watch holder Withings ScanWatch base' },
+    @{ stl = 'watch_xplora_base'; label = 'Watch holder Xplora Kidzi base' },
+    @{ stl = 'watch_galaxy_tray'; label = 'Adapter tray Galaxy Watch 7' },
+    @{ stl = 'watch_withings_tray'; label = 'Adapter tray Withings ScanWatch' },
+    @{ stl = 'watch_xplora_tray'; label = 'Adapter tray Xplora Kidzi' } ) })
 
 # ---------- Read ASCII STL, merge vertices ----------
 function Read-Stl([string]$path) {
@@ -138,7 +141,34 @@ function Get-Mesh([string]$name) {
 
 # ---------- Layout: stack the parts of a plate along Y, centered on the bed ----------
 # Returns the center of each part relative to the plate center (Cx, Cy).
-function Get-PlateLayout($items) {
+function Get-GridLayout($items) {
+  # Compact grid for small, roughly square parts: 3 columns on the default watch-holder plate.
+  $meshes = @(foreach ($it in $items) { Get-Mesh $it.stl })
+  $cols = [int][math]::Ceiling([math]::Sqrt($items.Count))
+  $rows = [int][math]::Ceiling($items.Count / $cols)
+  $w = @($meshes | ForEach-Object { $_.Hi[0] - $_.Lo[0] })
+  $h = @($meshes | ForEach-Object { $_.Hi[1] - $_.Lo[1] })
+  $cw = ($w | Measure-Object -Maximum).Maximum + $gap
+  $ch = ($h | Measure-Object -Maximum).Maximum + $gap
+  $gw = $cw * $cols - $gap
+  $gh = $ch * $rows - $gap
+  if ($gw -gt $bedSize -or $gh -gt $bedSize) {
+    throw "Plate too full for grid layout: $gw x $gh mm > $bedSize mm"
+  }
+  $res = [System.Collections.Generic.List[object]]::new()
+  for ($i = 0; $i -lt $items.Count; $i++) {
+    $col = $i % $cols
+    $row = [int][math]::Floor($i / $cols)
+    $cx = -$gw / 2 + $col * $cw + ($cw - $gap) / 2
+    $cy =  $gh / 2 - $row * $ch - ($ch - $gap) / 2
+    $res.Add([pscustomobject]@{ Stl = $items[$i].stl; Label = $items[$i].label; Cx = $cx; Cy = $cy })
+  }
+  return $res
+}
+
+function Get-PlateLayout($plate) {
+  $items = $plate.items
+  if ($plate.grid) { return (Get-GridLayout $items) }
   $sizes = foreach ($it in $items) { $m = Get-Mesh $it.stl; ($m.Hi[1] - $m.Lo[1]) }
   $total = ($sizes | Measure-Object -Sum).Sum
   $free  = $bedSize - $total
@@ -193,7 +223,7 @@ function Write-3mf([string]$path, $plateList) {
   $id = 0
   foreach ($pl in $plateList) {
     $inst = [System.Collections.Generic.List[object]]::new()   # objects of this plate
-    foreach ($it in (Get-PlateLayout $pl.items)) {
+    foreach ($it in (Get-PlateLayout $pl)) {
       $id++
       $meshId = 2 * $id - 1
       $objId  = 2 * $id
@@ -354,7 +384,7 @@ if (Test-Path $PlateDir) {
 }
 foreach ($pl in $plates) {
   $file = Join-Path $PlateDir ('plate_{0}.3mf' -f $pl.plateIndex)
-  $single = @(@{ name = $pl.name; items = $pl.items; plateIndex = 1 })
+  $single = @(@{ name = $pl.name; grid = $pl.grid; items = $pl.items; plateIndex = 1 })
   $placed = Write-3mf $file $single
   Write-Host ("Plate {0} created: {1}  ({2})" -f $pl.plateIndex, $file, $pl.name)
   foreach ($o in $placed) {
