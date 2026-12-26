@@ -47,6 +47,8 @@
 //   watch_turn     rotating adapter trays on their carrier pins at the four detent positions 0/90/180/270 degrees (lifted 0.05 mm): no overlap (empty)
 //   watch_detent   detent nubs between the 90-degree positions (trays rotated 45 degrees, not lifted): nubs sit in the tray underside (expected approx. 21 mm^3, about 7 mm^3 per holder)
 //   watch_ride     detent nubs between the 90-degree positions (trays rotated 45 degrees, lifted by watch_detent_h = 0.5 mm): nubs are clear of the tray underside (empty; tray slides over the nub tops)
+//   watch_snap     snap retention: trays lifted 1.2 mm (above the 0.5 mm detent lift, below the 2.0 mm release lift): the barbs of the four flexible snap-pin fingers sit behind the narrow socket lip in the tray and hold the tray axially (expected approx. 2.0 mm^3, about 0.7 mm^3 per holder)
+//   watch_release  trays lifted by the pin height watch_pin_h = 2.0 mm: the socket lip clears the snap pin, so the tray can be removed intentionally (empty)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -194,7 +196,7 @@ else if (which == "watch_side_by_side") union() {
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[0]), 0]) rotate([0, 0, -90]) watch(1); translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); }
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); translate([watch_row_x(n_slots), watch_col_y(watch_slots[2]), 0]) rotate([0, 0, -90]) watch(3); }
 }
-// Rotating adapter trays on their base pivot pins at the four detent positions 0/90/180/270 degrees
+// Rotating adapter trays on their base snap pins at the four detent positions 0/90/180/270 degrees
 // (lifted 0.05 mm off the carrier face; nubs sit in the matching dimples)
 else if (which == "watch_turn") union() {
   for (i = [1 : 3], a = [0 : 90 : 270])
@@ -222,6 +224,27 @@ else if (which == "watch_ride") union() {
     intersection() {
       watch_base(i);
       watch_head_frame(i) translate([0, 0, watch_detent_h]) rotate([0, 0, 45]) watch_tray_head(i);
+    }
+}
+// Snap retention: trays lifted 1.2 mm (above the 0.5 mm detent lift, below the 2.0 mm release lift).
+// The barbs of the four flexible snap-pin fingers (watch_snap_engage = 0.25 mm undercut) sit in the
+// narrow socket lip / 45-degree cone of the tray and hold it axially: without bending the fingers
+// inward the tray cannot be lifted past the barbs (expected approx. 2.0 mm^3 for all three holders,
+// about 0.7 mm^3 each)
+else if (which == "watch_snap") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_base(i);
+      watch_head_frame(i) translate([0, 0, 1.2]) watch_tray_head(i);
+    }
+}
+// Trays lifted by the pin height watch_pin_h = 2.0 mm: the socket lip clears the snap pin, so the
+// tray can be removed intentionally (empty)
+else if (which == "watch_release") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_base(i);
+      watch_head_frame(i) translate([0, 0, watch_pin_h]) watch_tray_head(i);
     }
 }
 else echo(str("Unknown test: ", which));

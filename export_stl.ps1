@@ -10,7 +10,7 @@
   Each watch holder consists of two parts: a base (watch_*_base) and a rotating adapter tray
   (watch_*_tray). The bases stand upright on their groove foot (3 ribs + foot plate 10 x 12 mm;
   slim round Ø10 mm stem on the right under the Ø50 mm carrier disc, offset 18 mm, tilted 45°
-  with the display facing the front, central pivot pin); the trays lie flat for printing and carry
+  with the display facing the front, central snap pin with four spring fingers); the trays lie flat for printing and carry
   the adapter pocket + cable slot.
 
   Usage (in the project folder):   pwsh -File .\export_stl.ps1
