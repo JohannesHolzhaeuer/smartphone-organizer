@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.4](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.3...v6.6.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** publish releases as drafts before uploading assets ([#18](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/18)) ([00586a6](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/00586a698c093ada77866298dfc77d3925d652aa))
+
 ## [6.6.3](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.2...v6.6.3) (2026-12-26)
 
 
