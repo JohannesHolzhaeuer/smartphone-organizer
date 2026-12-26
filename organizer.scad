@@ -131,10 +131,18 @@
    standard fins are identical (fin), only the fin behind a tablet slot
    is taller (fin_rear, fin_h_tab).
 
-   Watch holders (watch_galaxy / watch_withings / watch_xplora): one
+   Watch holders (watch_galaxy_base / watch_galaxy_tray, watch_withings_base /
+   watch_withings_tray, watch_xplora_base / watch_xplora_tray): one
    holder each for Galaxy Watch 7 BT (round charging adapter Samsung EP-OR900),
    Withings ScanWatch (round charging puck) and Xplora Kidzi (magnetic pogo
-   charging cable). The geometry corresponds to v6.3.0 and is rotated by
+   charging cable). Each holder consists of two printed parts: a base with the
+   groove foot, slim round Ø10 mm stem and a fixed carrier disc, and a round
+   adapter tray that rotates freely on the base around the platform normal
+   (central pivot pin + matching socket). The tray carries the adapter pocket
+   and open cable slot, so the watch/charging adapter can be turned in the
+   inclined platform plane without changing the tilt: Galaxy at 0 degrees,
+   ScanWatch and Kidzi rotated 90 degrees by default so the watch bands lie top
+   and bottom. The geometry corresponds to v6.3.0 and is rotated by
    90 degrees with the lid: each holder has ONE foot in the groove grid (one
    column with three continuous narrow ribs, like a fin foot) and
    plugs into one of the five columns; the three holders stand side by side in
@@ -146,10 +154,11 @@
    because the stem diameter equals the foot width. The cantilevered Ø50 mm
    platform floats almost freely above the deck and is tilted by watch_tilt =
    45 degrees so the display faces the front (tilted 45° up); the watch rests with its back
-   on the charging adapter in a pocket of the platform (adapter stands watch_proud mm
+   on the charging adapter in a pocket of the rotating tray (adapter stands watch_proud mm
    proud, the charging cable exits through an open cable slot with
-   clamp); the foot still has 3 ribs in the grooves. It is printed upright on the foot
-   (foot plate 10 x 12 mm) - no supports. Around the
+   clamp); the foot still has 3 ribs in the grooves. The base is printed upright
+   on the foot (foot plate 10 x 12 mm), the tray flat with its underside on the
+   print bed - no supports. Around the
    holder row two slots on the left and two on the right must remain empty
    (slot = "none"); example: n_slots = 8, watch_row = 9.
 
@@ -159,7 +168,7 @@
 
 /* [Output] */
 // Part to print. "Assembly" shows everything (preview only); to print, choose a part and download it as STL.
-part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy:Watch holder Galaxy Watch 7 (charging adapter EP-OR900), watch_withings:Watch holder Withings ScanWatch (charging puck), watch_xplora:Watch holder Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
+part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_base:Watch holder base Galaxy Watch 7 (stem + carrier), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_base:Watch holder base Withings ScanWatch (stem + carrier), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_base:Watch holder base Xplora Kidzi (stem + carrier), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
 // Show devices in assembly
 show_devices = true;
 
@@ -545,19 +554,23 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // fin-row direction (x) is freely selectable along the continuous grooves, as with the fins.
 // At the top each holder carries a round platform (watch_plat_d) tilted by watch_tilt = 45 degrees;
 // because of the lid rotation its upper face points to the front (tilted 45° up): the display faces the front
-// and is tilted 45° up, so it can be read while charging. The pocket holds the standard charging adapter;
-// it is inserted from above and stays in the holder, the watch is placed flat on it (back
-// on the adapter). The pocket is slightly shallower than the adapter (depth = adapter height -
-// watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
-// exits on the local back side (+y, in the installed position tilted up/back) through an
-// open cable slot; in the outer ring the slot is narrowed to watch_cable - 0.1 mm
-// (press in the cable, it clamps the adapter firmly).
-// Shape of the holders: printed part = installed position. Foot: three ribs (2 x 2.9 mm, 12 mm long in y)
-// in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck; a slim round Ø10 mm stem sits on the right side
-// under the platform (offset watch_stem_off = 18 mm), with no flare because the stem diameter equals the foot width
-// (watch_flare_h = 0 at a 10-mm stem). The cantilevered platform (Ø 50 mm) floats almost freely above the deck:
-// the platform is a 45-degree inclined disc whose underside lies in a 45-degree plane (printable without supports),
-// and the stem ends just below that plane outside the platform outline, reaching watch_overlap into the disc
+// and is tilted 45° up, so it can be read while charging. The platform is split into a fixed carrier
+// disc (fused to the stem) and a separate rotating adapter tray: a central round pivot pin on the
+// carrier engages a matching socket in the tray underside, so the tray can be turned freely in the
+// inclined platform plane around its normal while the tilt stays forward/up. The tray holds the pocket
+// for the standard charging adapter; it is inserted from above and stays in the tray, the watch is placed
+// flat on it (back on the adapter). The pocket is slightly shallower than the adapter (depth = adapter
+// height - watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
+// exits through an open cable slot; in the outer ring the slot is narrowed to watch_cable - 0.1 mm
+// (press in the cable, it clamps the adapter firmly). Preview orientation: Galaxy 0 degrees,
+// ScanWatch and Kidzi rotated 90 degrees so the watch bands lie top and bottom.
+// Shape of the holders: base printed upright on the foot, tray printed flat. Foot: three ribs
+// (2 x 2.9 mm, 12 mm long in x) in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck;
+// a slim round Ø10 mm stem sits on the right side under the platform (offset watch_stem_off = 18 mm),
+// with no flare because the stem diameter equals the foot width (watch_flare_h = 0 at a 10-mm stem).
+// The cantilevered platform (Ø 50 mm) floats almost freely above the deck: the platform is a 45-degree
+// inclined disc whose underside lies in a 45-degree plane (printable without supports), and the stem
+// ends just below that plane outside the platform outline, reaching watch_overlap into the carrier
 // only inside the round platform so that it never protrudes beyond the platform edge.
 watch_plat_d  = 50;             // diameter of the round watch platform (Ø 35 Withings puck + 7.5 mm rim)
 watch_plat_r  = watch_plat_d / 2;
@@ -571,7 +584,13 @@ watch_overlap = 0.4;            // how deep the stem reaches into the inclined d
 watch_stem_inset = 0.2;         // stem overlap stays this far inside the platform outline (avoids coincident faces)
 watch_stem_clear = 0.05;        // stem ends this far below the inclined underside outside the overlap (no coplanar contact)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
-watch_deck    = 2.5;            // material under the adapter pocket (pocket bottom)
+watch_deck    = 3.0;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
+watch_turn_base = 1.5;          // thickness of the fixed carrier disc fused to the stem (lower part of the platform)
+watch_tray_floor = watch_deck - watch_turn_base;   // material under the adapter pocket in the rotating tray
+watch_pivot_d = 6.0;            // diameter of the central pivot pin on the carrier / socket in the tray
+watch_pivot_r = watch_pivot_d / 2;
+watch_pivot_fit = 0.15;         // radial clearance and axial top clearance of the pivot (tray turns freely)
+watch_pin_h   = 1.0;            // how far the pivot pin reaches up into the tray socket
 watch_edge_r  = 1.5;            // rounding of the upper outer edge of the platform (only with round_edges)
 watch_chan_w  = watch_cable + 2.0;           // wide cable slot from the adapter pocket
 watch_neck_w  = watch_cable - 0.1;           // clamp in the outer ring (cable snaps in from above)
@@ -582,7 +601,8 @@ watch_slots   = [0, 2, 4];      // columns of the fin row (depth direction y): 1
 // Standard charging adapter: [shape (0 = round, 1 = rounded rectangle), width x, depth y, height, corner radius]
 // 1 = Galaxy Watch 7 BT: Samsung EP-OR900, round puck Ø 29.3 x 6.8 mm (watch Ø 44.4 x 9.7 or Ø 40.4 x 9.7 mm)
 // 2 = Withings ScanWatch: round charging puck Ø 35 x 9.5 mm (watch Ø 42 x 13.7 or Ø 38.4 x 13.2 mm)
-// 3 = Xplora Kidzi: magnetic pogo connector, approx. 10 x 20 x 4.5 mm, cable +y (watch 48 x 41 x 14 mm).
+// 3 = Xplora Kidzi: magnetic pogo connector, approx. 10 x 20 x 4.5 mm, cable +y; watch bands are
+//     perpendicular to the cable direction (watch 48 x 41 x 14 mm, bands along tray x).
 //     The connector dimensions are not public; the pocket is generous (10.4 x 20.4 mm) and
 //     the cable is clamped in the slot. Larger connectors: adjust the values in watch_adapter.
 function watch_adapter(i) =
@@ -593,7 +613,8 @@ function watch_adapter(i) =
 function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
 function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
 function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;            // depth of the adapter pocket from the platform top (adapter stands watch_proud proud)
-function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // thickness of the platform (with pocket bottom)
+function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // thickness of the platform (tray + fixed carrier disc)
+function watch_tray_t(i)       = watch_plat_t(i) - watch_turn_base;            // thickness of the rotating adapter tray
 // Platform centre (pivot of the tilt) in part coordinates; foot bottom edge = 0, deck top = fin_foot_h.
 // watch_h is the height of the platform centre above the deck top (installed position).
 function watch_top_z()         = fin_foot_h + watch_h;                         // platform top (centre) in the rotated head = pivot
@@ -602,12 +623,16 @@ function watch_floor_l(i)      = -watch_depth(i);                              /
 // (preview/default position; in the grid the grooves are continuous, x is freely selectable)
 function watch_col_y(k) = fin_y0 + fin_tab_x(k) + fin_tab_l / 2;
 function watch_row_x(i) = fx(i) + fin_foot_d / 2;
-// Watch case (for preview/tests only): [width x, depth y, thickness]
+// Watch case (for preview/tests only): [width x, depth y, thickness].
+// Bands run perpendicular to the cable slot (+y): for the rectangular Kidzi along tray x.
 function watch_case_dims(i) =
   i == 1 ? [44.4, 44.4, 9.7] :
   i == 2 ? [42.0, 42.0, 13.7] :
-  i == 3 ? [41.0, 48.0, 14.0] :
+  i == 3 ? [48.0, 41.0, 14.0] :
            [0, 0, 0];
+// Preview/assembly orientation of the rotating trays: ScanWatch and Kidzi rotated 90 degrees
+// so the watch bands lie top and bottom and the cable slot exits to the right (head +x).
+function watch_tray_angle(i) = i == 1 ? 0 : -90;
 
 // 2D outline of an adapter/pocket (centre at origin): round or rounded rectangle
 module watch_shape_2d(w, d, r, round_shape) {
@@ -615,10 +640,14 @@ module watch_shape_2d(w, d, r, round_shape) {
   else translate([-w / 2, -d / 2]) polygon(rrect(w, d, r, 0, 8));
 }
 // Head coordinates: platform top = z 0, +z = display normal (in the installed position forward/up),
-// +y = direction of the cable slot. The head modules are tilted with watch_head_frame(i):
+// +y = direction of the cable slot in tray coordinates. The head modules are tilted with watch_head_frame(i):
 // display faces the front (installed position), the stem sits to the right of the platform centre.
 module watch_head_frame(i) {
   translate([0, -watch_stem_off, watch_top_z()]) rotate([0, 0, 90]) rotate([watch_tilt, 0, 0]) children();
+}
+// Frame of the rotating tray: same tilt, plus the freely selectable rotation around the platform normal
+module watch_tray_frame(i, rot) {
+  watch_head_frame(i) rotate([0, 0, rot]) children();
 }
 module watch_pocket_cut(i) {
   a  = watch_adapter(i);
@@ -643,12 +672,26 @@ function watch_profile(R, z0, z1, er, n = 6) =
   concat([[0, z0], [R, z0]],
          m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
          [[0, z1]]);
-module watch_head(i) {
-  er = round_edges ? min(watch_edge_r, watch_plat_t(i) / 2) : 0;
+// Fixed carrier disc fused to the stem with the central pivot pin (the tray rotates on it)
+module watch_base_head(i) {
+  tt = watch_tray_t(i);
+  union() {
+    rotate_extrude($fn = 64) polygon([[0, -watch_plat_t(i)], [watch_plat_r, -watch_plat_t(i)],
+                                     [watch_plat_r, -tt], [0, -tt]]);
+    translate([0, 0, -tt - 0.2])
+      cylinder(r = watch_pivot_r, h = watch_pin_h + 0.2, $fn = 32);
+  }
+}
+// Rotating adapter tray: pocket and cable slot; central socket in the underside for the pivot pin
+module watch_tray_head(i) {
+  tt = watch_tray_t(i);
+  er = round_edges ? min(watch_edge_r, tt / 2) : 0;
   difference() {
-    rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, -watch_plat_t(i), 0, er));
+    rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, -tt, 0, er));
     watch_pocket_cut(i);
     watch_chan_cut(i);
+    translate([0, 0, -tt - 1])
+      cylinder(r = watch_pivot_r + watch_pivot_fit, h = watch_pin_h + watch_pivot_fit + 1, $fn = 32);
   }
 }
 // Foot (ribs + foot plate), 45-degree flare and stem. The stem ends just below the inclined
@@ -683,23 +726,44 @@ module watch_post(i) {
     }
   }
 }
-// Watch holder i in print orientation = installed position (foot ribs at the bottom on the print bed, inclined platform on top)
-module watch(i) {
+// Watch holder base in print orientation = installed position (foot ribs at the bottom on the print bed,
+// slim stem and tilted carrier disc with pivot pin on top)
+module watch_base(i) {
   union() {
     watch_post(i);
-    watch_head_frame(i) watch_head(i);
+    watch_head_frame(i) watch_base_head(i);
+  }
+}
+// Rotating adapter tray in installed coordinates, rotated by rot degrees around the platform normal
+module watch_tray(i, rot = 0) {
+  watch_tray_frame(i, rot) watch_tray_head(i);
+}
+// Rotating adapter tray in print orientation: flat, underside on the print bed, pocket/slot opening upward
+module watch_tray_p(i) {
+  translate([0, 0, watch_tray_t(i)]) watch_tray_head(i);
+}
+// Complete watch holder i (base + rotating tray), foot ribs at the bottom on the print bed;
+// without rot the preview orientation watch_tray_angle(i) is used.
+module watch(i, rot = undef) {
+  r = is_undef(rot) ? watch_tray_angle(i) : rot;
+  union() {
+    watch_base(i);
+    watch_tray(i, r);
   }
 }
 // Charging adapter and watch (for preview/tests only, holder coordinates): adapter stands on the pocket bottom,
-// watch lies flat on the adapter (back watch_proud above the platform, display facing front/up).
-module watch_adapter_demo(i) {
+// watch lies flat on the adapter (back watch_proud above the platform, display facing front/up);
+// they turn with the tray (rot; default preview orientation watch_tray_angle(i)).
+module watch_adapter_demo(i, rot = undef) {
+  r = is_undef(rot) ? watch_tray_angle(i) : rot;
   a = watch_adapter(i);
-  watch_head_frame(i) translate([0, 0, watch_floor_l(i)])
+  watch_tray_frame(i, r) translate([0, 0, watch_floor_l(i)])
     linear_extrude(a[3]) watch_shape_2d(a[1], a[2], a[4], a[0] == 0);
 }
-module watch_case_demo(i) {
+module watch_case_demo(i, rot = undef) {
+  r = is_undef(rot) ? watch_tray_angle(i) : rot;
   d = watch_case_dims(i);
-  watch_head_frame(i) translate([0, 0, watch_proud])
+  watch_tray_frame(i, r) translate([0, 0, watch_proud])
     if (i == 1 || i == 2) cylinder(d = d[0], h = d[2], $fn = 48);
     else linear_extrude(d[2]) translate([-d[0] / 2, -d[1] / 2]) polygon(rrect(d[0], d[1], 8, 0, 8));
 }
@@ -1753,9 +1817,12 @@ module layout() {
   }
   color("#c3cad1") {                                                       // watch holders (to the right of the drawer)
     wd = 2 * watch_plat_r * cos(watch_tilt) + watch_plat_t(2) * sin(watch_tilt);   // plan depth of the inclined platform
-    for (m = [0 : len(watch_slots) - 1])
-      translate([xc + body_w + g + watch_plat_r,
-                 base_d + g + wd / 2 + m * (wd + g), 0]) watch(m + 1);
+    for (m = [0 : len(watch_slots) - 1]) {
+      color("#c3cad1") translate([xc + body_w + g + watch_plat_r,
+                 base_d + g + wd / 2 + m * (wd + g), 0]) watch_base(m + 1);
+      color("#e2e7ec") translate([xc + body_w + g + 3 * watch_plat_r + g,
+                 base_d + g + wd / 2 + m * (wd + g), 0]) watch_tray_p(m + 1);
+    }
   }
 }
 
@@ -1792,7 +1859,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
          ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Watch holders (optional, 1 each): watch_galaxy, watch_withings, watch_xplora - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, adapter pocket + cable slot",
+echo(str("Watch holders (optional, 1 each): watch_galaxy_base + watch_galaxy_tray, watch_withings_base + watch_withings_tray, watch_xplora_base + watch_xplora_tray - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, rotating adapter tray (Ø", watch_pivot_d, " mm pivot) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
@@ -1809,9 +1876,12 @@ module output() {
   else if (part == "psu_wall_side") color("#c3cad1") psu_wall_side_p();
   else if (part == "fin")          color("#c3cad1") fin_p();
   else if (part == "fin_rear")     color("#c3cad1") fin_rear_p();
-  else if (part == "watch_galaxy") color("#c3cad1") watch(1);
-  else if (part == "watch_withings") color("#c3cad1") watch(2);
-  else if (part == "watch_xplora") color("#c3cad1") watch(3);
+  else if (part == "watch_galaxy_base") color("#c3cad1") watch_base(1);
+  else if (part == "watch_galaxy_tray") color("#c3cad1") watch_tray_p(1);
+  else if (part == "watch_withings_base") color("#c3cad1") watch_base(2);
+  else if (part == "watch_withings_tray") color("#c3cad1") watch_tray_p(2);
+  else if (part == "watch_xplora_base") color("#c3cad1") watch_base(3);
+  else if (part == "watch_xplora_tray") color("#c3cad1") watch_tray_p(3);
   else if (part == "drawer_front") color("#b9c0c7") drawer_front_p();
   else if (part == "drawer_bottom") color("#b9c0c7") drawer_bottom_p();
   else if (part == "drawer_side")  color("#b9c0c7") drawer_side_p();

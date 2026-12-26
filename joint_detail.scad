@@ -11,8 +11,8 @@
 //   which = "stop"        : pull-out stop - catch tab on the bottom in front of the stop block of the box wall
 //   which = "holder"      : cable holder at the front on the fin top edges (opening facing up) with demo cables, overview
 //   which = "holder_close": cable holder at the front fin end with demo cable (close-up)
-//   which = "watches"     : the three watch holders side by side in depth direction (columns 0, 2, 4; v6.6 geometry: foot with 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform with 18 mm offset and the platform floating above the deck, display facing forward, adapter pocket + cable slot; round platform tilted 45 degrees) with charging adapters and watches
-//   which = "watch_rack"  : the three watch holders in the rightmost fin row of the rack plate (v6.6 geometry: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform, platform floating above the deck, foot with 3 ribs, adapter pocket + cable slot), with adapters and watches
+//   which = "watches"     : the three watch holders side by side in depth direction (columns 0, 2, 4; v6.6 geometry: base with foot of 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm carrier disc with 18 mm offset and the platform floating above the deck, display facing forward, central pivot pin; separate rotating adapter tray, lighter colour, with adapter pocket + cable slot; round platform tilted 45 degrees; Galaxy at 0°, ScanWatch and Kidzi at -90°) with charging adapters and watches
+//   which = "watch_rack"  : the three watch holders (bases + rotating trays) in the rightmost fin row of the rack plate (v6.6 geometry: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm carrier disc, platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot), with adapters and watches
 // Note: the cross-section images (intersection with a thin cut cube per part) are rendered in
 // preview mode (without --render): only there does OpenSCAD colour each part in its colour,
 // also inside cuts (in render mode the colour is lost).
@@ -276,22 +276,24 @@ else if (which == "section_drawer") {
   }
 }
 // Watch holders: three holders side by side (columns 0, 2, 4) with charging adapters and watches (preview)
-// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs, adapter pocket + cable slot
+// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
 else if (which == "watches") {
   for (m = [0 : len(watch_slots) - 1])
     translate([watch_row_x(n_slots), watch_col_y(watch_slots[m]), 0]) rotate([0, 0, -90]) {
-      color("#c3cad1") watch(m + 1);
+      color("#c3cad1") watch_base(m + 1);
+      color("#e2e7ec") watch_tray(m + 1, watch_tray_angle(m + 1));
       color("#30343a") watch_adapter_demo(m + 1);
       color("#3d4450") watch_case_demo(m + 1);
     }
 }
 // Watch holders in the rearmost fin row of the rack plate (preview)
-// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs, adapter pocket + cable slot
+// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
 else if (which == "watch_rack") {
   color("#d3d9de") translate([0, 0, rack_z()]) rack_plate();
-  color("#c3cad1") watch_row_at(rack_parts_z(rack_z()), n_slots);
   for (m = [0 : len(watch_slots) - 1])
     translate([watch_row_x(n_slots), watch_col_y(watch_slots[m]), rack_parts_z(rack_z())]) rotate([0, 0, -90]) {
+      color("#c3cad1") watch_base(m + 1);
+      color("#e2e7ec") watch_tray(m + 1, watch_tray_angle(m + 1));
       color("#30343a") watch_adapter_demo(m + 1);
       color("#3d4450") watch_case_demo(m + 1);
     }

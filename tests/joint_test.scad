@@ -38,12 +38,13 @@
 //   pocket_closed  closed pockets of all six wall types (drawer box back/left/right,
 //                  power supply front (USB), side, back (C7)): on the outer and inner surface there is
 //                  material in the pocket area of every wall (expected approx. 0.10 cm^3; empty would be an open slot)
-//   watch_fit      charging adapter (Galaxy EP-OR900, Withings puck, Xplora Pogo) lifted 0.05 mm in the watch holders (empty)
-//   watch_cases    watch cases on the adapters against the watch holders (empty)
-//   watch_rack     three watch holders in one fin row against the rack plate (v6.6: display facing forward, slim round Ø10 mm stem on the right, platform floating above the deck; empty)
-//   watch_foot     foot ribs of the three watch holders in the groove layer of the rack plate (expected approx. 0.6 cm^3)
-//   watch_fins     the three watch holders (v6.6: foot with 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform offset 18 mm, platform floating above the deck, round platform tilted 45 degrees, display facing forward, adapter pocket + cable slot) against all other fins (also the tall one behind a tablet compartment; empty)
+//   watch_fit      charging adapter (Galaxy EP-OR900, Withings puck, Xplora Pogo) lifted 0.05 mm in the rotating trays (empty)
+//   watch_cases    watch cases on the adapters against the rotating trays (empty)
+//   watch_rack     three watch holders (base + rotating tray) in one fin row against the rack plate (display facing forward, slim round Ø10 mm stem on the right, platform floating above the deck; empty)
+//   watch_foot     foot ribs of the three watch holder bases in the groove layer of the rack plate (expected approx. 0.6 cm^3)
+//   watch_fins     the three watch holders (foot with 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm carrier/tray platform offset 18 mm, platform floating above the deck, round platform tilted 45 degrees, display facing forward, rotating adapter tray with pocket + cable slot) against all other fins (also the tall one behind a tablet compartment; empty)
 //   watch_side_by_side  three watch holders side by side in columns 0, 2, 4 (depth direction): no overlap (empty)
+//   watch_turn     rotating adapter trays on their carrier pins at 0/90/180/270 degrees (lifted 0.05 mm): no overlap (empty)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -165,8 +166,8 @@ else if (which == "holder_cable") union() {
 else if (which == "holder_pad") intersection() { fin(fin_h, ring = false); fin_ring_body(fin_h); }
 // Devices (incl. case, leaning) against the fins incl. cable holder (empty)
 else if (which == "devices") intersection() { devices(rack_top(rack_z()) + fin_flange_t + fin_overlap); rack_fins(rack_z()); }
-// Watch holders: adapter and watch case sit in/on the holder, feet in the plate, three holders side by side
-// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs, adapter pocket + cable slot
+// Watch holders: adapter and watch case sit in/on the rotating tray, feet in the plate, three holders side by side
+// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot
 else if (which == "watch_fit") union() {
   for (i = [1 : 3]) intersection() { watch(i); translate([0, 0, 0.05]) watch_adapter_demo(i); }
 }
@@ -190,5 +191,13 @@ else if (which == "watch_foot") intersection() {
 else if (which == "watch_side_by_side") union() {
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[0]), 0]) rotate([0, 0, -90]) watch(1); translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); }
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); translate([watch_row_x(n_slots), watch_col_y(watch_slots[2]), 0]) rotate([0, 0, -90]) watch(3); }
+}
+// Rotating adapter trays on their base pivot pins at 0/90/180/270 degrees (lifted 0.05 mm off the carrier face)
+else if (which == "watch_turn") union() {
+  for (i = [1 : 3], a = [0 : 90 : 270])
+    intersection() {
+      watch_base(i);
+      watch_head_frame(i) translate([0, 0, 0.05]) rotate([0, 0, a]) watch_tray_head(i);
+    }
 }
 else echo(str("Unknown test: ", which));

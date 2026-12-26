@@ -1,16 +1,17 @@
 <#
   export_stl.ps1  –  exports all print parts of the slot-together system (v6.6, parametric)
-  from organizer.scad as STL into .\stl (each part in print orientation) – 20 parts,
+  from organizer.scad as STL into .\stl (each part in print orientation) – 23 parts,
   including the base plate (base_plate, 7 mm thick, bottom plate, pockets only), the plate
   (plate, power-supply compartment and upper drawer levels, holes only) and the rack plate
   (rack_plate, two layers with a honeycomb layer and a groove layer, 15 continuous narrow
   grooves from left to right, with tenons, flipped for printing). The rack plate has
   2 layers with honeycomb cells (two honeycomb rows between the groove columns) and
   15 continuous grooves.
-  The three watch holders (watch_galaxy, watch_withings, watch_xplora) stand upright for
-  printing on their groove foot (3 ribs + foot plate 10 x 12 mm; slim round Ø10 mm stem on the
-  right under the Ø50 mm round platform, offset 18 mm, platform tilted 45° with the display
-  facing the front, adapter pocket + cable slot).
+  Each watch holder consists of two parts: a base (watch_*_base) and a rotating adapter tray
+  (watch_*_tray). The bases stand upright on their groove foot (3 ribs + foot plate 10 x 12 mm;
+  slim round Ø10 mm stem on the right under the Ø50 mm carrier disc, offset 18 mm, tilted 45°
+  with the display facing the front, central pivot pin); the trays lie flat for printing and carry
+  the adapter pocket + cable slot.
 
   Usage (in the project folder):   pwsh -File .\export_stl.ps1
   Single parts:                    pwsh -File .\export_stl.ps1 -Parts fin,fin_rear
@@ -25,7 +26,8 @@ param(
   [string[]]$Parts  = @('base_plate', 'plate', 'rack_plate', 'wall_back', 'wall_side', 'wall_side_r',
                        'psu_wall_front', 'psu_wall_back', 'psu_wall_side',
                        'fin', 'fin_rear',
-                       'watch_galaxy', 'watch_withings', 'watch_xplora',
+                       'watch_galaxy_base', 'watch_galaxy_tray', 'watch_withings_base', 'watch_withings_tray',
+                       'watch_xplora_base', 'watch_xplora_tray',
                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'roller'),
   [switch]$Solid
 )
