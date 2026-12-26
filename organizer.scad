@@ -137,11 +137,13 @@
    Withings ScanWatch (round charging puck) and Xplora Kidzi (magnetic pogo
    charging cable). Each holder consists of two printed parts: a base with the
    groove foot, slim round Ø10 mm stem and a fixed carrier disc, and a round
-   adapter tray that rotates on the base around the platform normal
-   (central pivot pin + matching socket). Four small tapered nubs on the carrier
-   face engage matching conical dimples in the tray underside and set the tray
-   every 90 degrees (0/90/180/270 degrees); between the detents the tray cams up
-   over the nubs. The tray carries the adapter pocket and open cable slot, so the
+   adapter tray that snaps onto and rotates on the base around the platform normal
+   (central snap pin with four flexible spring fingers + matching socket with lip
+   and chamber, so the tray is held axially and cannot simply fall off). Four small
+   tapered nubs on the carrier face engage matching conical dimples in the tray
+   underside and set the tray every 90 degrees (0/90/180/270 degrees); between the
+   detents the tray cams up over the nubs while the snap pin stays clear. The tray
+   carries the adapter pocket and open cable slot, so the
    watch/charging adapter can be indexed in the inclined platform plane without
    changing the tilt: Galaxy at 0 degrees, ScanWatch and Kidzi rotated 90
    degrees by default so the watch bands lie top and bottom. The geometry
@@ -558,13 +560,15 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // At the top each holder carries a round platform (watch_plat_d) tilted by watch_tilt = 45 degrees;
 // because of the lid rotation its upper face points to the front (tilted 45° up): the display faces the front
 // and is tilted 45° up, so it can be read while charging. The platform is split into a fixed carrier
-// disc (fused to the stem) and a separate rotating adapter tray: a central round pivot pin on the
-// carrier engages a matching socket in the tray underside, so the tray can be turned in the inclined
-// platform plane around its normal while the tilt stays forward/up. Four tapered nubs on the carrier face
-// (watch_detent_n, on watch_detent_ring_r, 45 degrees offset, 45-degree flanks) engage matching conical
-// dimples in the tray underside and set the tray every 90 degrees (0/90/180/270); between the detents
-// the tray cams up watch_detent_h over the nubs (and still engages the pivot pin), so it clicks into the
-// next 90-degree position and can be lifted off. The tray holds the pocket
+// disc (fused to the stem) and a separate rotating adapter tray: a central snap pin on the carrier
+// (four flexible spring fingers with barbs) snaps through a narrow lip into a chamber in the tray
+// underside, so the tray is held axially (it clicks on and cannot simply fall off) and can be turned in
+// the inclined platform plane around its normal while the tilt stays forward/up. Four tapered nubs on
+// the carrier face (watch_detent_n, on watch_detent_ring_r, 45 degrees offset, 45-degree flanks) engage
+// matching conical dimples in the tray underside and set the tray every 90 degrees (0/90/180/270);
+// between the detents the tray cams up watch_detent_h over the nubs (the snap fingers stay clear of the
+// socket cone), so it clicks into the next 90-degree position; to remove it, lift it about 1.6 mm so the
+// barbs cam back in and pass the lip. The tray holds the pocket
 // for the standard charging adapter; it is inserted from above and stays in the tray, the watch is placed
 // flat on it (back on the adapter). The pocket is slightly shallower than the adapter (depth = adapter
 // height - watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
@@ -591,13 +595,24 @@ watch_overlap = 0.4;            // how deep the stem reaches into the inclined d
 watch_stem_inset = 0.2;         // stem overlap stays this far inside the platform outline (avoids coincident faces)
 watch_stem_clear = 0.05;        // stem ends this far below the inclined underside outside the overlap (no coplanar contact)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
-watch_deck    = 3.0;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
+watch_deck    = 4.2;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
 watch_turn_base = 1.5;          // thickness of the fixed carrier disc fused to the stem (lower part of the platform)
-watch_tray_floor = watch_deck - watch_turn_base;   // material under the adapter pocket in the rotating tray
-watch_pivot_d = 6.0;            // diameter of the central pivot pin on the carrier / socket in the tray
+watch_tray_floor = watch_deck - watch_turn_base;   // material under the adapter pocket in the rotating tray (2.7 mm)
+watch_pivot_d = 6.0;            // diameter of the snap socket opening in the tray underside
 watch_pivot_r = watch_pivot_d / 2;
-watch_pivot_fit = 0.15;         // radial clearance and axial top clearance of the pivot (tray turns on the pin)
-watch_pin_h   = 1.0;            // how far the pivot pin reaches up into the tray socket
+watch_pivot_fit = 0.15;         // radial clearance of pin/socket and barbs/chamber, and axial ceiling clearance of the pin
+watch_pin_h   = 2.0;            // height of the central snap pin above the carrier face
+watch_snap_engage = 0.25;       // radial undercut of the snap barbs behind the narrow socket lip
+watch_pin_stem_r = watch_pivot_r - watch_pivot_fit;        // outer radius of the four flexible pin fingers (Ø 5.7 mm)
+watch_pin_barb_r = watch_pivot_r + watch_snap_engage;      // outer radius of the snap barbs (Ø 6.5 mm)
+watch_snap_chamber_r = watch_pin_barb_r + watch_pivot_fit; // socket chamber radius (Ø 6.8 mm)
+watch_snap_lip = 0.3;           // height of the narrow socket opening lip before the 45-degree widening
+watch_snap_depth = watch_pin_h + watch_pivot_fit;   // depth of the tray socket (leaves 0.55 mm ceiling to the pocket floor)
+watch_pin_fingers = 4;          // number of flexible fingers on the snap pin
+watch_pin_wall = 0.5;           // radial wall thickness of the fingers
+watch_pin_arc = 30;             // angular width of each finger (degrees)
+watch_pin_barb_h = 0.4;         // height of the barb flange at the top of each finger
+watch_pin_tip_h = watch_pin_barb_r - watch_pin_stem_r;     // height of the 45-degree top chamfer (0.4 mm) that guides the barbs into the socket
 watch_detent_n = 4;             // number of detent nubs on the carrier = locking positions (every 90 degrees)
 watch_detent_ring_r = 20.0;     // distance of the detent nubs from the platform centre
 watch_detent_d = 2.6;           // base diameter of the tapered detent nubs on the carrier face
@@ -693,15 +708,52 @@ function watch_profile(R, z0, z1, er, n = 6) =
   concat([[0, z0], [R, z0]],
          m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
          [[0, z1]]);
-// Fixed carrier disc fused to the stem with the central pivot pin and the four detent nubs
-// (the tray rotates on the pin and clicks into the nubs every 90 degrees)
+// One flexible snap-pin finger (head coordinates, carrier face z = 0): an annular-sector cantilever
+// with a barb flange near its top and a 45-degree insertion chamfer; four of them snap into the tray
+// socket and hold the tray axially, while still allowing the 0.5 mm lift needed to ride over the detent nubs.
+module watch_snap_pin_finger() {
+  anch = 0.4;
+  r_in = watch_pin_stem_r - watch_pin_wall;
+  z_tip  = watch_pin_h - watch_pin_tip_h;
+  z_barb = z_tip - watch_pin_barb_h;
+  intersection() {
+    rotate_extrude($fn = 64)
+      polygon([[0, -anch], [watch_pin_stem_r, -anch], [watch_pin_stem_r, z_barb],
+               [watch_pin_barb_r, z_barb], [watch_pin_barb_r, z_tip],
+               [watch_pin_stem_r, watch_pin_h], [0, watch_pin_h]]);
+    rotate([0, 0, -watch_pin_arc / 2])
+      rotate_extrude(angle = watch_pin_arc, $fn = 64)
+        polygon([[r_in, -anch], [watch_pin_barb_r + 0.5, -anch],
+                 [watch_pin_barb_r + 0.5, watch_pin_h], [r_in, watch_pin_h]]);
+  }
+}
+module watch_snap_pin() {
+  for (k = [0 : watch_pin_fingers - 1])
+    rotate([0, 0, 360 * k / watch_pin_fingers]) watch_snap_pin_finger();
+}
+// Tray socket cut (head coordinates, underside at z = -tt): narrow opening lip, 45-degree widening
+// to the chamber, chamber up to watch_snap_depth. The barbs of the flexible pin fingers snap through
+// the narrow lip into the chamber and hold the tray axially: when the tray is pulled off, the barbs
+// cam inward again after about 0.65 mm and pass the lip after about 1.6 mm. The 0.5 mm detent lift
+// stays clear of the barbs.
+module watch_snap_socket_cut(tt) {
+  r0 = watch_pivot_r;
+  r1 = watch_snap_chamber_r;
+  lip = watch_snap_lip;
+  cone = r1 - r0;
+  d = watch_snap_depth;
+  rotate_extrude($fn = 64)
+    polygon([[0, -tt - 1], [r0, -tt - 1], [r0, -tt + lip],
+             [r1, -tt + lip + cone], [r1, -tt + d], [0, -tt + d]]);
+}
+// Fixed carrier disc fused to the stem with the central snap pin and the four detent nubs
+// (the tray snaps onto the pin, turns on it, and clicks into the nubs every 90 degrees)
 module watch_base_head(i) {
   tt = watch_tray_t(i);
   union() {
     rotate_extrude($fn = 64) polygon([[0, -watch_plat_t(i)], [watch_plat_r, -watch_plat_t(i)],
                                      [watch_plat_r, -tt], [0, -tt]]);
-    translate([0, 0, -tt - 0.2])
-      cylinder(r = watch_pivot_r, h = watch_pin_h + 0.2, $fn = 32);
+    translate([0, 0, -tt]) watch_snap_pin();
     for (k = [0 : watch_detent_n - 1])
       rotate([0, 0, watch_detent_angle(k)])
         translate([watch_detent_ring_r, 0, -tt - 0.2])
@@ -709,7 +761,7 @@ module watch_base_head(i) {
                    h = watch_detent_h + 0.2, $fn = 24);
   }
 }
-// Rotating adapter tray: pocket and cable slot; central socket for the pivot pin and four matching
+// Rotating adapter tray: pocket and cable slot; central snap socket for the pin and four matching
 // detent dimples in the underside (set the tray every 90 degrees)
 module watch_tray_head(i) {
   tt = watch_tray_t(i);
@@ -718,8 +770,7 @@ module watch_tray_head(i) {
     rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, -tt, 0, er));
     watch_pocket_cut(i);
     watch_chan_cut(i);
-    translate([0, 0, -tt - 1])
-      cylinder(r = watch_pivot_r + watch_pivot_fit, h = watch_pin_h + watch_pivot_fit + 1, $fn = 32);
+    watch_snap_socket_cut(tt);
     for (k = [0 : watch_detent_n - 1])
       rotate([0, 0, watch_detent_angle(k)])
         translate([watch_detent_ring_r, 0, -tt - 1])
@@ -761,7 +812,7 @@ module watch_post(i) {
   }
 }
 // Watch holder base in print orientation = installed position (foot ribs at the bottom on the print bed,
-// slim stem and tilted carrier disc with pivot pin on top)
+// slim stem and tilted carrier disc with snap pin on top)
 module watch_base(i) {
   union() {
     watch_post(i);
@@ -869,6 +920,9 @@ assert(watch_top_z() - watch_col_w / 2 - (watch_plat_t(2) - watch_overlap) * sqr
 assert(watch_stem_off > 0 && watch_stem_off + watch_col_w / 2 <= watch_plat_r,
        "The stem must sit on the right under the watch platform (decrease watch_stem_off)");
 assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable must be between 2.5 and 5 mm");
+assert(watch_snap_depth <= watch_tray_floor - 0.4,
+       "watch_tray_floor is too thin above the snap socket (increase watch_deck)");
+assert(watch_snap_engage > 0 && watch_snap_lip > 0, "snap barrier and lip must be positive");
 
 // Vertical slot: width w along X, height hh along Y, depth along Z (0..d)
 module vslot(w, hh, d) {
@@ -1893,7 +1947,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
          ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Watch holders (optional, 1 each): watch_galaxy_base + watch_galaxy_tray, watch_withings_base + watch_withings_tray, watch_xplora_base + watch_xplora_tray - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, rotating adapter tray (Ø", watch_pivot_d, " mm pivot) with adapter pocket + cable slot",
+echo(str("Watch holders (optional, 1 each): watch_galaxy_base + watch_galaxy_tray, watch_withings_base + watch_withings_tray, watch_xplora_base + watch_xplora_tray - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
