@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.3](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.2...v6.6.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* snap watch adapter trays onto carrier pins ([#16](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/16)) ([5d99bc6](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/5d99bc6910b69c75c96ea747633018b122d53a3c))
+
 ## [6.6.2](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.1...v6.6.2) (2026-12-26)
 
 
