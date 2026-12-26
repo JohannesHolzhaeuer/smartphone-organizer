@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.0...v6.6.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* rotate watch adapter trays freely on the stems ([#12](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/12)) ([333a4ae](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/333a4ae64527269a4611304a9ffb7d6688df3737))
+
 ## [6.6.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.5.0...v6.6.0) (2026-12-26)
 
 
