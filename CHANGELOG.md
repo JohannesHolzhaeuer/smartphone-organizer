@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.5.0...v6.6.0) (2026-12-26)
+
+
+### Features
+
+* redesign v6.6 with rotated rack and side-by-side devices ([bbc6ae0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/bbc6ae049b3f1000ff02aab2c58332016f332b88))
+
 ## [6.5.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.4.0...v6.5.0) (2026-12-26)
 
 
