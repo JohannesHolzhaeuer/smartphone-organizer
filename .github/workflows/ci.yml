@@ -37,7 +37,7 @@ jobs:
       - name: Run key tests for model variants
         shell: pwsh
         run: |
-          $key = 'devices,fins,fin_free,engage_fin,rack,cable_wall,pocket_closed,watch_fit,watch_cases,watch_rack,watch_foot,watch_fins,watch_side_by_side,watch_turn'
+          $key = 'devices,fins,fin_free,engage_fin,rack,cable_wall,pocket_closed,watch_fit,watch_cases,watch_rack,watch_foot,watch_fins,watch_side_by_side,watch_turn,watch_detent,watch_ride'
           $variants = @(
             @{ name = 'n_slots=8,watch_row=9'; tests = '' },
             @{ name = 'wall_style="honeycomb_skin"'; tests = $key },
