@@ -44,7 +44,9 @@
 //   watch_foot     foot ribs of the three watch holder bases in the groove layer of the rack plate (expected approx. 0.6 cm^3)
 //   watch_fins     the three watch holders (foot with 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm carrier/tray platform offset 18 mm, platform floating above the deck, round platform tilted 45 degrees, display facing forward, rotating adapter tray with pocket + cable slot) against all other fins (also the tall one behind a tablet compartment; empty)
 //   watch_side_by_side  three watch holders side by side in columns 0, 2, 4 (depth direction): no overlap (empty)
-//   watch_turn     rotating adapter trays on their carrier pins at 0/90/180/270 degrees (lifted 0.05 mm): no overlap (empty)
+//   watch_turn     rotating adapter trays on their carrier pins at the four detent positions 0/90/180/270 degrees (lifted 0.05 mm): no overlap (empty)
+//   watch_detent   detent nubs between the 90-degree positions (trays rotated 45 degrees, not lifted): nubs sit in the tray underside (expected approx. 21 mm^3, about 7 mm^3 per holder)
+//   watch_ride     detent nubs between the 90-degree positions (trays rotated 45 degrees, lifted by watch_detent_h = 0.5 mm): nubs are clear of the tray underside (empty; tray slides over the nub tops)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -192,12 +194,34 @@ else if (which == "watch_side_by_side") union() {
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[0]), 0]) rotate([0, 0, -90]) watch(1); translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); }
   intersection() { translate([watch_row_x(n_slots), watch_col_y(watch_slots[1]), 0]) rotate([0, 0, -90]) watch(2); translate([watch_row_x(n_slots), watch_col_y(watch_slots[2]), 0]) rotate([0, 0, -90]) watch(3); }
 }
-// Rotating adapter trays on their base pivot pins at 0/90/180/270 degrees (lifted 0.05 mm off the carrier face)
+// Rotating adapter trays on their base pivot pins at the four detent positions 0/90/180/270 degrees
+// (lifted 0.05 mm off the carrier face; nubs sit in the matching dimples)
 else if (which == "watch_turn") union() {
   for (i = [1 : 3], a = [0 : 90 : 270])
     intersection() {
       watch_base(i);
       watch_head_frame(i) translate([0, 0, 0.05]) rotate([0, 0, a]) watch_tray_head(i);
+    }
+}
+// Detent nubs (watch_detent_h = 0.5 mm high, four at 45 + 90*k degrees, tapered from watch_detent_d = 2.6 mm
+// at the carrier face to watch_detent_top_d = 1.6 mm with 45-degree flanks):
+// halfway between two detent positions (tray rotated 45 degrees, not lifted) the tray sits on the nubs,
+// so the base nubs intersect the tray underside (expected approx. 21 mm^3 for all three holders,
+// about 7 mm^3 each)
+else if (which == "watch_detent") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_base(i);
+      watch_head_frame(i) rotate([0, 0, 45]) watch_tray_head(i);
+    }
+}
+// Halfway between detent positions (tray rotated 45 degrees) lifted by watch_detent_h = 0.5 mm:
+// the nubs are clear of the tray underside (the tray rests on the nub tops; empty)
+else if (which == "watch_ride") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_base(i);
+      watch_head_frame(i) translate([0, 0, watch_detent_h]) rotate([0, 0, 45]) watch_tray_head(i);
     }
 }
 else echo(str("Unknown test: ", which));

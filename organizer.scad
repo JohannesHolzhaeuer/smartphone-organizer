@@ -137,12 +137,15 @@
    Withings ScanWatch (round charging puck) and Xplora Kidzi (magnetic pogo
    charging cable). Each holder consists of two printed parts: a base with the
    groove foot, slim round Ø10 mm stem and a fixed carrier disc, and a round
-   adapter tray that rotates freely on the base around the platform normal
-   (central pivot pin + matching socket). The tray carries the adapter pocket
-   and open cable slot, so the watch/charging adapter can be turned in the
-   inclined platform plane without changing the tilt: Galaxy at 0 degrees,
-   ScanWatch and Kidzi rotated 90 degrees by default so the watch bands lie top
-   and bottom. The geometry corresponds to v6.3.0 and is rotated by
+   adapter tray that rotates on the base around the platform normal
+   (central pivot pin + matching socket). Four small tapered nubs on the carrier
+   face engage matching conical dimples in the tray underside and set the tray
+   every 90 degrees (0/90/180/270 degrees); between the detents the tray cams up
+   over the nubs. The tray carries the adapter pocket and open cable slot, so the
+   watch/charging adapter can be indexed in the inclined platform plane without
+   changing the tilt: Galaxy at 0 degrees, ScanWatch and Kidzi rotated 90
+   degrees by default so the watch bands lie top and bottom. The geometry
+   corresponds to v6.3.0 and is rotated by
    90 degrees with the lid: each holder has ONE foot in the groove grid (one
    column with three continuous narrow ribs, like a fin foot) and
    plugs into one of the five columns; the three holders stand side by side in
@@ -556,8 +559,12 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // because of the lid rotation its upper face points to the front (tilted 45° up): the display faces the front
 // and is tilted 45° up, so it can be read while charging. The platform is split into a fixed carrier
 // disc (fused to the stem) and a separate rotating adapter tray: a central round pivot pin on the
-// carrier engages a matching socket in the tray underside, so the tray can be turned freely in the
-// inclined platform plane around its normal while the tilt stays forward/up. The tray holds the pocket
+// carrier engages a matching socket in the tray underside, so the tray can be turned in the inclined
+// platform plane around its normal while the tilt stays forward/up. Four tapered nubs on the carrier face
+// (watch_detent_n, on watch_detent_ring_r, 45 degrees offset, 45-degree flanks) engage matching conical
+// dimples in the tray underside and set the tray every 90 degrees (0/90/180/270); between the detents
+// the tray cams up watch_detent_h over the nubs (and still engages the pivot pin), so it clicks into the
+// next 90-degree position and can be lifted off. The tray holds the pocket
 // for the standard charging adapter; it is inserted from above and stays in the tray, the watch is placed
 // flat on it (back on the adapter). The pocket is slightly shallower than the adapter (depth = adapter
 // height - watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
@@ -589,8 +596,19 @@ watch_turn_base = 1.5;          // thickness of the fixed carrier disc fused to 
 watch_tray_floor = watch_deck - watch_turn_base;   // material under the adapter pocket in the rotating tray
 watch_pivot_d = 6.0;            // diameter of the central pivot pin on the carrier / socket in the tray
 watch_pivot_r = watch_pivot_d / 2;
-watch_pivot_fit = 0.15;         // radial clearance and axial top clearance of the pivot (tray turns freely)
+watch_pivot_fit = 0.15;         // radial clearance and axial top clearance of the pivot (tray turns on the pin)
 watch_pin_h   = 1.0;            // how far the pivot pin reaches up into the tray socket
+watch_detent_n = 4;             // number of detent nubs on the carrier = locking positions (every 90 degrees)
+watch_detent_ring_r = 20.0;     // distance of the detent nubs from the platform centre
+watch_detent_d = 2.6;           // base diameter of the tapered detent nubs on the carrier face
+watch_detent_top_d = 1.6;       // top diameter of the tapered detent nubs
+watch_detent_r = watch_detent_d / 2;
+watch_detent_top_r = watch_detent_top_d / 2;
+watch_detent_h = 0.5;           // height of the nubs above the carrier face (tray rides up by this between detents)
+watch_detent_slope = (watch_detent_r - watch_detent_top_r) / watch_detent_h;   // flanks (lateral offset per height; 1 = 45 degrees)
+watch_detent_fit = 0.1;         // radial and top clearance of a nub in its dimple
+watch_detent_depth = watch_detent_h + watch_detent_fit;   // depth of the dimples in the tray underside
+watch_detent_ang0 = 45;         // first nub angle (diagonals keep all nubs clear of the cable slot and pockets)
 watch_edge_r  = 1.5;            // rounding of the upper outer edge of the platform (only with round_edges)
 watch_chan_w  = watch_cable + 2.0;           // wide cable slot from the adapter pocket
 watch_neck_w  = watch_cable - 0.1;           // clamp in the outer ring (cable snaps in from above)
@@ -633,6 +651,9 @@ function watch_case_dims(i) =
 // Preview/assembly orientation of the rotating trays: ScanWatch and Kidzi rotated 90 degrees
 // so the watch bands lie top and bottom and the cable slot exits to the right (head +x).
 function watch_tray_angle(i) = i == 1 ? 0 : -90;
+// Angle of detent nub k (degrees, head/tray coordinates); the four nubs are 90 degrees apart,
+// so a 90-degree tray rotation maps the dimple set onto the nub set.
+function watch_detent_angle(k) = watch_detent_ang0 + k * 360 / watch_detent_n;
 
 // 2D outline of an adapter/pocket (centre at origin): round or rounded rectangle
 module watch_shape_2d(w, d, r, round_shape) {
@@ -645,7 +666,7 @@ module watch_shape_2d(w, d, r, round_shape) {
 module watch_head_frame(i) {
   translate([0, -watch_stem_off, watch_top_z()]) rotate([0, 0, 90]) rotate([watch_tilt, 0, 0]) children();
 }
-// Frame of the rotating tray: same tilt, plus the freely selectable rotation around the platform normal
+// Frame of the rotating tray: same tilt, plus the rotation around the platform normal (detents every 90 degrees)
 module watch_tray_frame(i, rot) {
   watch_head_frame(i) rotate([0, 0, rot]) children();
 }
@@ -672,7 +693,8 @@ function watch_profile(R, z0, z1, er, n = 6) =
   concat([[0, z0], [R, z0]],
          m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
          [[0, z1]]);
-// Fixed carrier disc fused to the stem with the central pivot pin (the tray rotates on it)
+// Fixed carrier disc fused to the stem with the central pivot pin and the four detent nubs
+// (the tray rotates on the pin and clicks into the nubs every 90 degrees)
 module watch_base_head(i) {
   tt = watch_tray_t(i);
   union() {
@@ -680,9 +702,15 @@ module watch_base_head(i) {
                                      [watch_plat_r, -tt], [0, -tt]]);
     translate([0, 0, -tt - 0.2])
       cylinder(r = watch_pivot_r, h = watch_pin_h + 0.2, $fn = 32);
+    for (k = [0 : watch_detent_n - 1])
+      rotate([0, 0, watch_detent_angle(k)])
+        translate([watch_detent_ring_r, 0, -tt - 0.2])
+          cylinder(r1 = watch_detent_r + watch_detent_slope * 0.2, r2 = watch_detent_top_r,
+                   h = watch_detent_h + 0.2, $fn = 24);
   }
 }
-// Rotating adapter tray: pocket and cable slot; central socket in the underside for the pivot pin
+// Rotating adapter tray: pocket and cable slot; central socket for the pivot pin and four matching
+// detent dimples in the underside (set the tray every 90 degrees)
 module watch_tray_head(i) {
   tt = watch_tray_t(i);
   er = round_edges ? min(watch_edge_r, tt / 2) : 0;
@@ -692,6 +720,12 @@ module watch_tray_head(i) {
     watch_chan_cut(i);
     translate([0, 0, -tt - 1])
       cylinder(r = watch_pivot_r + watch_pivot_fit, h = watch_pin_h + watch_pivot_fit + 1, $fn = 32);
+    for (k = [0 : watch_detent_n - 1])
+      rotate([0, 0, watch_detent_angle(k)])
+        translate([watch_detent_ring_r, 0, -tt - 1])
+          cylinder(r1 = watch_detent_r + watch_detent_fit + watch_detent_slope,
+                   r2 = watch_detent_r + watch_detent_fit - watch_detent_slope * watch_detent_depth,
+                   h = watch_detent_depth + 1, $fn = 24);
   }
 }
 // Foot (ribs + foot plate), 45-degree flare and stem. The stem ends just below the inclined
