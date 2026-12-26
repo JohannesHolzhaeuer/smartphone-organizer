@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.2](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.1...v6.6.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* add 90-degree detents to watch adapter trays ([#14](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/14)) ([0784e2a](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/0784e2a2e27de9cc026ebf9e70b163bee81a75d9))
+
 ## [6.6.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.0...v6.6.1) (2026-12-26)
 
 
