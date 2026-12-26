@@ -14,7 +14,7 @@
   rack_hex checks that every hex cell of the rack plate, including the two rows between each pair of groove
   columns, is open (empty);
   fin_free checks that a fin and a watch holder fit into the continuous grooves outside the standard grid (empty);
-  watch_* check the three watch holders (v6.6: display faces front, slim stem on the right under the
+  watch_* check the three watch holders (v6.6: display faces front, slim round stem on the right under the
   cantilevered platform): adapter and watch case fit (empty), feet sit in the rack plate (about 0.6 cm^3),
   holders stand side by side in columns 0, 2 and 4 and collide with neither fins nor each other (empty).
 

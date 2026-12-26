@@ -8,7 +8,7 @@
   2 layers with honeycomb cells (two honeycomb rows between the groove columns) and
   15 continuous grooves.
   The three watch holders (watch_galaxy, watch_withings, watch_xplora) stand upright for
-  printing on their groove foot (3 ribs + foot plate 10 x 12 mm; slim 10 x 10 mm stem on the
+  printing on their groove foot (3 ribs + foot plate 10 x 12 mm; slim round Ø10 mm stem on the
   right under the Ø50 mm round platform, offset 18 mm, platform tilted 45° with the display
   facing the front, adapter pocket + cable slot).
 

@@ -105,8 +105,8 @@
    the base plate (pockets on top), back walls (blade rebate inside), fins
    (cable clamp) and box side walls with rail and stop block.
 
-   Cables (v6.6): the USB-C slots (14 x 8 mm, one per slot, aligned with the
-   slot centre) sit in the FRONT PSU wall
+   Cables (v6.6): the USB-C slots (14 x 8 mm, one per slot, centred on the
+   wall) sit in the FRONT PSU wall
    (psu_wall_front), the mains cable hole (C7, 21 x 11 mm) in the BACK
    PSU wall (psu_wall_back) on the right. Both walls carry the full
    honeycomb pattern; around each slot is a 2 mm wide solid frame
@@ -141,9 +141,9 @@
    the depth direction y in columns 0, 2 and 4 (spacing
    52.5 mm at base_d = 145) instead of the fin. The grooves run continuously
    from left to right, so fin and watch-holder rows can be freely plugged
-   along the grooves. Each holder has a slim 10 x 10 mm stem on the right side
+   along the grooves. Each holder has a slim round Ø10 mm stem on the right side
    under the platform (offset watch_stem_off = 18 mm); there is no flare
-   because the stem width equals the foot width. The cantilevered Ø50 mm
+   because the stem diameter equals the foot width. The cantilevered Ø50 mm
    platform floats almost freely above the deck and is tilted by watch_tilt =
    45 degrees so the display faces the front (tilted 45° up); the watch rests with its back
    on the charging adapter in a pocket of the platform (adapter stands watch_proud mm
@@ -409,7 +409,7 @@ function fin_h_i(i)  = fin_is_tab(i) ? fin_h_tab : fin_h;
 
 // ------------------------------ Cables (v6.6: USB front, mains cable back right) --------------------------------
 // The USB-C slots (14 x 8 mm) sit in the FRONT PSU wall (psu_wall_front), one per slot,
-// aligned with the slot centre (at n_usb = n_slots; otherwise evenly distributed). The mains cable hole
+// evenly distributed horizontally and centred on the wall (vertically at pw_h / 2). The mains cable hole
 // (C7, 21 x 11 mm) sits in the BACK PSU wall (psu_wall_back) on the right. Both walls are normal
 // honeycomb walls (full area, border hex_border); around each slot is a 2 mm wide solid frame
 // (cable_frame, see wall slot_frame) that covers the honeycomb webs - the oval opening remains clearly visible.
@@ -422,13 +422,10 @@ cable_frame = 2;
 cable_wall_l = base_w - 2 * rim_w;                    // length of the front/back PSU wall: 204
 cable_x0 = wall + fit + cable_frame;                  // usable area in wall coordinates (behind the rebate)
 cable_x1 = cable_wall_l - wall - fit - cable_frame;
-// Slot centre i in box x (centre between fin i and fin i+1)
-function slot_center_x(i) = fx(i) + fin_t + slots[i] / 2;
-// USB centres (wall coordinates, x = 0 .. cable_wall_l): at n_usb = n_slots centred in the respective slot, otherwise evenly distributed
+// USB centres (wall coordinates, x = 0 .. cable_wall_l): evenly distributed and centred on the wall
 function usb_slot_list() =
-  n_usb == n_slots ? [for (i = [0 : n_usb - 1]) [slot_center_x(i) - rim_w, pw_h / 2, usb_slot[0], usb_slot[1]]]
-  : let (n = n_usb, g = (cable_x1 - cable_x0 - n * usb_slot[0]) / (n + 1))
-      [for (k = [0 : n - 1]) [cable_x0 + g + usb_slot[0] / 2 + k * (usb_slot[0] + g), pw_h / 2, usb_slot[0], usb_slot[1]]];
+  let (n = n_usb, g = (cable_x1 - cable_x0 - n * usb_slot[0]) / (n + 1))
+    [for (k = [0 : n - 1]) [cable_x0 + g + usb_slot[0] / 2 + k * (usb_slot[0] + g), pw_h / 2, usb_slot[0], usb_slot[1]]];
 // Mains cable hole (C7) on the right of the back wall (wall coordinates, x = 0 .. cable_wall_l)
 c7_margin = 24;
 c7_x_local = cable_wall_l - c7_margin;
@@ -556,19 +553,23 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // open cable slot; in the outer ring the slot is narrowed to watch_cable - 0.1 mm
 // (press in the cable, it clamps the adapter firmly).
 // Shape of the holders: printed part = installed position. Foot: three ribs (2 x 2.9 mm, 12 mm long in y)
-// in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck; a slim 10 x 10 mm stem sits on the right side
-// under the platform (offset watch_stem_off = 18 mm), with no flare because the stem width equals the foot width
+// in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck; a slim round Ø10 mm stem sits on the right side
+// under the platform (offset watch_stem_off = 18 mm), with no flare because the stem diameter equals the foot width
 // (watch_flare_h = 0 at a 10-mm stem). The cantilevered platform (Ø 50 mm) floats almost freely above the deck:
 // the platform is a 45-degree inclined disc whose underside lies in a 45-degree plane (printable without supports),
-// and the stem is cut with the same plane and reaches watch_overlap into the disc.
+// and the stem ends just below that plane outside the platform outline, reaching watch_overlap into the disc
+// only inside the round platform so that it never protrudes beyond the platform edge.
 watch_plat_d  = 50;             // diameter of the round watch platform (Ø 35 Withings puck + 7.5 mm rim)
 watch_plat_r  = watch_plat_d / 2;
-watch_col_w   = 10;             // square stem (print orientation x/y): slim so that the platform appears to float freely
+watch_col_w   = 10;             // diameter of the round stem (print orientation x/y): slim so that the platform appears to float freely
+watch_stem_r  = watch_col_w / 2; // stem radius (full rounding, like the outer edges of plates and fins)
 watch_stem_off = 18;            // stem sits to the right of the platform centre (platform cantilevers to the left)
 watch_foot_w  = fin_tab_l;      // width of the foot plate: 10
 watch_flare_h = max(0, (watch_col_w - watch_foot_w) / 2);   // 45-degree flare from foot to stem (0 with 10-mm stem)
 watch_tilt    = 45;             // tilt of the platform (degrees; display faces front/up)
-watch_overlap = 0.4;            // how deep the stem reaches into the inclined disc (along the platform normal)
+watch_overlap = 0.4;            // how deep the stem reaches into the inclined disc inside its outline (along the platform normal)
+watch_stem_inset = 0.2;         // stem overlap stays this far inside the platform outline (avoids coincident faces)
+watch_stem_clear = 0.05;        // stem ends this far below the inclined underside outside the overlap (no coplanar contact)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
 watch_deck    = 2.5;            // material under the adapter pocket (pocket bottom)
 watch_edge_r  = 1.5;            // rounding of the upper outer edge of the platform (only with round_edges)
@@ -650,8 +651,9 @@ module watch_head(i) {
     watch_chan_cut(i);
   }
 }
-// Foot (ribs + foot plate), 45-degree flare and stem. The stem is cut with the plane under the
-// inclined platform (watch_overlap deeper) so that it does not reach through the pocket.
+// Foot (ribs + foot plate), 45-degree flare and stem. The stem ends just below the inclined
+// platform underside outside the platform outline and reaches only inside the round disc
+// watch_overlap into the platform, so it never protrudes beyond the platform edge.
 module watch_post(i) {
   zfl = fin_base_h + watch_flare_h;
   zhi = watch_top_z() + watch_col_w + 2;
@@ -668,13 +670,17 @@ module watch_post(i) {
           translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
           translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
         }
-      translate([-watch_col_w / 2, -watch_col_w / 2, max(fin_base_h, zfl - 0.02)])
-        cube([watch_col_w, watch_col_w, zhi - max(fin_base_h, zfl - 0.02) + 0.04]);       // slim 10 x 10 stem
+      translate([0, 0, max(fin_base_h, zfl - 0.02)])
+        cylinder(r = watch_stem_r, h = zhi - max(fin_base_h, zfl - 0.02) + 0.04, $fn = 64);   // slim round Ø10 stem
     }
-    // half-space under the inclined platform underside (head coordinates z <= -watch_plat_t + watch_overlap)
-    watch_head_frame(i)
+    watch_head_frame(i) union() {
+      // half-space slightly below the inclined platform underside (head coordinates z <= -watch_plat_t - watch_stem_clear)
       translate([-400, -400, -800])
-        cube([800, 800, 800 - watch_plat_t(i) + watch_overlap]);
+        cube([800, 800, 800 - watch_plat_t(i) - watch_stem_clear]);
+      // overlap into the platform only well inside its round outline (hidden inside the disc)
+      translate([0, 0, -watch_plat_t(i) - watch_stem_clear - 0.02])
+        cylinder(r = watch_plat_r - watch_stem_inset, h = watch_overlap + watch_stem_clear + 0.02, $fn = 64);
+    }
   }
 }
 // Watch holder i in print orientation = installed position (foot ribs at the bottom on the print bed, inclined platform on top)
@@ -746,8 +752,7 @@ stop_y0   = max(0, lift + dt / 2 - stop_h / 2);   // with rollers 9.5, without r
 assert(n_slots >= 1 && n_slots <= 8, "n_slots must be between 1 and 8");
 assert(drawer_levels >= 1, "drawer_levels must be at least 1");
 assert(n_usb >= 0 && n_usb <= 8, "n_usb must be between 0 and 8");
-assert(n_usb == 0 || n_usb == n_slots ||
-       (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >= 1.5,
+assert(n_usb == 0 || (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >= 1.5,
        "USB slots do not fit side by side in the front PSU wall (reduce the number)");
 assert(body_h >= 20, "Drawer level too low (increase drawer_h)");
 assert(fy(n_slots) + fin_foot_d <= base_w - 2 * rim_w,
@@ -1239,7 +1244,7 @@ module wall_side()            { wall_side_dir(false); }                         
 module wall_side_r()          { wall_side_dir(true); }                                  // right side wall (mirror image)
 // The four PSU walls carry closed pockets on the top edge like all walls
 // (default deck_pocket_w) for the narrow tenons of the rack plate or of the wall above.
-// Front wall: USB-C slots (one per slot, aligned with the slot centre); back wall:
+// Front wall: USB-C slots (one per slot, centred on the wall); back wall:
 // mains cable hole (C7) on the right; left and right walls are the same smooth honeycomb part (psu_wall_side),
 // the right one is rotated by 180 degrees about the vertical axis in the assembly (stand_right).
 module psu_wall_front() {
@@ -1787,7 +1792,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
          ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Watch holders (optional, 1 each): watch_galaxy, watch_withings, watch_xplora - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim 10 x 10 mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem width = foot width), tilted by ", watch_tilt, " degrees, adapter pocket + cable slot",
+echo(str("Watch holders (optional, 1 each): watch_galaxy, watch_withings, watch_xplora - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));

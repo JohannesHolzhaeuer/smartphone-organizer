@@ -8,9 +8,9 @@ and may overhang at the front/back. Footprint only **210 × 145 mm**. For
 **Bambu Lab P1S / X1C**. Optionally, **three watch holders with charging-adapter seats**
 (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) are added in place of one fin:
 round Ø 50 mm platform tilted 45° upward so the display faces forward, slim
-10 × 10 mm stem on the right side of the platform, offset 18 mm from the platform
+round Ø 10 mm stem on the right side of the platform, offset 18 mm from the platform
 centre (the cantilevered platform floats almost freely above the deck, with 2 mm of
-edge overhang beyond the stem side), plus charging-adapter pocket and open cable slot
+edge overhang beyond the stem), plus charging-adapter pocket and open cable slot
 with clamp. With the deck rotated 90°, the three holders now stand side by side in
 the depth direction.
 
@@ -21,7 +21,7 @@ upright, print height 89.8 mm, with brim). Only edges that are **outside** in th
 assembled state are rounded; all edges in the plug-in joints stay sharp and seat
 fully there.
 
-**New in v6.6:** **Deck rotated 90° – devices side by side, USB at the front, mains cable at the rear right, watch holders with slim stem and forward-facing display.** The seven fins now run across (blades 131 mm long in depth direction y, 40 or 80 mm high, 2.9 mm thick) and carry the devices **side by side** across the width of the box: slot 1 on the left … slot 6 on the right, each device stands on its long edge, runs front to back, and leans to the right against the fin beside it. The rack plate is flush with the box (**210 × 145 × 6 mm**, no overhang; 15 continuous grooves now run from left to right, 5 columns × 3 grooves in the depth direction) and its volume drops from 152.7 to **126.3 cm³**: the lower honeycomb layer now has open cells between the groove columns – two centred hex rows in every free band between the five groove columns (default `hex_c = 6`, `hex_t = 1.7`: 4 gaps × 2 rows with 24 + 23 staggered cells = **188 cells**; the narrow outer bands stay solid; the 1.5 mm rings around the grooves and the tenons stay solid). The shorter fins go from 14.5 to **12.2 cm³** (standard) and from 24.0 to **20.1 cm³** (tall); with the cable clamp fitted, the fin top edge under the clamp stays sharp (no edge rounding across the blade thickness). **Power-supply box:** the six USB-C slots (14 × 8 mm) are in the **front** wall (`psu_wall_front`, aligned with the slot centres), the C7 hole (21 × 11 mm) in the **rear** wall (`psu_wall_back`) on the **right**; the side walls have no cable holes and are the **same** part (`psu_wall_side`, 2×, the right one rotated 180°). Volumes: PSU wall front 34.1, rear 33.9, side 23.7 cm³ each. **Cable holder:** narrow C-ring (wall 1.2 → **0.9 mm**, plain round cross-section, outer Ø 6.2 mm) at the front top of each fin, channel longitudinal (y), opening at the top; the offset to the right is calculated from the device tilt (standard fin 0.709 mm, tall fin 0.793 mm). **Watch holders:** round Ø 50 mm platform tilted 45° upward so the display faces **forward**, with a slim **10 × 10 mm stem** on the right side of the platform, offset **18 mm** from the platform centre – the stem spans the platform's right edge (2 mm overhang of the platform beyond the stem side), and the platform cantilevers almost freely to the left above the deck. There is no 45° flare because the stem width equals the foot width (10 mm); the foot is still 3 ribs + a 10 × 12 mm foot plate in the rack grooves, and the adapter pocket, cable slot/clamp, and adapter data are unchanged. With the deck rotated 90°, the three holders stand side by side in depth direction y (columns 1, 3 and 5, spacing 52.5 mm) instead of a fin. Watch holder volumes: Galaxy **18.6**, Withings **19.0**, Xplora **20.6 cm³** (together **58.2 cm³**, unrounded 58.21 cm³). **Total volume standard** 878.3 → **834.4 cm³** (26 parts; unrounded 834.41 cm³), with watch holders 1121.8 → **892.6 cm³** (unrounded 892.63 cm³). All **30 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01. Every test has a declared expectation, and the runner prints `COVERAGE: 30/30 tests passed (100.0%)` and exits nonzero on failure (new test `rack_hex`). CI (`.github/workflows/ci.yml`) runs the full unit tests plus the 100% coverage gate, Markdown/documentation checks, key variant tests, and builds the newest assets (20 STL, 12 3MF, 30 images). **20 STL files**, **11 plates**, combined project `smartphone-organizer_v6.6.3mf` with **12 3MF files**. The following version notes are historical; current dimensions and volumes are in the tables.
+**New in v6.6:** **Deck rotated 90° – devices side by side, USB at the front, mains cable at the rear right, watch holders with round stem and forward-facing display.** The seven fins now run across (blades 131 mm long in depth direction y, 40 or 80 mm high, 2.9 mm thick) and carry the devices **side by side** across the width of the box: slot 1 on the left … slot 6 on the right, each device stands on its long edge, runs front to back, and leans to the right against the fin beside it. The rack plate is flush with the box (**210 × 145 × 6 mm**, no overhang; 15 continuous grooves now run from left to right, 5 columns × 3 grooves in the depth direction) and its volume drops from 152.7 to **126.3 cm³**: the lower honeycomb layer now has open cells between the groove columns – two centred hex rows in every free band between the five groove columns (default `hex_c = 6`, `hex_t = 1.7`: 4 gaps × 2 rows with 24 + 23 staggered cells = **188 cells**; the narrow outer bands stay solid; the 1.5 mm rings around the grooves and the tenons stay solid). The shorter fins go from 14.5 to **12.2 cm³** (standard) and from 24.0 to **20.1 cm³** (tall); with the cable clamp fitted, the fin top edge under the clamp stays sharp (no edge rounding across the blade thickness). **Power-supply box:** the six USB-C slots (14 × 8 mm) are in the **front** wall (`psu_wall_front`, centred on the wall), the C7 hole (21 × 11 mm) in the **rear** wall (`psu_wall_back`) on the **right**; the side walls have no cable holes and are the **same** part (`psu_wall_side`, 2×, the right one rotated 180°). Volumes: PSU wall front 34.3, rear 33.9, side 23.7 cm³ each. **Cable holder:** narrow C-ring (wall 1.2 → **0.9 mm**, plain round cross-section, outer Ø 6.2 mm) at the front top of each fin, channel longitudinal (y), opening at the top; the offset to the right is calculated from the device tilt (standard fin 0.709 mm, tall fin 0.793 mm). **Watch holders:** round Ø 50 mm platform tilted 45° upward so the display faces **forward**, with a slim **round Ø 10 mm stem** on the right side of the platform, offset **18 mm** from the platform centre – the stem spans the platform's right edge (2 mm overhang of the platform beyond the stem), and the platform cantilevers almost freely to the left above the deck. There is no 45° flare because the stem diameter equals the foot width (10 mm); the foot is still 3 ribs + a 10 × 12 mm foot plate in the rack grooves, and the adapter pocket, cable slot/clamp, and adapter data are unchanged. With the deck rotated 90°, the three holders stand side by side in depth direction y (columns 1, 3 and 5, spacing 52.5 mm) instead of a fin. Watch holder volumes: Galaxy **17.4**, Withings **17.9**, Xplora **19.3 cm³** (together **54.6 cm³**, unrounded 54.61 cm³). **Total volume standard** 878.3 → **834.6 cm³** (26 parts; unrounded 834.59 cm³), with watch holders 1121.8 → **889.2 cm³** (unrounded 889.20 cm³). All **30 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01. Every test has a declared expectation, and the runner prints `COVERAGE: 30/30 tests passed (100.0%)` and exits nonzero on failure (new test `rack_hex`). CI (`.github/workflows/ci.yml`) runs the full unit tests plus the 100% coverage gate, Markdown/documentation checks, key variant tests, and builds the newest assets (20 STL, 12 3MF, 30 images). **20 STL files**, **11 plates**, combined project `smartphone-organizer_v6.6.3mf` with **12 3MF files**. The following version notes are historical; current dimensions and volumes are in the tables.
 
 **New in v6.5:** **Closed tenon pockets on all walls.** As previously only on the four power-supply walls, now **all seven walls** have **closed pockets** at their top edge for the tenons of the wall or rack plate above: the tenons of all walls are only **`deck_tenon_w` wide** (default **3 mm**; `max(1,2; min(3; wall − 1.6))`) and centred in the wall thickness, the pockets **`deck_pocket_w` wide** (3.1 mm) and also centred (with `wall = 5`, 0.95 mm of wall remains on each side; with `wall = 3`, 0.75 mm). The **holes in the plate** and the **eight blind pockets of the base plate** are also only 3.1 mm wide and centred; the rack plate keeps its narrow tenons. The walls remain closed on the outer and inner faces (open only at the top). **Volumes:** base plate 117.4 → **118.5 cm³**, plate 49.8 → **50.4 cm³**, rear wall of drawer box 60.6 → **60.5 cm³**, box side walls 49.0 → **48.9 cm³** each, PSU walls front/rear 34.2 → **34.0 cm³**, left 23.9 → **23.7 cm³**, right (cable) 23.5 → **23.2 cm³**; **standard** 877.8 → **878.3 cm³** (26 parts; unrounded 878.26 cm³), with watch holders 1121.3 → **1121.8 cm³** (unrounded 1121.79 cm³). The `pocket_closed` test now checks **all six wall types** on both wall faces (drawer box rear/left/right and PSU front/rear, left, right with cable); all **29 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01. **20 STL files**, **11 plates**, combined project `smartphone-organizer_v6.5.3mf` with **12 3MF files**.
 
@@ -79,7 +79,7 @@ the outside, while the inside faces are smooth (nothing falls through).
 | Drawer level | 100 mm (base plate 7 mm, of which 4 mm project under the walls; walls 97 mm with 6 mm tenons, open at the front); interior approx. 194 × 134 × 97 mm |
 | Drawer | body 188 × 125 × 82 mm, front panel 209 × 94 mm with handle (2 mm clearance above the plate); interior approx. 182 × 122 × 79 mm; travel 45 mm |
 | Power-supply level | 48 mm (plate 3 mm, four walls 45 mm high = interior height); interior approx. 194 × 129 × 45 mm |
-| Rack | rack plate 210 × 145 × 6 mm (two layers: bottom 3 mm honeycomb, top 3 mm grooves with **15 continuous narrow grooves from left to right**, 5 columns in depth direction y; the honeycomb layer has open cells in the free bands between the five groove columns, two centred hex rows per gap, 188 cells by default, while the narrow outer bands stay solid) with eight narrow tenons (3 mm wide, 3 mm high) on the underside; seven fins 40 mm high (blades 131 mm long in y, 2.9 mm thick), the fin to the right of the tablet slot 80 mm high; optional three watch holders (foot 10 × 12 mm, slim stem 10 × 10 mm offset 18 mm to the right of the platform centre under a cantilevered round platform Ø 50 mm, tilted 45° upward with the display facing forward, platform centre 70 mm above the deck, parts 89.8 mm high) |
+| Rack | rack plate 210 × 145 × 6 mm (two layers: bottom 3 mm honeycomb, top 3 mm grooves with **15 continuous narrow grooves from left to right**, 5 columns in depth direction y; the honeycomb layer has open cells in the free bands between the five groove columns, two centred hex rows per gap, 188 cells by default, while the narrow outer bands stay solid) with eight narrow tenons (3 mm wide, 3 mm high) on the underside; seven fins 40 mm high (blades 131 mm long in y, 2.9 mm thick), the fin to the right of the tablet slot 80 mm high; optional three watch holders (foot 10 × 12 mm, slim round Ø 10 mm stem offset 18 mm to the right of the platform centre under a cantilevered round platform Ø 50 mm, tilted 45° upward with the display facing forward, platform centre 70 mm above the deck, parts 89.8 mm high) |
 | Height without devices | 244 mm to the top edge of the cable holder on the tall fin to the right of the tablet slot (blade top edge 239 mm; optionally the watch platforms reach up to 246 mm, and with watches placed on them up to about 255 mm) |
 | Height with devices | approx. 317 mm (the tablet projects the highest) |
 
@@ -115,7 +115,7 @@ Stack from bottom to top: **base plate** (7 mm, pockets only) → **drawer box**
 | Rear wall of drawer box | 1 | 204 × 103 × 5 mm (body 97 mm + two tenons 6 mm, closed pockets at the top) | 60.5 cm³ |
 | Side wall of drawer box, left | 1 | 136.4 × 103 × 7.7 mm (with rail and stop block, two tenons at the bottom, closed pockets at the top) | 48.9 cm³ |
 | Side wall of drawer box, right (mirror image) | 1 | 136.4 × 103 × 7.7 mm (with rail and stop block, two tenons at the bottom, closed pockets at the top) | 48.9 cm³ |
-| PSU wall front (USB) | 1 | 204 × 51 × 5 mm (body 45 mm + two tenons 6 mm, closed pockets at the top; six USB slots 14 × 8 mm, aligned with the slots) | 34.1 cm³ |
+| PSU wall front (USB) | 1 | 204 × 51 × 5 mm (body 45 mm + two tenons 6 mm, closed pockets at the top; six USB slots 14 × 8 mm, evenly distributed and centred on the wall) | 34.3 cm³ |
 | PSU wall rear (C7 on the right) | 1 | 204 × 51 × 5 mm (body 45 mm + two tenons 6 mm, closed pockets at the top; C7 slot 21 × 11 mm on the right) | 33.9 cm³ |
 | PSU wall side (left and right, same part) | 2 | 133.8 × 51 × 5 mm (body 45 mm + two tenons 6 mm, closed pockets at the top, no cable holes) | 23.7 cm³ |
 | Standard fin (for power-bank/smartphone slots) with cable holder | 6 | 134 × 48.7 × 12 mm in print orientation (blade 131 × 40 × 2.9 mm in y × z × x; foot: 5 columns in y with 3 continuous ribs each in x + foot plate 10 × 12 mm; holder sits at the front top of the sharp fin top edge and projects 3 mm beyond the front fin end) | 12.2 cm³ |
@@ -126,15 +126,15 @@ Stack from bottom to top: **base plate** (7 mm, pockets only) → **drawer box**
 | Drawer side wall, right (mirror image) | 1 | 126.3 × 93 × 3 mm (with two forks for the rollers) | 21.5 cm³ |
 | Drawer rear wall | 1 | 188 × 80 × 3 mm | 28.4 cm³ |
 | Roller (disk with hub and mushroom head) | 4 | Ø 12 × 7 mm | 0.3 cm³ |
-| **Total** | **26 parts (17 different printed parts)** | | **834.4 cm³** |
+| **Total** | **26 parts (17 different printed parts)** | | **834.6 cm³** |
 
-**Optionally**, three watch holders are added (1 each): Galaxy Watch 7 **18.6 cm³**,
-Withings ScanWatch **19.0 cm³**, Xplora Kidzi **20.6 cm³** – together
-**58.2 cm³** (with them **892.6 cm³**, 29 parts / 20 different printed parts;
-unrounded 58.21 and 892.63 cm³ respectively).
+**Optionally**, three watch holders are added (1 each): Galaxy Watch 7 **17.4 cm³**,
+Withings ScanWatch **17.9 cm³**, Xplora Kidzi **19.3 cm³** – together
+**54.6 cm³** (with them **889.2 cm³**, 29 parts / 20 different printed parts;
+unrounded 54.61 and 889.20 cm³ respectively).
 The table rounds to one decimal place; unrounded the standard parts total
-834.41 cm³ and with watch holders 892.63 cm³ (sum of rounded individual volumes
-834.7 and 892.9 cm³).
+834.59 cm³ and with watch holders 889.20 cm³ (sum of rounded individual volumes
+834.9 and 889.5 cm³).
 
 ![Parts overview](img/v6_parts.png)
 
@@ -162,9 +162,9 @@ can be plugged into the wrong place.
 | **Pockets of the PSU walls (rack tenons)** | eight closed pockets at the top edge, each 10.1 × 3.3 mm in plan, 3.1 mm wide (`deck_pocket_w` = `deck_tenon_w` + 0.1 mm), centred in the wall thickness (as on all walls) | Surround the narrow tenons of the rack plate on all four sides (open only at the top); the wall remains closed on the outer and inner faces |
 | **Notches** at the wall ends | inner half of the wall (floor 2.2 mm from the outer face), 5.2 mm long | The side walls sit in them – the corners are flush and overlap |
 | **Fin feet** | per fin, 5 columns in depth direction y (spacing 25 mm, foot area 115 mm long, each 8 mm shorter than the blade) with **3 narrow, continuous ribs** each in x (each 2 mm wide in y, 12 mm long in x, 2.9 mm high, anchored 0.2 mm in the foot plate) and a **foot plate** 10 × 12 × 1.2 mm (y × x) on the deck | The ribs sit in 3 narrow grooves per column (each 2.1 mm wide, 3 mm deep, **continuous from left to right**, x = 3..207 mm, 15 grooves in 5 columns) in the upper layer of the rack plate; the foot plates rest on the deck and carry the blade or holder. The fins can be plugged into the grooves at any x position – the spacing between them is freely selectable |
-| **Watch holder foot** | 1 column (10 × 12 mm) per holder: 3 narrow, continuous ribs in x (2 × 2.9 mm, 12 mm long in x) + 1.2 mm foot plate (like a fin foot, but only one column) | Plugs into one of the five columns in y; its x position is freely selectable along the continuous grooves, just like for the fins. Three holders sit side by side in depth direction y in columns 1, 3, and 5 (spacing 52.5 mm) instead of a fin. The holders (slim stem 10 × 10 mm offset 18 mm to the right of the platform centre, round platform Ø 50 mm tilted 45° upward) need **two empty slots on the left and two on the right** |
+| **Watch holder foot** | 1 column (10 × 12 mm) per holder: 3 narrow, continuous ribs in x (2 × 2.9 mm, 12 mm long in x) + 1.2 mm foot plate (like a fin foot, but only one column) | Plugs into one of the five columns in y; its x position is freely selectable along the continuous grooves, just like for the fins. Three holders sit side by side in depth direction y in columns 1, 3, and 5 (spacing 52.5 mm) instead of a fin. The holders (slim round Ø 10 mm stem offset 18 mm to the right of the platform centre, round platform Ø 50 mm tilted 45° upward) need **two empty slots on the left and two on the right** |
 | **Charging-adapter seat** | pocket in the 45° tilted round platform (Ø 50 mm): adapter dimensions + `watch_fit` (0.4 mm, i.e. 0.2 mm per side), depth = adapter height − 0.4 mm; Galaxy round Ø 29.7 mm, Withings round Ø 35.4 mm, Xplora 10.4 × 20.4 mm; open cable slot with clamp (`watch_cable` − 0.1 mm) | The adapter is inserted from the platform side; its surface stands 0.4 mm proud of the platform, and the watch rests with its back on the adapter (display faces forward, tilted 45° upward, readable while charging). The charging cable exits at the rear through the open slot, is clamped in the narrowed neck, and thus holds the adapter in the pocket |
-| **Watch holder construction** | foot ribs 2.9 mm high (3 ribs 2 × 12 mm in x) + foot plate 10 × 12 × 1.2 mm, slim stem 10 × 10 mm standing on the right side of the platform centre (offset 18 mm, spanning the platform's right edge with 2 mm overhang beyond the stem side; no 45° flare because stem width = foot width), round platform Ø 50 mm on top, tilted 45° upward | Printable upright without supports (print height 89.8 mm, footprint 10 × 12 mm, brim recommended); platform centre 70 mm above the deck and thus above the 40 mm fins of the neighbouring rows; the stem ends at the 45° underside of the platform; edges are sharp (only the upper outer edge of the platform is rounded) |
+| **Watch holder construction** | foot ribs 2.9 mm high (3 ribs 2 × 12 mm in x) + foot plate 10 × 12 × 1.2 mm, slim round Ø 10 mm stem standing on the right side of the platform centre (offset 18 mm, spanning the platform's right edge with 2 mm overhang beyond the stem; no 45° flare because stem diameter = foot width), round platform Ø 50 mm on top, tilted 45° upward | Printable upright without supports (print height 89.8 mm, footprint 10 × 12 mm, brim recommended); platform centre 70 mm above the deck and thus above the 40 mm fins of the neighbouring rows; the stem ends at the 45° underside of the platform; the stem is round (radius 5 mm = half diameter, full rounding like the outer edges of plates and fins); only the upper outer edge of the platform is rounded (radius 1.5 mm) |
 | **Drawer:** pockets in the front panel | 3 mm deep; two vertical for the side walls, one horizontal at the bottom edge of the bottom | Receive the ends of the side walls and the tongue of the bottom |
 | **Drawer:** tongue on the bottom | 3 mm thick (bottom thickness), 2.8 mm deep in the pocket (3 mm deep), between the side walls | The bottom plugs into the front panel – the drawer is plugged together at the front too |
 | **Drawer:** groove in the bottom | 1 mm deep, 3.2 mm wide (left, right, rear) | Side and rear walls stand in it |
@@ -262,7 +262,7 @@ remains sharp so that it rests fully there (no gap, no rocking edge):
 | Base plate (7 mm) | radius 4 mm | top and bottom edge each rounded with radius 1.5 mm, straight side wall between them; the pockets remain in the solid material and are sharp |
 | Tenons of the rack plate | – | sharp (sit in the pockets of the PSU walls) |
 | Fins | upper corners of the side profile radius 6 mm (`fin_r`) | without cable clamp: top edge and end edges fully rounded (1.45 mm = half fin thickness); with the cable clamp (`with_holder = true`, default): the top edge under the clamp and the end edges stay sharp; bottom edge, foot ribs, foot plate, and cable holder sharp (rest on or sit in the rack plate) |
-| Watch holders | foot and slim stem 10 × 10 mm right-angled; round platform Ø 50 mm | upper outer edge of the 45° tilted platform rounded (radius 1.5 mm); foot, ribs, stem, adapter pocket, and cable slot sharp |
+| Watch holders | foot 10 × 12 mm right-angled; round stem Ø 10 mm (radius 5 mm, full round like the plate/fin outer edges); round platform Ø 50 mm | upper outer edge of the 45° tilted platform rounded (radius 1.5 mm); foot, ribs, adapter pocket, and cable slot sharp |
 | Walls (all seven) | right-angled | **sharp** – the bottom edge rests on the plate, tenons and pockets sit in each other, the ends in the notches |
 | Front panel (drawer front) | radius 4 mm | front rounded (radius 2 mm), rear sharp (rests against the drawer walls) |
 | Handle | round ends (radius 4 mm) | front rounded (radius 4 mm = half handle height); sharp-edged at the front panel (full width, no transition radius) |
@@ -404,7 +404,7 @@ Only areas that carry loads or have to seal remain solid:
 | Rack plate | **lower 3 mm layer** (honeycomb layer): open cells in the free bands between the five groove columns, two centred hex rows per gap (default 4 gaps × (24 + 23 staggered cells) = 188 cells); the narrow outer bands remain solid; **upper 3 mm layer** (groove layer): no honeycomb, only the 15 continuous grooves | In the honeycomb layer: entire area of the five groove columns (1.5 mm ring around the continuous grooves, i.e. one solid strip per column) and 1.5 mm around the tenons on the underside; in the groove layer: the grooves (2.1 mm wide, 3 mm deep, continuous from x = 3 to 207 mm) and the tenons |
 | Fins | blade between foot and top edge | foot plate (1.2 mm) and foot ribs under the blade, solid bottom edge (5 mm) and top edge (3 mm, support for the devices) |
 | Cable holders on the fins | – | ring and saddle solid (functional small part, printed with the fin) |
-| Watch holders | no honeycomb | foot, slim stem, and the 45° tilted platform are solid; adapter pocket and cable slot are cut out (no honeycomb) |
+| Watch holders | no honeycomb | foot, round stem, and the 45° tilted platform are solid; adapter pocket and cable slot are cut out (no honeycomb) |
 | Front panel | surface between rim, pockets, and handle | rim, area of the pockets, area of the handle |
 | Drawer bottom and walls | surface inside the 10 mm border | border, groove of the bottom, areas around front-panel pocket and notches |
 
@@ -426,11 +426,11 @@ Switches:
 
 ## Material
 
-Modelled volume of all 26 standard parts: **834.4 cm³** (sum of the
-rounded individual volumes 834.7 cm³; unrounded 834.41 cm³). The three optional
-watch holders together have **58.2 cm³** (Galaxy 18.6, Withings 19.0,
-Xplora 20.6 cm³; unrounded 58.21 cm³) – with them **892.6 cm³** (sum of the
-rounded individual volumes 892.9 cm³; unrounded 892.63 cm³).
+Modelled volume of all 26 standard parts: **834.6 cm³** (sum of the
+rounded individual volumes 834.9 cm³; unrounded 834.59 cm³). The three optional
+watch holders together have **54.6 cm³** (Galaxy 17.4, Withings 17.9,
+Xplora 19.3 cm³; unrounded 54.61 cm³) – with them **889.2 cm³** (sum of the
+rounded individual volumes 889.5 cm³; unrounded 889.20 cm³).
 
 Estimated total print weight **approx. 720–775 g** (0.2 mm layers,
 2 wall loops, 15 % infill; the 3–5 mm thin parts are printed mostly solid;
@@ -462,7 +462,7 @@ hours.
 | 8 | `plates/plate_8.3mf` | Rack plate (honeycomb layer with open cells between the five groove columns – two centred hex rows per gap, 188 cells by default – + groove layer with 15 continuous grooves from left to right) with tenons (flipped for printing, tenons up, grooves down) | 210 × 145 × 9 mm high |
 | 9 | `plates/plate_9.3mf` | 4 fins (40 mm) | 12 mm high |
 | 10 | `plates/plate_10.3mf` | 2 fins (40 mm) + tall fin (80 mm) | 12 mm high |
-| 11 | `plates/plate_11.3mf` | 3 watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), upright, slim stem 10 × 10 mm with round platform Ø 50 mm tilted 45° upward, display facing forward | 89.8 mm high, footprint 10 × 12 mm each (brim recommended) |
+| 11 | `plates/plate_11.3mf` | 3 watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), upright, slim round Ø 10 mm stem with round platform Ø 50 mm tilted 45° upward, display facing forward | 89.8 mm high, footprint 10 × 12 mm each (brim recommended) |
 
 Plate 11 is optional – if you do not need watch holders, leave it out. With
 `-DrawerLevels 2`, the script creates five additional drawer plates
@@ -575,7 +575,7 @@ Plate 11 is optional – if you do not need watch holders, leave it out. With
    is freely selectable along the continuous grooves (watch the spacing to neighbouring fins
    and devices; two empty slots on the left and right). The foot plates
    rest on the deck; the Ø 50 mm platform tilted 45° upward faces **forward**
-   (display readable while charging) and the slim 10 × 10 mm stem stands on its right side
+   (display readable while charging) and the slim round Ø 10 mm stem stands on its right side
    under the platform, offset 18 mm from the platform centre; the cable slot exits toward
    the rear and up. Insert the charging adapter from the platform side into its pocket
    so that its cable runs through the open slot; press the cable from the edge into the
@@ -603,7 +603,7 @@ Plate 11 is optional – if you do not need watch holders, leave it out. With
 
 The seven openings in total are distributed over **two** PSU walls:
 The **six USB-C slots** sit in the **front** wall
-(`psu_wall_front`, one per slot, aligned with the slot centres), the
+(`psu_wall_front`, one per slot, evenly distributed and centred on the wall), the
 **C7 hole** for the mains cable in the **rear** wall (`psu_wall_back`) on
 the **right** side. The two side walls have no cable holes and are the
 **same** part (`psu_wall_side`, 2×; the right one rotated 180°). All four
@@ -620,15 +620,12 @@ enough for the **plugs** to pass through:
 
 | Wall | Position | Cable | Slot (width × height) |
 |---|---|---|---|
-| **front** (`psu_wall_front`) | slots 1–2 (left) | USB, power bank | 14 × 8 mm |
-| **front** (`psu_wall_front`) | slots 3–5 (middle) | USB, smartphone | 14 × 8 mm |
-| **front** (`psu_wall_front`) | slot 6 (right) | USB, tablet | 14 × 8 mm |
+| **front** (`psu_wall_front`) | six openings, evenly distributed and centred on the wall | USB-C (power bank / smartphone / tablet) | 14 × 8 mm |
 | **rear** (`psu_wall_back`) | right | mains cable with **C7 plug** ("figure-eight" coupler) | 21 × 11 mm |
 
-With `n_usb = n_slots`, each USB hole sits exactly in front of the centre of its slot
-(default centres from the left, box coordinates: x = 40.7 / 63.6 / 86.5 / 109.4 /
-132.3 / 157.7 mm). With a different number `n_usb`, the USB slots
-are distributed evenly between the notches of the front wall; the model
+The USB holes are distributed evenly between the notches of the front wall and
+centred on it (default centres from the left in wall coordinates: x = 29.2 / 58.3 /
+87.4 / 116.6 / 145.7 / 174.8 mm; in box coordinates add 3 mm each). The model
 checks with `assert` that at least 1.5 mm of web remains between them. The
 C7 hole sits fixed on the right in the rear wall (centre 24 mm from the right
 wall end, box x = 183 mm) and can be switched off with `with_c7 = false`.
@@ -651,8 +648,8 @@ honeycomb rows (with 45 mm, three; 40–43 mm: two, 44–50 mm: three, 51–56 m
 
 *Front PSU wall (`psu_wall_front`) in print orientation (outer face down on
 the print bed; with open honeycomb the openings go through; with skin, the
-part is flipped and lies with the skin down): six USB slots, aligned with the
-slots, each centred and surrounded by a 2 mm wide solid frame.*
+part is flipped and lies with the skin down): six USB slots, evenly distributed
+and centred on the wall, each surrounded by a 2 mm wide solid frame.*
 
 ![PSU walls in print orientation](img/v6_psu_walls.png)
 
@@ -726,7 +723,7 @@ wall thickness, and position of the ring are calculated from it).
 
 The three watch holders are separate printed parts and are only needed when
 watches are to be charged or stored; the standard assembly
-(`watch_row = 0`) remains unchanged. They have the **compact geometry with slim stem**
+(`watch_row = 0`) remains unchanged. They have the **compact geometry with slim round stem**
 and are installed with the deck rotated 90°. Each
 holder replaces part of a fin with **one column of the groove grid** (10 × 12 mm footprint:
 three narrow, continuous ribs 2 × 2.9 mm, 12 mm long in x, plus a 1.2 mm
@@ -742,26 +739,30 @@ The round platform (Ø 50 mm) is **tilted 45° upward** (`watch_tilt = 45`) and 
 **forward**, so the watch display remains readable at an angle while charging. Its centre lies `watch_h = 70` mm above
 the deck top surface (range 70–90 mm) and thus above the 40 mm fins of the
 neighbouring rows. The solid construction (foot ribs with foot plate, slim
-10 × 10 mm stem, 45°-tilted disk) ends at the
+round Ø 10 mm stem, 45°-tilted disk) ends at the
 45° underside of the disk and can be printed upright **without supports**
 (print height **89.8 mm**); because of the narrow footprint, a **brim**
 (approx. 5 mm) is recommended.
 
 The stem stands on the **right side** of the round platform, offset **18 mm**
 from the platform centre (`watch_stem_off`, print/orientation coordinates). With its
-10 mm width it spans the platform's right edge, leaving **2 mm of platform overhang
-beyond the stem side**; the platform cantilevers almost freely to the left above the
+10 mm diameter it spans the platform's right edge, leaving **2 mm of platform overhang
+beyond the stem**; the platform cantilevers almost freely to the left above the
 deck (43 mm from the stem centre to the left platform edge). There is **no 45° flare**
-because the stem width equals the foot width (10 mm); the foot is still three continuous
-ribs plus a 10 × 12 mm foot plate in the rack grooves.
+because the stem diameter equals the foot width (10 mm); the foot is still three continuous
+ribs plus a 10 × 12 mm foot plate in the rack grooves. The stem ends just below the
+**inclined platform underside** outside the platform outline (0.05 mm clearance, no
+coplanar contact); it reaches `watch_overlap` (0.4 mm) into the disc only inside the
+round platform (0.2 mm inset), so it does not protrude beyond the platform edge on any
+of the three holders.
 
 | Holder | Watch | Standard charging adapter (researched) | Pocket in the platform | Adapter stands proud by | Volume |
 |---|---|---|---|---|---|
-| `watch_galaxy` | Galaxy Watch 7 BT (44 mm: 44.4 × 44.4 × 9.7 mm; 40 mm: 40.4 × 40.4 × 9.7 mm) | Samsung **EP-OR900**, wireless fast charger, **round puck Ø 29.3 × 6.8 mm**, cable at the side | round Ø 29.7 mm, 6.4 mm deep | 0.4 mm | 18.6 cm³ |
-| `watch_withings` | Withings ScanWatch (Ø 42 × 13.7 mm; 38 mm: Ø 38.4 × 13.2 mm) | round charging puck **Ø 35 × 9.5 mm**, cable at the side | round Ø 35.4 mm, 9.1 mm deep | 0.4 mm | 19.0 cm³ |
-| `watch_xplora` | Xplora Kidzi (48 × 41 × 14 mm) | **magnetic pogo charging cable** (4-pin plug, cable at the side) – the exact plug dimensions are not public; assumed approx. 10 × 20 × 4.5 mm | rounded rectangle 10.4 × 20.4 mm, 4.1 mm deep | 0.4 mm | 20.6 cm³ |
+| `watch_galaxy` | Galaxy Watch 7 BT (44 mm: 44.4 × 44.4 × 9.7 mm; 40 mm: 40.4 × 40.4 × 9.7 mm) | Samsung **EP-OR900**, wireless fast charger, **round puck Ø 29.3 × 6.8 mm**, cable at the side | round Ø 29.7 mm, 6.4 mm deep | 0.4 mm | 17.4 cm³ |
+| `watch_withings` | Withings ScanWatch (Ø 42 × 13.7 mm; 38 mm: Ø 38.4 × 13.2 mm) | round charging puck **Ø 35 × 9.5 mm**, cable at the side | round Ø 35.4 mm, 9.1 mm deep | 0.4 mm | 17.9 cm³ |
+| `watch_xplora` | Xplora Kidzi (48 × 41 × 14 mm) | **magnetic pogo charging cable** (4-pin plug, cable at the side) – the exact plug dimensions are not public; assumed approx. 10 × 20 × 4.5 mm | rounded rectangle 10.4 × 20.4 mm, 4.1 mm deep | 0.4 mm | 19.3 cm³ |
 
-The three holders together have **58.2 cm³** (unrounded 58.21 cm³). All three are
+The three holders together have **54.6 cm³** (unrounded 54.61 cm³). All three are
 89.8 mm high; measured STL bounds in print/layout coordinates (mm):
 Galaxy X −24.0..17.1, Y −43.0..7.0, Z 0..89.8;
 Withings X −25.9..17.1, Y −43.0..7.0, Z 0..89.8;
@@ -788,7 +789,7 @@ magnetic plug; larger plugs can be configured in `watch_adapter()` in
 *The three watch holders (front to back: Galaxy Watch 7, Withings
 ScanWatch, Xplora Kidzi) with charging adapters and watches placed on them; each stands
 on a groove foot (ribs + foot plate), the round platform tilted 45° upward faces
-the front so the display is readable, and the slim stem stands on the right side
+the front so the display is readable, and the slim round stem stands on the right side
 under the cantilevered platform; the cables exit toward the rear and up.*
 
 ![Watch holders on the rack plate](img/v6_watch_rack.png)
@@ -796,7 +797,7 @@ under the cantilevered platform; the cables exit toward the rear and up.*
 *The three watch holders in the rightmost fin row at the right edge of the
 rack plate (demo); the feet sit in columns 1, 3, and 5 in the depth direction,
 the 45° tilted round platforms project upward above the rack plate with the
-stem on the right under each platform.*
+round stem on the right under each platform.*
 
 **Space required:** The 45° tilted platform (radius 25 mm) needs room around
 the fin row. The model checks with `assert` that **two slots on the left
@@ -858,7 +859,7 @@ dropdown, or value range. The same applies to the OpenSCAD Customizer
 | 7. Drawer with or without pull-out stop | `with_stop` (also possible without rollers) | yes |
 | 8. Cable holders on the fins or without | `with_holder` | yes |
 | 9. Diameter of the cable holders | `holder_d` (3–8 mm) | 4.4 mm |
-| 10. Watch holders | `watch_h` (height of the platform centre above the deck, 70–90 mm), `watch_fit` (pocket clearance, 0.2–1 mm), `watch_cable` (cable width in the clamping neck, 2.5–5 mm), `watch_row` (fin row, 0 = not installed, 1 … `n_slots`+1); the platform is fixed tilted 45° upward (`watch_tilt = 45`) with the display facing forward, on a slim 10 × 10 mm stem offset 18 mm to the right of the platform centre | 70 mm, 0.4 mm, 3.5 mm, 0 |
+| 10. Watch holders | `watch_h` (height of the platform centre above the deck, 70–90 mm), `watch_fit` (pocket clearance, 0.2–1 mm), `watch_cable` (cable width in the clamping neck, 2.5–5 mm), `watch_row` (fin row, 0 = not installed, 1 … `n_slots`+1); the platform is fixed tilted 45° upward (`watch_tilt = 45`) with the display facing forward, on a slim round Ø 10 mm stem offset 18 mm to the right of the platform centre | 70 mm, 0.4 mm, 3.5 mm, 0 |
 | 11. Width of the box | `base_w` (160–250 mm), `base_d` (depth, 145–220 mm) | 210 × 145 mm |
 
 In addition, under **Advanced**, there are the plug-in clearance (`fit_tenon` for tenons,
@@ -883,9 +884,8 @@ watch holders – is calculated from these values and remains plug-compatible.
   and fin height (the thicker the device, the more upright it stands; default: smartphone
   13.1°, power bank 5.8°, tablet 12.1°).
 - **Cable holes:** The `n_usb` USB-C slots (14 × 8 mm) sit in the
-  **front** PSU wall; with `n_usb = n_slots` exactly in front of the slot centres,
-  otherwise distributed evenly between the notches (minimum spacing enforced by
-  `assert`). The C7 hole (21 × 11 mm) sits **at the rear right**. All holes
+  **front** PSU wall, evenly distributed between the notches and centred on the wall
+  (minimum spacing enforced by `assert`). The C7 hole (21 × 11 mm) sits **at the rear right**. All holes
   are centred (centre 22.5 mm above the plate) and have a 2 mm wide
   solid frame in the full honeycomb pattern (the frame covers the
   honeycomb webs, no cell is omitted). The two side walls are the
@@ -918,8 +918,8 @@ watch holders – is calculated from these values and remains plug-compatible.
   `watch_withings`, `watch_xplora`) and are only placed in a fin row
   via `watch_row` (columns 0, 2, and 4 in depth direction = 1st, 3rd, and 5th
   column, spacing 52.5 mm). Foot (one column with 3 ribs + foot plate),
-  slim stem 10 × 10 mm on the right side of the platform centre (offset
-  `watch_stem_off = 18` mm; no 45° flare because stem width = foot width), and the
+  slim round Ø 10 mm stem on the right side of the platform centre (offset
+  `watch_stem_off = 18` mm; no 45° flare because stem diameter = foot width), and the
   45° tilted round platform Ø 50 mm follow `watch_h`, `watch_tilt`, `watch_plat_d`,
   `watch_col_w`, and `watch_stem_off`; the pocket dimensions come from `watch_adapter()` +
   `watch_fit`, the cable slot from `watch_cable`. The model aborts with a
@@ -940,7 +940,7 @@ watch holders – is calculated from these values and remains plug-compatible.
   `n_slots = 8`, `watch_row = 9` fits with `base_d = 145 mm` (rack depth
   145 mm).
 
-**Bill of materials for the default settings** (26 parts, 834.4 cm³; plus optionally three watch holders with 58.2 cm³):
+**Bill of materials for the default settings** (26 parts, 834.6 cm³; plus optionally three watch holders with 54.6 cm³):
 
 | Part (Output → Part) | Quantity |
 |---|---|
@@ -1060,7 +1060,7 @@ comment above each parameter (used as label in the Customizer and on MakerWorld)
 | Drawers | `with_rollers` | `true` | Drawer on four rollers in forks, with rails. `false` = sliding drawer (without forks) |
 | Drawers | `with_stop` | `true` | Pull-out stop: catch tabs on the bottom, stop blocks and rails on the box walls (also without rollers) |
 | PSU compartment | `psu_h_inner` | 45 | Inside height of the PSU compartment (40–120 mm); all four PSU walls carry the same flat honeycomb pattern (three rows from 45 mm); front with the USB slots, rear with the C7 hole on the right, side walls without holes |
-| Cable passages | `n_usb` | 6 | Number of USB slots in the **front** PSU wall (0–8); with `n_usb = n_slots` aligned with the slot centres, otherwise evenly distributed |
+| Cable passages | `n_usb` | 6 | Number of USB slots in the **front** PSU wall (0–8); evenly distributed and centred on the wall |
 | Cable passages | `with_c7` | `true` | Hole for the mains cable (C7 plug) in the rear PSU wall on the right |
 | Walls | `wall_style` | `"honeycomb_open"` | `solid` = solid, `honeycomb_skin` = honeycomb with skin, `honeycomb_open` = open honeycomb |
 | Walls | `hex_plate` | `true` | Honeycomb also in the base plates and in the lower layer of the rack plate. `false` = closed bottoms and solid rack plate |
@@ -1093,7 +1093,7 @@ Calculated from these are, among others: tenons, pockets, and plate holes
 rail and pull-out stop (`rail_*`, `stop_*`, `catch_*`), the cable holes (`usb_slot`,
 `usb_slot_list`, `c7_slot`, `c7_slot_list`, `c7_x_local`, `cable_frame`), the cable holder
 (`fin_holder_*`), and the watch holders (`watch_plat_d`, `watch_tilt`,
-`watch_stem_off`, `watch_col_w`, `watch_cable`, `watch_chan_w`, `watch_neck_w`,
+`watch_stem_off`, `watch_col_w`, `watch_stem_r`, `watch_cable`, `watch_chan_w`, `watch_neck_w`,
 `watch_*`).
 
 Test scripts and detail views include the model via `include` with
@@ -1202,7 +1202,7 @@ further developed there (GitHub issue bambilab/BambuStudio #13526).
   change.
 - The **watch holders** stand upright on their 10 × 12 mm footprint
   (print height 89.8 mm) and are printed with **brim** (approx. 5 mm); the
-  slim 10 × 10 mm stem (no 45° flare because stem width = foot width) and the 45° tilted
+  slim round Ø 10 mm stem (no 45° flare because stem diameter = foot width) and the 45° tilted
   platform need no supports. After printing, remove dust from the adapter pocket and cable slot;
   the adapter is inserted into the pocket from the platform side and should stay in place by itself
   with 0.2 mm clearance per side (if too tight, increase
@@ -1218,7 +1218,7 @@ further developed there (GitHub issue bambilab/BambuStudio #13526).
 
 | Version | Change |
 |---|---|
-| v6.6 | **Deck rotated 90° – devices side by side, USB at the front, C7 at the rear right, rack plate with honeycomb between the groove columns, watch holders with slim stem and forward-facing display:** The fins now run across (blades 131 mm long in y, 40 or 80 mm high, 2.9 mm thick) and carry the devices side by side across the box width (slot 1 on the left … slot `n_slots` on the right), each device on its long edge, centred in the depth direction and leaning to the right against the fin beside it. Rack plate **210 × 145 × 6 mm** (no overhang; `rack_d = base_d`), the 15 continuous grooves (5 columns in y × 3, each 2.1 mm wide, 3 mm deep) run from left to right (x = 3..207 mm); fins and watch holders can be plugged freely along x. **Honeycomb between the groove columns:** the lower honeycomb layer gets two centred hex rows in every free band between the five groove columns (4 gaps × (24 + 23 staggered cells) = **188 cells** by default); the narrow outer bands, the 1.5 mm rings around the grooves, and the tenons stay solid. Volumes: rack plate 152.7 → **126.3 cm³**, fin 14.5 → **12.2 cm³**, tall fin 24.0 → **20.1 cm³** (fin top edge under the cable clamp sharp, no edge rounding across the blade thickness). **PSU box:** six USB-C slots (14 × 8 mm, aligned with the slot centres) in the front wall (`psu_wall_front`, **34.1 cm³**), C7 hole (21 × 11 mm) in the rear wall (`psu_wall_back`) on the right (**33.9 cm³**); the side walls are the same part without holes (`psu_wall_side`, 2×, **23.7 cm³** each, the right one rotated 180°); the previous parts `psu_wall_fb`/`psu_wall_cable` are removed. **Cable holder:** narrow C-ring with plain round cross-section (wall 1.2 → **0.9 mm**, outer Ø 6.2 mm) at the front top of each fin, channel longitudinal in y, opening at the top; offset to the right calculated from device tilt (standard fin 0.709 mm, tall fin 0.793 mm; `holder_pad` 83.0 mm³). **Watch holders:** round Ø 50 mm platform tilted 45° upward so the display faces **forward**, slim **10 × 10 mm stem** on the right side of the platform, offset **18 mm** from the platform centre (the stem spans the platform's right edge, 2 mm of platform overhang beyond the stem side; the cantilevered platform floats almost freely above the deck); no 45° flare because stem width = foot width (10 mm); the foot is still 3 ribs + a 10 × 12 mm foot plate in the rack grooves, the adapter pocket and open cable slot with clamp are unchanged; print height 89.8 mm. With the deck rotated 90°: three holders in depth direction y in columns 1, 3, and 5 (spacing 52.5 mm) instead of a fin; the column/puck geometry from v6.4/v6.5 is removed, and `watch_tilt` and `watch_cable` apply again. Watch holders Galaxy 30.7 → **18.6 cm³**, Withings 30.3 → **19.0 cm³**, Xplora 33.0 → **20.6 cm³** (together 93.9 → **58.2 cm³**, unrounded 58.21 cm³). **Total volume standard** 878.3 → **834.4 cm³** (26 parts; unrounded 834.41 cm³), with watch holders 1121.8 → **892.6 cm³** (unrounded 892.63 cm³). All **30 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01; STL and 3MF checks (single-shell, no open/non-manifold edges, no back-face warning) pass. New test `rack_hex`; every test has a declared expectation, the runner prints `COVERAGE: 30/30 tests passed (100.0%)` and exits nonzero on failure. CI (`.github/workflows/ci.yml`) runs the full unit tests and the 100 % coverage gate, Markdown/documentation checks (`tests/doccheck.ps1`), key variant tests, and builds the newest assets (20 STL, 12 3MF, 30 images) as workflow artifacts. **20 STL files**, **11 plates**, **12 3MF files** (combined project `smartphone-organizer_v6.6.3mf`), 30 images. |
+| v6.6 | **Deck rotated 90° – devices side by side, USB at the front, C7 at the rear right, rack plate with honeycomb between the groove columns, watch holders with round stem and forward-facing display:** The fins now run across (blades 131 mm long in y, 40 or 80 mm high, 2.9 mm thick) and carry the devices side by side across the box width (slot 1 on the left … slot `n_slots` on the right), each device on its long edge, centred in the depth direction and leaning to the right against the fin beside it. Rack plate **210 × 145 × 6 mm** (no overhang; `rack_d = base_d`), the 15 continuous grooves (5 columns in y × 3, each 2.1 mm wide, 3 mm deep) run from left to right (x = 3..207 mm); fins and watch holders can be plugged freely along x. **Honeycomb between the groove columns:** the lower honeycomb layer gets two centred hex rows in every free band between the five groove columns (4 gaps × (24 + 23 staggered cells) = **188 cells** by default); the narrow outer bands, the 1.5 mm rings around the grooves, and the tenons stay solid. Volumes: rack plate 152.7 → **126.3 cm³**, fin 14.5 → **12.2 cm³**, tall fin 24.0 → **20.1 cm³** (fin top edge under the cable clamp sharp, no edge rounding across the blade thickness). **PSU box:** six USB-C slots (14 × 8 mm, centred on the wall) in the front wall (`psu_wall_front`, **34.3 cm³**), C7 hole (21 × 11 mm) in the rear wall (`psu_wall_back`) on the right (**33.9 cm³**); the side walls are the same part without holes (`psu_wall_side`, 2×, **23.7 cm³** each, the right one rotated 180°); the previous parts `psu_wall_fb`/`psu_wall_cable` are removed. **Cable holder:** narrow C-ring with plain round cross-section (wall 1.2 → **0.9 mm**, outer Ø 6.2 mm) at the front top of each fin, channel longitudinal in y, opening at the top; offset to the right calculated from device tilt (standard fin 0.709 mm, tall fin 0.793 mm; `holder_pad` 83.0 mm³). **Watch holders:** round Ø 50 mm platform tilted 45° upward so the display faces **forward**, slim **round Ø 10 mm stem** on the right side of the platform, offset **18 mm** from the platform centre (the stem spans the platform's right edge, 2 mm of platform overhang beyond the stem; the stem ends just below the inclined platform underside outside the platform outline (0.05 mm clearance) and overlaps into the disc only inside its round outline (0.2 mm inset), so it does not protrude beyond the platform edge; the cantilevered platform floats almost freely above the deck); no 45° flare because stem diameter = foot width (10 mm); the foot is still 3 ribs + a 10 × 12 mm foot plate in the rack grooves, the adapter pocket and open cable slot with clamp are unchanged; print height 89.8 mm. With the deck rotated 90°: three holders in depth direction y in columns 1, 3, and 5 (spacing 52.5 mm) instead of a fin; the column/puck geometry from v6.4/v6.5 is removed, and `watch_tilt` and `watch_cable` apply again. Watch holders Galaxy 30.7 → **17.4 cm³**, Withings 30.3 → **17.9 cm³**, Xplora 33.0 → **19.3 cm³** (together 93.9 → **54.6 cm³**, unrounded 54.61 cm³). **Total volume standard** 878.3 → **834.6 cm³** (26 parts; unrounded 834.59 cm³), with watch holders 1121.8 → **889.2 cm³** (unrounded 889.20 cm³). All **30 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01; STL and 3MF checks (single-shell, no open/non-manifold edges, no back-face warning) pass. New test `rack_hex`; every test has a declared expectation, the runner prints `COVERAGE: 30/30 tests passed (100.0%)` and exits nonzero on failure. CI (`.github/workflows/ci.yml`) runs the full unit tests and the 100 % coverage gate, Markdown/documentation checks (`tests/doccheck.ps1`), key variant tests, and builds the newest assets (20 STL, 12 3MF, 30 images) as workflow artifacts. **20 STL files**, **11 plates**, **12 3MF files** (combined project `smartphone-organizer_v6.6.3mf`), 30 images. |
 | v6.5 | **Closed tenon pockets on all walls:** As previously only on the PSU walls, now all seven walls have closed pockets at their top edge for the tenons of the wall or rack plate above. The tenons of all walls are `deck_tenon_w` wide (default 3 mm; `max(1,2; min(3; wall − 1,6))`) and centred in the wall thickness, the pockets `deck_pocket_w` wide (3.1 mm) and also centred (with `wall = 5`, 0.95 mm of wall per side; with `wall = 3`, 0.75 mm); the plate holes and the eight blind pockets of the base plate are also only 3.1 mm wide and centred. The rack plate keeps its narrow tenons. The walls remain closed on the outer and inner faces (open only at the top). Volumes: base plate 117.4 → **118.5 cm³**, plate 49.8 → **50.4 cm³**, box rear wall 60.6 → **60.5 cm³**, box side walls 49.0 → **48.9 cm³** each, PSU walls front/rear 34.2 → **34.0 cm³**, left 23.9 → **23.7 cm³**, right (cable) 23.5 → **23.2 cm³**; standard 877.8 → **878.3 cm³** (unrounded 878.26 cm³), with watch holders 1121.3 → **1121.8 cm³** (unrounded 1121.79 cm³). Test `pocket_closed` now checks all six wall types on both wall faces (0.1 cm³); all **29 tests** and variants (`wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`, `n_slots = 8, watch_row = 9`) pass, as does OpenSCAD 2021.01. **20 STL files**, **11 plates**, **12 3MF files** (combined project `smartphone-organizer_v6.5.3mf`). |
 | v6.4 | **Watch holders for closed bands – band around the column, puck at the front:** The three watch holders are now wrist-like columns (52 × 32 mm, corner radius 4 mm, circumference about 161 mm) around which the watch is placed from above with its **band closed**; the watch no longer needs to be opened. The charging adapter sits in a **U-shaped seat open at the front and top** in the front face (inserted from above, cable exits at the top); the watch lies **on its side** (12-6 horizontal) with its back on the puck, display facing forward. The column is tilted 5° to the rear (the puck points slightly upward and rests on the pocket floor); the flare leads from 10 × 12 to 52 × 32 mm at 21 mm height; `watch_h = 70` mm puck centre above the deck, column top 97 mm above the deck, print height 99.9 mm. The column is hollow inside (3.5 mm wall, chamber open at the top) and printable without supports. The previous parameters `watch_tilt` and `watch_cable` are removed. Volumes: watch holders Galaxy 30.7 → **81.2 cm³**, Withings 30.3 → **75.3 cm³**, Xplora 33.0 → **87.0 cm³** (together 93.9 → **243.5 cm³**, unrounded 243.53 cm³); total volume standard 877.8 cm³ (26 parts; unrounded 877.88 cm³), with watch holders 971.8 → **1121.3 cm³** (sum of rounded individual volumes; unrounded 1121.41 cm³). Tests `watch_fit`, `watch_cases`, `watch_rack`, `watch_foot` (0.6 cm³), `watch_fins`, `watch_side_by_side`, and `fin_free` adapted to the new geometry; all **29 tests** and variants (`n_slots = 8, watch_row = 9`, `wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`) pass. **20 STL files**, **11 plates** (plate 11: watch holders, 99.9 mm high), and **12 3MF files** (combined project `smartphone-organizer_v6.4.3mf`). |
 | v6.3 | **Continuous grooves in the rack plate – fins and watch holders freely placeable:** The grooves of the upper groove layer are now **15 continuous narrow grooves** (5 columns × 3 grooves side by side, each 2.1 mm wide, 3 mm deep) that run **without interruption from front to back** (y = `rim_w` = 3 mm to y = `rack_d` − `rack_t`/2 = 157.4 mm). Matching this, fins and watch holders carry **3 continuous ribs** per column (2 mm wide, 12 mm long in y, 2.9 mm high; anchored in the foot plate with `fin_rib_embed = 0.2`, `fin_rib_inset = 0.02` clear of the end edges of the foot plate) and a foot plate 10 × 12 × 1.2 mm on the deck. Every fin and every watch holder can be plugged in along the grooves at any y position; the spacing between fins is freely selectable (friction fit `fit = 0.1`). The preview still shows fin and watch holder rows on the previous grid (`fyr(i)`), the watch holders in columns 1, 3, and 5. Volumes: rack plate 159.7 → **152.7 cm³** (7.0 cm³ lighter thanks to the continuous grooves; the honeycomb layer is solid under the five continuous groove strips with 1.5 mm each), fin 14.3 → **14.5 cm³**, rear fin 23.8 → **24.0 cm³**, watch holders 30.7/30.2/32.9 → **30.7/30.3/33.0 cm³** (together 93.9 cm³); total volume standard 883.4 → **877.8 cm³** (26 parts; unrounded 877.9 cm³), with watch holders 977.2 → **971.8 cm³** (unrounded 971.8 cm³). Rack depth, wall thicknesses, tenons, and pockets remain unchanged. New test `fin_free` (fin and watch holder 17.3 mm beside the first standard row in the continuous grooves, empty); all **29 tests** and variants (`n_slots = 8, watch_row = 9`, `wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`) pass. **20 STL files** (all single-shell, also exportable with OpenSCAD 2021.01), **11 plates**, and **12 3MF files** (combined project `smartphone-organizer_v6.3.3mf`). The rack plate is still printed flipped; the continuous 2.1 mm grooves are covered by the lower layer with long, straight bridges. |

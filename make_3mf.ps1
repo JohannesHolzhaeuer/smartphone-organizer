@@ -20,7 +20,7 @@
     plate_9.3mf    4 fins
     plate_10.3mf   3 fins (including the tall tablet fin)
     plate_11.3mf   3 watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), upright,
-                    slim 10 x 10 mm stem on the right under the Ø50 mm round platform,
+                    slim round Ø10 mm stem on the right under the Ø50 mm round platform,
                     platform offset 18 mm and floating, tilted 45°, display facing the front,
                     adapter pocket + cable slot
 

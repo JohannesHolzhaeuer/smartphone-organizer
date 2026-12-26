@@ -53,7 +53,7 @@ Shot 'v6_rack'         @('--imgsize=1600,1200', '--viewall', '--autocenter', '--
 Shot 'v6_psu'          @('--imgsize=1600,1200', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,62,0,55,0', '-D', 'part="psu_only"')
 Shot 'v6_drawer_level' ($iso + @('-D', 'part="drawer_level_only"'))
 Shot 'v6_drawer'       ($iso + @('-D', 'part="drawer_exploded"'))
-# Front power-supply wall in print orientation: 6 USB slot holes aligned with the compartments, a solid frame around each hole
+# Front power-supply wall in print orientation: 6 USB slot holes evenly distributed and centred on the wall, a solid frame around each hole
 Shot 'v6_cable_wall'   @('--imgsize=1600,700', '--projection=o', '--camera=102,25.5,240,102,25.5,0', '-D', 'part="psu_wall_front"')
 
 # Detail views of the plug-in connections (exploded views, preview mode = colors per part, fixed camera)
@@ -77,7 +77,7 @@ Shot 'v6_holder'        @('--imgsize=1200,900', '--viewall', '--autocenter', '--
 Shot 'v6_holder_detail' @('--imgsize=1200,900', '--projection=perspective', '--camera=54,52,214,31,10,197',
                          '-D', 'which="holder_close"') $Detail
 # Watch holders (v6.6): three holders side by side with charging adapters and watches on the rack plate;
-# each stands upright on its groove foot (3 ribs + foot plate 10 x 12 mm), with a slim 10 x 10 mm stem on the
+# each stands upright on its groove foot (3 ribs + foot plate 10 x 12 mm), with a slim round Ø10 mm stem on the
 # right under the Ø50 mm round platform (offset 18 mm), platform tilted 45° with the display facing the front,
 # adapter pocket + cable slot
 Shot 'v6_watches'     @('--imgsize=1400,900', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,60,0,35,0',
