@@ -1,530 +1,590 @@
 /* =====================================================================
-   Multi-Device-Ladestation v6.3 - parametrisches Stecksystem
+   Multi-Device Charging Station v6.6 - parametric slot-together system
    =====================================================================
 
-   Fuer Smartphones, Powerbanks und Tablets in Huellen. Die Geraete
-   stehen quer auf ihrer langen Kante zwischen Quer-Fins und lehnen
-   nach hinten zurueck (wie Teller in einem Abtropfgestell).
+   For smartphones, power banks and tablets in cases. Since v6.6 the
+   lid (rack) is rotated by 90 degrees: the devices stand SIDE BY SIDE
+   (slot 1 on the left, slot n_slots on the right). Each device stands on its
+   long edge in the depth direction (y) and leans to the right against the fin
+   next to it; longer devices protrude at the front/back. The fin blades
+   run from front to back (y) and are shorter (fin_len = base_d -
+   2*fin_y0 = 131 mm). The box footprint remains base_w x base_d
+   (default 210 x 145 mm).
 
-   PARAMETRISCH (MakerWorld "Parametric Model Maker" / OpenSCAD-
-   Customizer): Alle Stellparameter stehen in Customizer-Abschnitten
-   (Blockkommentare der Form [Name]), die daraus berechneten Werte
-   folgen dahinter. Die Standardwerte
-   erzeugen das Modell v6.3 (3 Smartphones 6", 2 Powerbanks,
-   1 Tablet 10"); drei optionale Uhrenhalter mit Ladeadapter-Aufnahme
-   sind eigene Druckteile (watch_row = 0: nicht montiert). Zum Drucken
-   unter "Ausgabe" ein Teil waehlen und als STL laden; "Zusammenbau"
-   zeigt alles (nur Vorschau).
+   PARAMETRIC (MakerWorld "Parametric Model Maker" / OpenSCAD
+   Customizer): all adjustment parameters are in Customizer sections
+   (block comments of the form [Name]), followed by the values calculated
+   from them. The default values generate model v6.6 (2
+   power banks, 3 smartphones 6", 1 tablet 10"); three optional
+   watch holders with charging-adapter pocket are separate printed parts
+   (watch_row = 0: not mounted). To print, select a part under "Output" and
+   load it as STL; "Assembly" shows everything (preview only).
 
-   Grundflaeche: base_w x base_d mm. Stapel von unten nach oben:
-      Schubladen-Ebene = Bodenplatte + 3 Waende (vorn offen) + Schublade
-      Netzteil-Ebene  = Platte + 4 Waende (geschlossen), Kabel rechts
-     Rack            = Rack-Platte + (n_slots + 1) Quer-Fins
+   Footprint: base_w x base_d mm. Stack from bottom to top:
+      Drawer level  = base plate + 3 walls (open at the front) + drawer
+      PSU level     = plate + 4 walls (closed); USB cable at the front,
+                      mains cable (C7) at the back right
+      Rack          = rack plate + (n_slots + 1) transverse fins
 
-   Stecksystem: Kein Druckteil ist groesser als eine Platte oder eine
-   Wand. Alle Waende, Fins und Schubladen-Teile werden einzeln und FLACH
-   gedruckt (nur 3-5 mm hoch) und nur zusammengesteckt - ohne Schrauben,
-   Kleber oder Stifte.
-      1. Wand -> Platte: Jede Wand steht mit ihrer Unterkante auf der
-         Platte. Zwei schmale Zapfen (10 x 3 x 6 mm, mittig in der
-         Wanddicke) an der Unterkante ragen durch die Platte und 3 mm in
-         die geschlossenen Taschen an der Oberkante der Wand darunter.
-         Die Zapfen sitzen mit wenig Luft (fit_tenon): die Verbindung
-         haelt durch Reibung, laesst sich aber wieder loesen.
-      2. Wand -> Wand (Ecken): Ausklinkungen an den Enden von Vorder- und
-         Rueckwand, die Seitenwaende stecken darin.
-      3. Platten: Die Bodenplatte (unterste Platte, 7 mm dick) hat keine
-         Zapfen, nur geschlossene Taschen fuer die Zapfen der untersten
-         Waende. Alle Platten darueber (Decke der Schubladen-Ebenen, Boden
-         des Netzteil-Fachs) haben nur durchgehende, schmale Loecher: die
-         Zapfen der Waende darueber greifen durch sie in die Taschen der
-         Waende darunter.
-      4. Geschlossene Taschen an allen Waenden: Die Taschen an der
-         Oberkante jeder Wand (auch der Netzteil-Waende) sind nur so breit
-         wie die schmalen Zapfen und mittig in der Wanddicke; an beiden
-         Wandflaechen bleibt Material stehen (nur nach oben offen).
-         Netzteil-Kasten -> Rack-Platte: Die Rack-Platte (immer ganz oben)
-         hat an ihrer Unterseite acht schmale Zapfen (3 mm breit); sie
-         greifen in die geschlossenen Taschen an der Oberkante der
-         Netzteil-Waende.
-    5. Fin -> Rack-Platte (Deckel): Die Rack-Platte ist zweischichtig -
-       unten eine Wabenschicht, darueber eine Rillenschicht. Darin liegen
-       5 Spalten nebeneinander, je Spalte 3 schmale Rillen (2 mm breit)
-       durchgehend von vorn nach hinten; die Fins haben passende schmale
-       Rippen mit einer Fussplatte auf dem Deck und lassen sich entlang
-       der Rillen frei positionieren (Abstand selbst festlegen).
-     6. Schublade: Blende mit Taschen, Seitenwaende, Rueckwand mit
-        Ausklinkungen, Boden mit Nut und Feder (steckt in der Blende) - ebenfalls nur gesteckt.
-    Rechte Waende: Die rechten Seitenwaende des Schubladen-Kastens und der
-    Schublade sind im Zusammenbau Spiegelbilder der linken (gleiche
-    Aussenflaeche, Waben-Haut innen, Zapfen oben) und deshalb eigene
-    Druckteile (wall_side_r, drawer_side_r) - kein zweites Exemplar des
-    linken Teils: Zapfen, Anschlagblock und Gabeln liegen nicht symmetrisch
-    zur Wandmitte, ein nur gedrehtes Teil wuerde nicht passen.
+   Slot-together system: no printed part is larger than a plate or a
+   wall. All walls, fins and drawer parts are printed individually and FLAT
+   (only 3-5 mm high) and only plugged together - without screws,
+   glue or pins.
+      1. Wall -> plate: every wall stands with its bottom edge on the
+         plate. Two narrow tenons (10 x 3 x 6 mm, centred in the
+         wall thickness) on the bottom edge pass through the plate and 3 mm into
+         the closed pockets on the top edge of the wall below.
+         The tenons fit with little clearance (fit_tenon): the joint
+         holds by friction but can be released again.
+      2. Wall -> wall (corners): rebates at the ends of the front and
+         back walls, in which the side walls sit.
+      3. Plates: the base plate (lowest plate, 7 mm thick) has no
+         tenons, only closed pockets for the tenons of the lowest
+         walls. All plates above it (top of the drawer levels, bottom
+         of the PSU compartment) have only through, narrow holes: the
+         tenons of the walls above reach through them into the pockets of the
+         walls below.
+      4. Closed pockets on all walls: the pockets on the
+         top edge of every wall (including the PSU walls) are only as wide
+         as the narrow tenons and centred in the wall thickness; material
+         remains on both wall faces (open only towards the top).
+         PSU box -> rack plate: the rack plate (always at the very top)
+         has eight narrow tenons on its underside (3 mm wide); they
+         engage in the closed pockets on the top edge of the
+         PSU walls.
+      5. Fin -> rack plate (lid): the rack plate is two-layered -
+         a honeycomb layer below, a groove layer above. It contains
+         5 columns (side by side in the depth direction y), each column with 3 narrow
+         grooves (2 mm wide) running continuously from left to right (x); the
+         fins have matching narrow ribs with a foot plate on the
+         deck and can be positioned freely along the grooves
+         (spacing chosen freely).
+      6. Drawer: front panel with pockets, side walls, back wall with
+         rebates, bottom with tongue and groove (plugs into the front panel) -
+         also only plugged together.
+    Right walls: the right side walls of the drawer box and of the
+    drawer are mirror images of the left ones in the assembly (same
+    outer face, honeycomb skin inside, tenons on top) and therefore separate
+    printed parts (wall_side_r, drawer_side_r) - not a second copy of the
+    left part: tenons, stop block and forks are not symmetrical
+    about the wall centre, a merely rotated part would not fit. The right
+    PSU wall, in contrast, is the same smooth honeycomb part as the left
+    one (psu_wall_side) and is rotated by 180 degrees in the assembly.
 
-   Rollen, Schienen, Auszugssperre (v4.4): Die Schublade steht auf vier
-   losen Rollen in Gabeln an den Seitenwaenden (with_rollers) und ist
-   dadurch um roller_d angehoben. Schienen an den Kasten-Seitenwaenden
-   fuehren sie; Fanglaschen am Boden schlagen nach stop_travel mm Auszug
-   auf Anschlagbloecke (with_stop).
+   Rollers, rails, pull-out stop (v4.4): the drawer stands on four
+   loose rollers in forks on the side walls (with_rollers) and is
+   therefore raised by roller_d. Rails on the box side walls
+   guide it; catch tabs on the bottom hit stop blocks after stop_travel mm
+   of travel (with_stop).
 
-    Rundungen (round_edges): nur Aussenkanten (Plattenrand,
-   Fin-Oberkanten, Blende vorn, oberer Rand der Schubladen-Waende); alle
-   Kanten in Steckverbindungen bleiben scharf. 12-Eck mit flachen
-   Facetten oben/unten/am Scheitel (exakte Aussenmasse).
+   Roundings (round_edges): only outer edges (plate rim,
+   front panel front, upper edge of the drawer walls, fin top and end edges
+   when no cable clamp is fitted); all edges in plugged joints remain sharp.
+   The fin top edge under the cable clamp stays sharp (no edge fillet across
+   the blade thickness), only the upper blade corners keep their fin_r
+   rounding in the blade plane. 12-sided with flat
+   facets top/bottom/at the apex (exact outer dimensions).
 
-    Waben (wall_style): Hexagon-Oeffnungen (hex_c / hex_t) in Platten,
-    Waenden, Fins, Blende und Schublade mit hex_border mm massivem Rand;
-    massiv bleiben Nut, Zapfen, Taschen, Wandenden, Fin-Fuesse und
-    -Oberkanten, die Kabelhalter und der 2-mm-Rahmen um jedes Kabel-
-    Langloch (das volle Wabenmuster bleibt).
-    Standard: "honeycomb_open" = Waben offen (keine Haut; beide Seiten
-    zeigen die offenen Zellen, nichts wird ueber Zellen gedruckt).
-    Option "honeycomb_skin": Haut (hex_skin mm) auf einer Seite.
+   Honeycomb (wall_style): hexagonal openings (hex_c / hex_t) in plates,
+   walls, fins, front panel and drawer with hex_border mm solid border;
+   solid remain groove, tenons, pockets, wall ends, fin feet and
+   top edges, the cable clamps and the 2-mm frame around each cable
+   slot (the full honeycomb pattern remains).
+   Default: "honeycomb_open" = open honeycomb (no skin; both sides
+   show the open cells, nothing is printed over cells).
+   Option "honeycomb_skin": skin (hex_skin mm) on one side.
 
-    Drucklage: Jedes Teil liegt mit einer Flaeche auf dem Druckbett. Bei
-    "Waben offen" ist die Lage gleichgueltig (durchgehende Oeffnungen). Bei
-    "Waben mit Haut" liegt die Haut moeglichst auf dem Druckbett (erste
-    Schicht, kein Ueberdrucken der offenen Zellen): dafuer werden
-    die Platten (ausser der Bodenplatte), Schubladen-Boden, Schubladen-Seitenwaende und die
-    Netzteil-Waende links/rechts zum Drucken gewendet (Module *_p); die
-    Blende liegt bereits mit der Haut unten. Die Rack-Platte wird immer gewendet,
-    weil ihre Zapfen in Einbaulage nach unten zeigen. Nicht gewendet werden koennen
-    die Bodenplatte (Taschen oben), Rueckwaende (Blatt-Ausklinkung innen), Fins
-    (Kabelhalter) und Kasten-Seitenwaende mit Schiene und Anschlagblock.
+   Print orientation: every part lies with one face on the print bed. With
+   "open honeycomb" the orientation does not matter (through openings). With
+   "honeycomb with skin" the skin lies on the print bed if possible (first
+   layer, no printing over open cells): for this, the
+   plates (except the base plate), drawer bottom, drawer side walls and the
+   three PSU walls (front, back, sides) are flipped for printing (modules *_p); the
+   front panel already lies with the skin at the bottom. The rack plate is always flipped,
+   because its tenons point downwards in the installed position. They cannot be flipped:
+   the base plate (pockets on top), back walls (blade rebate inside), fins
+   (cable clamp) and box side walls with rail and stop block.
 
-    Kabel: alle Oeffnungen in der RECHTEN Seitenwand des Netzteil-
-    Kastens. Die Wand traegt dasselbe flaechige Wabenmuster wie die
-    linke Wand (volle Flaeche, drei Reihen bei 45 mm). Die waagerechten
-    Langloecher liegen mittig (Wandmitte) und haben einen 2 mm breiten
-    massiven Rahmen (cable_frame): n_usb USB-C-Loecher (14 x 8 mm, das
-    Steckergehaeuse bis ca. 11 x 6 mm passt liegend durch) und dahinter
-    das Loch fuer das Netzkabel (C7, 21 x 11 mm). Der Rahmen ueberdeckt
-    die Wabenstege, die ovalen Oeffnungen bleiben so klar erkennbar.
+   Cables (v6.6): the USB-C slots (14 x 8 mm, one per slot, centred on the
+   wall) sit in the FRONT PSU wall
+   (psu_wall_front), the mains cable hole (C7, 21 x 11 mm) in the BACK
+   PSU wall (psu_wall_back) on the right. Both walls carry the full
+   honeycomb pattern; around each slot is a 2 mm wide solid frame
+   (cable_frame) that covers the honeycomb webs. The side
+   PSU walls are smooth (psu_wall_side, 2x the same part).
 
-    Kabelhalter (with_holder): oben auf jedem Fin rechts ein niedriger
-    C-Ring, der LAENGS auf der Fin-Oberkante sitzt (Kanal parallel zur
-    Fin-Laenge, 12 mm lang, Kanalunterkante = Fin-Oberkante) und mit dem
-    Fin mitgedruckt wird; ein Sattel in der Blattebene verbindet den Ring
-    mit dem Blatt und laeuft als Nase (fin_holder_nose mm) ueber das
-    Fin-Ende. Die Oeffnung zeigt nach oben: das Kabel wird von oben in
-    den Schlitz gedrueckt, die Lippen schnappen ueber es hinweg. Es kommt
-    von rechts aus dem Netzteil-Fach, laeuft laengs durch den Halter und
-    faellt vor dem Halter zum USB-Port des Geraets ab. Alle Fins tragen
-    den Halter an derselben Stelle (Einbaulage rechts, beginnend
-    fin_holder_gap mm rechts neben dem rechten Ende der Geraete), damit
-    keines mit seiner Front anstoesst. Hinter einem Tablet-Fach ist der
-    Fin hoch (fin_h_tab); dort wird der Halter nach hinten versetzt, weil
-    die Rueckflaeche des Tablets hinter der Fin-Oberkante ansteigt.
+   Cable clamp (with_holder): each fin carries, in the installed position at the front of
+   its top edge, a low C-ring that sits LENGTHWISE (channel
+   parallel to the fin length y, 12 mm long, channel bottom = fin top edge)
+   and is printed together with the fin; a saddle in the blade plane
+   connects the ring to the blade and runs as a nose (fin_holder_nose
+   mm) over the front fin end. The opening faces upwards: the cable
+   is pressed from above into the slot, the lips snap over it.
+   It comes from the front out of the PSU compartment (USB hole in
+   psu_wall_front), runs lengthwise through the clamp and drops next to the
+   clamp to the USB port of the device. The ring's left
+   rounding is flush with the left blade side and is offset to the right per fin type by
+   fin_holder_shift: thus it remains on the left at the back face of the device in the left slot
+   and on the right passes the face of the device in the right slot
+   (offset calculated from lean and slot width,
+   see fin_holder_shift_std / fin_holder_shift_tab). All
+   standard fins are identical (fin), only the fin behind a tablet slot
+   is taller (fin_rear, fin_h_tab).
 
-   Uhrenhalter (watch_galaxy / watch_withings / watch_xplora): Je ein
-   Halter fuer Galaxy Watch 7 BT (runder Ladeadapter Samsung EP-OR900),
-   Withings ScanWatch (runder Lade-Puck) und Xplora Kidzi (Magnet-Pogo-
-   Ladekabel). Jeder Halter hat EINEN Fuss im Rillenraster (eine Spalte
-   mit drei durchgehenden schmalen Rippen, wie ein Fin-Fuss) und steckt
-   in einer der fuenf Spalten; drei Halter stehen nebeneinander in den
-   Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210) statt des Fins.
-   Die Rillen laufen durchgehend von vorn nach hinten, sodass Fin- und
-   Uhrenhalter-Reihen frei entlang der Rillen gesteckt werden koennen.
-   Jeder Halter ist eine handgelenkaehnliche Saeule (52 x 32 mm, umlaufend
-   rund 161 mm), um die die Uhr mit GESCHLOSSENEM Band von oben gelegt
-   wird (Band um die Saeule, wie um ein Handgelenk). Der Ladeadapter sitzt
-   in einer nach vorn offenen U-Aufnahme in der
-   Vorderflaeche; die Uhr liegt seitlich (12-6 waagerecht) mit der
-   Rueckseite auf dem Adapter, das Display zeigt nach vorn. Die
-   Adapter-Oberflaeche steht watch_proud mm ueber der Vorderflaeche. Die
-   Saeule ist um watch_lean = 5 Grad nach hinten geneigt: der Puck zeigt
-   leicht nach oben und liegt auf seinem Taschenboden (faellt nicht nach
-   vorn heraus), Druck ohne Stuetzen. Das Ladekabel laeuft oben aus der
-   offenen U-Aufnahme heraus. Die Halter sind hohl (keine Waben: 3,5 mm
-   Wand, Kammer nach oben offen) und werden aufrecht auf dem Fuss gedruckt
-   (Fussrippen mit Fussplatte, Auslauf 10 x 12 auf 52 x 32 mm in 21 mm
-   Hoehe, Saeule; Puck-Mitte watch_h = 70 mm ueber dem Deck,
-   Saeulenoberkante 97 mm ueber dem Deck) - keine Stuetzen. Um die Halterreihe muessen zwei Faecher davor und zwei
-   dahinter leer bleiben (slot = "none"); Beispiel: n_slots = 8,
-   watch_row = 9.
+   Watch holders (watch_galaxy / watch_withings / watch_xplora): one
+   holder each for Galaxy Watch 7 BT (round charging adapter Samsung EP-OR900),
+   Withings ScanWatch (round charging puck) and Xplora Kidzi (magnetic pogo
+   charging cable). The geometry corresponds to v6.3.0 and is rotated by
+   90 degrees with the lid: each holder has ONE foot in the groove grid (one
+   column with three continuous narrow ribs, like a fin foot) and
+   plugs into one of the five columns; the three holders stand side by side in
+   the depth direction y in columns 0, 2 and 4 (spacing
+   52.5 mm at base_d = 145) instead of the fin. The grooves run continuously
+   from left to right, so fin and watch-holder rows can be freely plugged
+   along the grooves. Each holder has a slim round Ø10 mm stem on the right side
+   under the platform (offset watch_stem_off = 18 mm); there is no flare
+   because the stem diameter equals the foot width. The cantilevered Ø50 mm
+   platform floats almost freely above the deck and is tilted by watch_tilt =
+   45 degrees so the display faces the front (tilted 45° up); the watch rests with its back
+   on the charging adapter in a pocket of the platform (adapter stands watch_proud mm
+   proud, the charging cable exits through an open cable slot with
+   clamp); the foot still has 3 ribs in the grooves. It is printed upright on the foot
+   (foot plate 10 x 12 mm) - no supports. Around the
+   holder row two slots on the left and two on the right must remain empty
+   (slot = "none"); example: n_slots = 8, watch_row = 9.
 
-   Druck: Jedes Teil wird in seiner Drucklage ausgegeben (liegend,
-   Unterseite auf z = 0), keine Stuetzen.
+   Printing: every part is output in its print orientation (lying flat,
+   underside on z = 0), no supports.
    ===================================================================== */
 
-/* [Ausgabe] */
-// Zu druckendes Teil. "Zusammenbau" zeigt alles (nur Vorschau); zum Drucken ein Teil wählen und als STL herunterladen.
-part = "assembly"; // [assembly:Zusammenbau (Vorschau), layout:Alle Teile nebeneinander (Vorschau), rack_only:Rack (Vorschau), psu_only:Netzteil-Kasten (Vorschau), drawer_level_only:Schubladen-Kasten (Vorschau), drawer_exploded:Schublade (Vorschau), base_plate:Bodenplatte (unterste Platte, nur mit Taschen), plate:Platte (Decke der Schubladen-Ebenen, Boden des Netzteil-Fachs), rack_plate:Rack-Platte (Waben + Rillen, mit Zapfen), wall_back:Rückwand Schubladen-Kasten, wall_side:Seitenwand Schubladen-Kasten links, wall_side_r:Seitenwand Schubladen-Kasten rechts (Spiegelbild), psu_wall_fb:Netzteil-Wand vorn und hinten, psu_wall_side:Netzteil-Wand links, psu_wall_cable:Netzteil-Wand rechts mit Kabel-Löchern, fin:Fin Standard, fin_rear:Fin hinter Tablet-Fach (hoch), watch_galaxy:Uhrenhalter Galaxy Watch 7 (Ladeadapter EP-OR900), watch_withings:Uhrenhalter Withings ScanWatch (Lade-Puck), watch_xplora:Uhrenhalter Xplora Kidzi (Magnet-Ladekabel), drawer_front:Blende der Schublade, drawer_bottom:Boden der Schublade, drawer_side:Seitenwand der Schublade links, drawer_side_r:Seitenwand der Schublade rechts (Spiegelbild), drawer_back:Rückwand der Schublade, roller:Rolle]
-// Geräte im Zusammenbau anzeigen
+/* [Output] */
+// Part to print. "Assembly" shows everything (preview only); to print, choose a part and download it as STL.
+part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy:Watch holder Galaxy Watch 7 (charging adapter EP-OR900), watch_withings:Watch holder Withings ScanWatch (charging puck), watch_xplora:Watch holder Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
+// Show devices in assembly
 show_devices = true;
 
-/* [Gerätehalterungen] */
-// Anzahl der Fächer (1 bis 8). Jedes Fach hat vor und hinter sich einen Fin.
+/* [Device holders] */
+// Number of slots (1 to 8). Each slot has a fin on the left and right.
 n_slots = 6; // [1:1:8]
-// Fach 1 (vorderstes)
-slot_1 = "pbank"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 2
-slot_2 = "pbank"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 3
-slot_3 = "phone"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 4
-slot_4 = "phone"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 5
-slot_5 = "phone"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 6
-slot_6 = "tablet"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 7
-slot_7 = "none"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
-// Fach 8 (hinterstes)
-slot_8 = "none"; // [none:leer, pbank:Powerbank, phone:Smartphone, tablet:Tablet]
+// Slot 1 (leftmost)
+slot_1 = "pbank"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 2
+slot_2 = "pbank"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 3
+slot_3 = "phone"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 4
+slot_4 = "phone"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 5
+slot_5 = "phone"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 6
+slot_6 = "tablet"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 7
+slot_7 = "none"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
+// Slot 8 (rightmost)
+slot_8 = "none"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tablet]
 
-/* [Schubladen] */
-// Anzahl der Schubladen-Ebenen (jede Ebene: Bodenplatte, 3 Wände, Schublade)
+/* [Drawers] */
+// Number of drawer levels (each level: base plate, 3 walls, drawer)
 drawer_levels = 1; // [1:1:4]
-// Höhe einer Schubladen-Ebene in mm (inkl. Bodenplatte)
+// Height of one drawer level in mm (incl. base plate)
 drawer_h = 100; // [60:5:160]
-// Schublade auf Rollen (4 lose Rollen in Gabeln an den Seitenwänden)
+// Drawer on rollers (4 loose rollers in forks on the side walls)
 with_rollers = true;
-// Ausziehsperre (Fanglaschen am Schubladen-Boden, Anschlagblöcke und Schienen an den Kastenwänden)
+// Pull-out stop (catch tabs on the drawer bottom, stop blocks and rails on the box walls)
 with_stop = true;
 
-/* [Netzteil-Fach] */
-// Innenhöhe des Netzteil-Fachs in mm (40: zwei Waben-Reihen, ab 45 drei Reihen in allen vier Wänden)
+/* [Power-supply compartment] */
+// Inner height of the PSU compartment in mm (40: two honeycomb rows, from 45 three rows in all four walls)
 psu_h_inner = 45; // [40:1:120]
 
-/* [Kabeldurchlässe] */
-// Anzahl der USB-Langlöcher in der rechten Netzteil-Wand (üblicherweise so viele wie Fächer)
+/* [Cable openings] */
+// Number of USB slots in the front PSU wall (usually as many as slots)
 n_usb = 6; // [0:1:8]
-// Loch für das Netzkabel (C7-Stecker)
+// Hole for the mains cable (C7 connector)
 with_c7 = true;
 
-/* [Wände] */
-// Bauart der Platten, Wände, Fins, Blende und Schublade
-wall_style = "honeycomb_open"; // [honeycomb_open:Waben offen, honeycomb_skin:Waben mit Haut, solid:Massiv]
-// Waben auch in den Bodenplatten (sonst geschlossene Platten)
+/* [Walls] */
+// Style of plates, walls, fins, front panel and drawer
+wall_style = "honeycomb_open"; // [honeycomb_open:open honeycomb, honeycomb_skin:honeycomb with skin, solid:solid]
+// Honeycomb also in the base plates (otherwise closed plates)
 hex_plate = true;
 
-/* [Kabelhalter] */
-// Kabelhalter (C-Ring, liegt längs oben auf der Fin-Oberkante, Öffnung nach oben) mitdrucken
+/* [Cable clamps] */
+// Print the cable clamp (C-ring, sits lengthwise on top of the fin top edge, opening upwards) together with the fin
 with_holder = true;
-// Innendurchmesser der Kabelhalter in mm (passend zum Kabel, z. B. 4,4 für nylonummantelte USB-Kabel)
+// Inner diameter of the cable clamps in mm (matching the cable, e.g. 4.4 for nylon-sheathed USB cables)
 holder_d = 4.4; // [3:0.2:8]
 
-/* [Uhrenhalter] */
-// Höhe der Puck-Mitte über der Rack-Platte in mm (Fins sind 40 bzw. 80 mm hoch; die Uhr mit geschlossenem Band wird von oben über die Säule gelegt)
+/* [Watch holders] */
+// Height of the watch platform above the rack plate in mm (fins are 40 or 80 mm high; the platform must reach above the 40-mm fins of neighbouring rows)
 watch_h = 70; // [70:5:90]
-// Luft in der Ladeadapter-Aufnahme in mm (0.4 = 0.2 je Seite)
+// Clearance in the charging-adapter pocket in mm (0.4 = 0.2 per side)
 watch_fit = 0.4; // [0.2:0.1:1]
-// Fin-Reihe, in der die drei Uhrenhalter statt eines Fins sitzen (1 = vorn ... n_slots+1 = hinten; 0 = nicht montiert). Ringsum zwei Fächer leer lassen (slot = "none"); Beispiel: n_slots = 8, watch_row = 9 (Fächer 1-6 wie Standard, 7-8 leer).
+// Width of the cable in the open cable slot of the watch platform in mm
+watch_cable = 3.5; // [2.5:0.05:5]
+// Fin row in which the three watch holders sit instead of a fin (1 = left ... n_slots+1 = right; 0 = not mounted). Leave two slots empty on the left and right (slot = "none"); example: n_slots = 8, watch_row = 9 (slots 1-6 as default, 7-8 empty).
 watch_row = 0; // [0:1:9]
 
 /* [Box] */
-// Breite der Box in mm (höchstens 250: die Bodenplatte muss auf das 256-mm-Druckbett des P1S/X1C passen)
+// Width of the box in mm (at most 250: the base plate must fit the 256-mm print bed of the P1S/X1C)
 base_w = 210; // [160:5:250]
-// Tiefe der Box in mm. Das Rack braucht seine Rack-Tiefe (Konsole: "Rack-Tiefe"); ggf. hier erhöhen.
+// Depth of the box in mm (the fin blades get longer with depth; the devices stand side by side and protrude slightly at the front/back)
 base_d = 145; // [145:5:220]
 
-/* [Erweitert] */
-// Steck-Luft fuer Fin-Fuesse, Schublade und Rollen: Schlitz/Nut/Tasche = Teil + Luft (0.1 = fest sitzend; bei strammem Sitz erhöhen, bei lockerem Sitz verringern)
+/* [Advanced] */
+// Plug clearance for fin feet, drawer and rollers: slot/groove/pocket = part + clearance (0.1 = snug fit; increase for tight fit, decrease for loose fit)
 fit = 0.1; // [0:0.05:0.6]
-// Luft für die Zapfen in Taschen und Platten-Löchern (0.1 = fest sitzend, hält durch Reibung; 0.2 = leicht gangbar; bei zu festem Sitz erhöhen)
+// Clearance for the tenons in pockets and plate holes (0.1 = snug fit, holds by friction; 0.2 = easy sliding; increase if too tight)
 fit_tenon = 0.1; // [0:0.05:0.6]
-// Wandstärke der Kästen
+// Wall thickness of the boxes
 wall = 5; // [3:1:8]
-// Plattenrand: so breit ist der Rand außen an jeder Platte massiv (die Zapfen-Löcher liegen darin)
+// Plate rim: the rim is this wide solid at the outer edge of each plate (the tenon holes lie in it)
 rim_w = 3; // [2:1:6]
-// Plattendicke
+// Plate thickness
 plate_t = 3; // [2:0.5:5]
-// Fin-Stärke
+// Fin thickness
 fin_t = 2.9; // [2:0.1:4]
-// Höhe der Fins (ohne Fuß)
+// Height of the fins (without foot)
 fin_h = 40; // [25:5:70]
-// Höhe der Fins hinter einem Tablet-Fach (ohne Fuß)
+// Height of the fins behind a tablet slot (without foot)
 fin_h_tab = 80; // [50:5:120]
-// Fachbreite Smartphone und Powerbank
+// Slot width smartphone and power bank
 slot_ph = 20; // [15:1:40]
-// Fachbreite Tablet
+// Slot width tablet
 slot_tab = 25; // [15:1:45]
-// Rundung der Außenkanten (false = alle Kanten scharf)
+// Rounding of outer edges (false = all edges sharp)
 round_edges = true;
-// Ecken-Radius der Platten und der Blende im Grundriss
+// Corner radius of plates and front panel in plan view
 corner_r = 4; // [0:1:10]
-// Zellweite der Waben (Abstand der gegenüberliegenden Seiten)
+// Honeycomb cell size (distance between opposite sides)
 hex_c = 6; // [4:0.5:12]
-// Steg zwischen den Wabenzellen (= 4 Perimeter à 0,42 mm)
+// Web between honeycomb cells (= 4 perimeters of 0.42 mm)
 hex_t = 1.7; // [0.8:0.1:3]
-// Massiver Rand um jede Wabenfläche
+// Solid border around each honeycomb area
 hex_border = 10; // [4:1:15]
-// Dicke der Waben-Haut auf der Innenseite (nur bei "Waben mit Haut"; eine Schicht = 0,2)
+// Thickness of the honeycomb skin on the inside (only with "honeycomb with skin"; one layer = 0.2)
 hex_skin = 0.2; // [0.2:0.2:0.8]
-// Smartphone inkl. Hülle: [Länge, Höhe (steht hoch), Dicke]
+// Smartphone incl. case: [length, height (standing upright), thickness]
 phone = [146, 70, 11];
-// Powerbank inkl. Hülle: [Länge, Höhe (steht hoch), Dicke]
+// Power bank incl. case: [length, height (standing upright), thickness]
 pbank = [140, 70, 16];
-// Tablet inkl. Hülle: [Länge, Höhe (steht hoch), Dicke]
+// Tablet incl. case: [length, height (standing upright), thickness]
 tablet = [250, 160, 8];
 
 /* [Hidden] */
-explode = 0;             // 1 = Explosionszeichnung (Vorschau)
-cut_y   = 0;             // > 0 = Schnittansicht: alles vor y = cut_y abschneiden (Vorschau)
-// Welche Kanten (ueber die Dicke) gerundet werden: [y = 0, y = D, x = 0, x = L] in Drucklage.
-// Gerundet werden nur Kanten, die im Zusammenbau AUSSEN liegen; Kanten in
-// Steckverbindungen (Wand-Ober-/Unterkanten und -Enden, Schubladen-Innenteile) bleiben scharf.
-no_round  = [false, false, false, false];   // Waende, Schubladen-Boden: alles scharf
-top_round = [false, true,  false, false];   // Schubladen-Waende: nur die obere Kante (Rand der offenen Schublade)
+explode = 0;             // 1 = exploded view (preview)
+cut_y   = 0;             // > 0 = section view: cut away everything in front of y = cut_y (preview)
+// Which edges (across the thickness) are rounded: [y = 0, y = D, x = 0, x = L] in print orientation.
+// Only edges that are OUTSIDE in the assembly are rounded; edges in
+// plugged joints (wall top/bottom edges and ends, drawer internal parts) remain sharp.
+no_round  = [false, false, false, false];   // walls, drawer bottom: all sharp
+top_round = [false, true,  false, false];   // drawer walls: only the upper edge (rim of the open drawer)
 $fn       = 48;
 
-// ------------------------- Abgeleitete Werte --------------------------
-// Pruefskripte setzen no_output = 1 vor dem include, damit die Ausgabe nicht laufen wird
-// (`use` importiert keine Variablen, `include` schon).
-hex_cut  = wall_style != "solid";                        // massive Variante = keine Waben
-skin_t   = wall_style == "honeycomb_skin" ? hex_skin : 0;   // Waben-Haut (0 = durchgehende Oeffnungen)
+// ------------------------- Derived values --------------------------
+// Test scripts set no_output = 1 before the include so that output does not run
+// (`use` does not import variables, `include` does).
+hex_cut  = wall_style != "solid";                        // solid variant = no honeycomb
+skin_t   = wall_style == "honeycomb_skin" ? hex_skin : 0;   // honeycomb skin (0 = through openings)
 
 slot_types = [slot_1, slot_2, slot_3, slot_4, slot_5, slot_6, slot_7, slot_8];
-slot_dev   = [for (i = [0 : n_slots - 1]) slot_types[i]];                     // Geraet je Fach
-// true, wenn Fach k (0-basiert) leer oder ausserhalb der Box liegt (fuer den Platz der Uhrenhalter)
+slot_dev   = [for (i = [0 : n_slots - 1]) slot_types[i]];                     // device per slot
+// true if slot k (0-based) is empty or outside the box (for the space of the watch holders)
 function slot_is_free(k) = k < 0 || k >= n_slots || slot_dev[k] == "none";
-// Uhrenhalter-Reihe r (1-basiert, Fin i = r - 1): zwei Fächer davor (i - 2, i - 1) und zwei dahinter (i, i + 1)
-// müssen leer sein, damit die runde Auflage nirgends an Fins oder Geräte stößt (Fach j 0-basiert: j = r-3 .. r).
+// Watch holder row r (1-based, fin i = r - 1): two slots on the left (i - 2, i - 1) and two on the right (i, i + 1)
+// must be empty so that the round platform does not hit fins or devices anywhere (slot j 0-based: j = r-3 .. r).
 function watch_slots_free(r) = len([for (j = [max(0, r - 3) : min(n_slots - 1, r)]) if (!slot_is_free(j)) 1]) == 0;
-slots      = [for (d = slot_dev) d == "tablet" ? slot_tab : slot_ph];          // Fachbreiten von vorn nach hinten
+slots      = [for (d = slot_dev) d == "tablet" ? slot_tab : slot_ph];          // slot widths from left to right
 
-// ----------------------------- Grundmasse -----------------------------
-psu_h     = psu_h_inner + plate_t;    // Hoehe der Netzteil-Ebene (inkl. Platte)
+// ----------------------------- Base dimensions -----------------------------
+psu_h     = psu_h_inner + plate_t;    // height of the PSU level (incl. plate)
 
-// --------------------------- Stecksystem v6 ---------------------------
-// Prinzip: Zapfen unten, Taschen oben. Jede Wand traegt an ihrer UNTERKANTE
-// zwei schmale Zapfen (tenon_l x tenon_h, quer zur Wand deck_tenon_w breit und
-// mittig in der Wanddicke) und an ihrer OBERKANTE zwei GESCHLOSSENE Taschen
-// (notch_h tief, deck_pocket_w breit und mittig in der Wanddicke; an beiden
-// Wandflaechen bleibt Material stehen). Der Zapfen einer Wand reicht durch die
-// Platte unter ihr (plate_t) und grip mm in die Tasche der Wand darunter; die
-// Platten-Loecher und die Taschen der Bodenplatte sind ebenfalls nur
-// deck_pocket_w breit. Die Zapfen der Rack-Platte greifen direkt in die
-// Taschen an der Oberkante der Netzteil-Waende. Die Bodenplatte hat keine
-// Zapfen, nur Taschen. Die Verbindungen halten allein durch Reibung (Luft
-// fit_tenon) - kein Formschluss gegen Abheben, alles laesst sich wieder trennen.
-chan_d      = 1;             // Tiefe der umlaufenden Nut im Schubladen-Boden
-chan_slack  = 0.3;           // Luft zwischen Wand und Nut der Schublade bzw. Schiene und Rueckwand
-grip        = 3;             // Greiftiefe: so tief reicht ein Zapfen in die Tasche der Wand darunter
-tenon_l     = 10;            // Zapfen-Laenge (entlang der Wand)
-tenon_h     = plate_t + grip;   // Zapfen-Hoehe unter der Wand-Unterkante: 6 (Platte + Greiftiefe)
-tenon_in    = 6;             // Zapfen-Abstand vom Wand-Ende (hinter der Blatt-Ausklinkung)
-notch_h     = grip + 0.3;    // Tasche an der Wand-Oberkante: 3,3 mm
-pocket_h    = plate_t + notch_h;     // Taschen-Tiefe der Bodenplatte: 6,3 (Zapfen-Ende 0,3 mm ueber dem Taschenboden)
-base_t      = 7;             // Dicke der Bodenplatte (Taschenboden 0,7 mm)
-// Geschlossene Taschen fuer alle Waende (v6.5, vorher nur an den Netzteil-Waenden fuer die Rack-Platte):
-// Die Zapfen aller Waende und der Rack-Platte sind schmaler als die Wand (deck_tenon_w) und mittig in
-// der Wanddicke; die Taschen an der Oberkante jeder Wand, die Platten-Loecher und die Taschen der
-// Bodenplatte sind deck_pocket_w breit. So bleibt an beiden Wandflaechen Material stehen.
-deck_tenon_w  = max(1.2, min(3.0, wall - 1.6));   // Zapfenbreite quer zur Wand: 3 bei wall = 5 (Tasche 3,1 -> 0,95 mm Wand je Seite)
-deck_pocket_w = deck_tenon_w + fit_tenon;         // Breite der geschlossenen Tasche und der Platten-Loecher quer zur Wand: 3,1
+// --------------------------- Slot system v6 ---------------------------
+// Principle: tenons below, pockets above. Each wall carries two narrow tenons on its BOTTOM EDGE
+// (tenon_l x tenon_h, across the wall deck_tenon_w wide and
+// centred in the wall thickness) and two CLOSED pockets on its TOP EDGE
+// (notch_h deep, deck_pocket_w wide and centred in the wall thickness; material
+// remains on both wall faces). The tenon of a wall reaches through the
+// plate below it (plate_t) and grip mm into the pocket of the wall below; the
+// plate holes and the pockets of the base plate are also only
+// deck_pocket_w wide. The tenons of the rack plate engage directly in the
+// pockets on the top edge of the PSU walls. The base plate has no
+// tenons, only pockets. The joints hold by friction alone (clearance
+// fit_tenon) - no positive locking against lifting, everything can be separated again.
+chan_d      = 1;             // depth of the continuous groove in the drawer bottom
+chan_slack  = 0.3;           // clearance between wall and groove of the drawer or rail and back wall
+grip        = 3;             // engagement depth: how deep a tenon reaches into the pocket of the wall below
+tenon_l     = 10;            // tenon length (along the wall)
+tenon_h     = plate_t + grip;   // tenon height below the wall bottom edge: 6 (plate + engagement depth)
+tenon_in    = 6;             // tenon distance from the wall end (behind the blade rebate)
+notch_h     = grip + 0.3;    // pocket on the wall top edge: 3.3 mm
+pocket_h    = plate_t + notch_h;     // pocket depth of the base plate: 6.3 (tenon end 0.3 mm above the pocket bottom)
+base_t      = 7;             // thickness of the base plate (pocket bottom 0.7 mm)
+// Closed pockets for all walls (v6.5, previously only on the PSU walls for the rack plate):
+// The tenons of all walls and of the rack plate are narrower than the wall (deck_tenon_w) and centred in
+// the wall thickness; the pockets on the top edge of every wall, the plate holes and the pockets of the
+// base plate are deck_pocket_w wide. This leaves material on both wall faces.
+deck_tenon_w  = max(1.2, min(3.0, wall - 1.6));   // tenon width across the wall: 3 at wall = 5 (pocket 3.1 -> 0.95 mm wall per side)
+deck_pocket_w = deck_tenon_w + fit_tenon;         // width of the closed pocket and plate holes across the wall: 3.1
 
-dw_h        = drawer_h - plate_t;                   // Hoehe der Schubladen-Kasten-Waende: 97
-pw_h        = psu_h_inner;                          // Hoehe der Netzteil-Kasten-Waende: 45
-yf_closed   = rim_w + wall / 2 + fit;             // Seitenwand-Anfang im geschlossenen Kasten: 5,6
-side_open   = base_d - 2 * rim_w - wall / 2 - fit; // Seitenwand im offenen Kasten (vorn im Rand beginnend): 136,4
-side_closed = base_d - 2 * yf_closed;             // Seitenwand im geschlossenen Kasten: 133,6
-// Zapfen-Mitten in Kasten-Koordinaten (x der langen Waende, y der Seitenwaende),
-// symmetrisch zur Kantenmitte, damit Platten-Loecher und Taschen uebereinstimmen
-tp_long   = [rim_w + tenon_in + tenon_l / 2, base_w - rim_w - tenon_in - tenon_l / 2];   // vorn / hinten (Kasten-x)
-tp_side   = [rim_w + tenon_in + tenon_l / 2, base_d - rim_w - tenon_in - tenon_l / 2];   // links / rechts (Kasten-y)
-tp_long_o = [for (p = tp_long) p - rim_w];            // lange Waende (Wand beginnt bei Kasten-x = rim_w): 11 / 193
-tp_side_o = [for (p = tp_side) p - rim_w];            // offener Kasten (Wand beginnt bei Kasten-y = rim_w): 11 / 128
-tp_side_c = [for (p = tp_side) p - yf_closed];       // geschlossener Kasten (Wand beginnt bei yf_closed): 8,3 / 125,3
+dw_h        = drawer_h - plate_t;                   // height of the drawer box walls: 97
+pw_h        = psu_h_inner;                          // height of the PSU box walls: 45
+yf_closed   = rim_w + wall / 2 + fit;             // side wall start in the closed box: 5.6
+side_open   = base_d - 2 * rim_w - wall / 2 - fit; // side wall in the open box (starting at the rim at the front): 136.4
+side_closed = base_d - 2 * yf_closed;             // side wall in the closed box: 133.6
+// Tenon centres in box coordinates (x of the long walls, y of the side walls),
+// symmetrical about the edge centre so that plate holes and pockets match
+tp_long   = [rim_w + tenon_in + tenon_l / 2, base_w - rim_w - tenon_in - tenon_l / 2];   // front / back (box x)
+tp_side   = [rim_w + tenon_in + tenon_l / 2, base_d - rim_w - tenon_in - tenon_l / 2];   // left / right (box y)
+tp_long_o = [for (p = tp_long) p - rim_w];            // long walls (wall starts at box x = rim_w): 11 / 193
+tp_side_o = [for (p = tp_side) p - rim_w];            // open box (wall starts at box y = rim_w): 11 / 128
+tp_side_c = [for (p = tp_side) p - yf_closed];       // closed box (wall starts at yf_closed): 8.3 / 125.3
 
-// ------------------------------- Rack (v6.3: Wabenschicht + Rillenschicht mit durchgehenden Rillen) -------------------------------
-// Die Rack-Platte ist jetzt zweischichtig: unten die Wabenschicht (plate_t, Waben wie die
-// uebrigen Platten, unter den Fussflaechen massiv), darueber die Rillenschicht (tab_h = plate_t).
-// Die Fin-Fuesse sind keine Quadrate mehr, sondern schmale Rippen (fin_tabs = 5 Spalten
-// nebeneinander, fin_ribs = 3 Rippen nebeneinander je Spalte). Die Rippen laufen in
-// Einbaulage von vorn nach hinten (y) und stecken in 15 durchgehenden schmalen Rillen,
-// die nur in die obere Schicht geschnitten sind (Rillenboden = Wabenschicht). Die Rillen
-// laufen von vorn bis hinten durch, ohne Unterbrechung: Fins und Uhrhalter lassen sich
-// entlang der Rillen frei positionieren, der Abstand zwischen ihnen ist frei waehlbar.
-// Die Uhrhalter nutzen dasselbe Rillenraster: eine Spalte (3 Rippen) je Halter.
-tab_h      = plate_t;         // Hoehe der Rillenschicht = Hoehe der Fuss-Rippen
-rack_t     = plate_t + tab_h; // Gesamtdicke der Rack-Platte: 6 (Wabenschicht + Rillenschicht)
-fin_h_std  = fin_h;           // Hoehe der Standard-Fins
-fin_sh     = 8;               // Auflage: so lang liegt jedes Blatt-Ende auf der Platte (der Fuss ist entsprechend kuerzer)
-fin_tabs   = 5;               // Spalten je Fin (= 5 Gruppen nebeneinander in der Rack-Platte)
-fin_tab_l  = 10;              // Breite einer Fussplatte / Spalte (Laengsrichtung x)
-fin_foot_d = 12;              // Tiefe des Fussbereichs (Rippen laufen in y = Drucklage z)
-fin_ribs   = 3;               // schmale Rippen/Rillen nebeneinander je Spalte (5 x 3 = 15 durchgehende Rillen)
-fin_rib_w  = 2;               // Breite einer schmalen Rippe/Rille (x)
-fin_rib_gap = (fin_tab_l - fin_ribs * fin_rib_w) / (fin_ribs + 1);               // Rand/Steg zwischen den Rippen: 1,0
-function fin_rib_x(j) = fin_rib_gap + j * (fin_rib_w + fin_rib_gap);             // Anfang der j-ten Rippe in der Spalte: 1 / 4 / 7
-fin_flange_t = 1.2;           // Fussplatte auf der Rack-Platte (verbindet die Rippen mit Blatt/Saeule; 3 Perimeter)
-fin_overlap  = 0.02;          // Ueberlappung der Fussplatte mit Blatt/Auslauf (eine geschlossene Schale; Auflage +0,02)
-fin_rib_embed = 0.2;          // Rippen ragen so weit in die Fussplatte (volle Verschmelzung, eine Schale)
-fin_rib_inset = 0.02;         // Rippen enden so weit vor den Stirnkanten der Fussplatte (keine kantengleichen Flaechen)
-fin_foot_h = tab_h - fit;     // Hoehe der Fuss-Rippen (unten fit Luft zum Rillenboden)
-fin_base_h = fin_foot_h + fin_flange_t;   // Hoehe der Fussplatten-Oberseite im Druckteil (Blatt/Saeule beginnen hier)
-fin_r      = 6;               // Radius der abgerundeten oberen Ecken der Fins (Seitenprofil)
-fin_er     = fin_t / 2;       // Kanten-Radius der Fins (obere Kante, Stirnkanten), max. fin_t/2; 0 = scharf
-fin_x0     = rim_w + 19;     // Fin-Anfang: 22 mm Platz seitlich (Waben der Rack-Platte, Zapfen der Netzteil-Waende darunter)
-fin_len    = base_w - 2 * fin_x0;
-fin_foot_l = fin_len - 2 * fin_sh;                               // Laenge des Fussbereichs (Mitte des Fusses): 150
-fin_tab_gap = (fin_foot_l - fin_tabs * fin_tab_l) / (fin_tabs - 1);   // Abstand zwischen den Spalten: 25
-function fin_tab_x(k) = fin_sh + k * (fin_tab_l + fin_tab_gap);       // Anfang der k-ten Spalte in Drucklage-x
-fin_foot   = 5;               // massiver Fuss der Fins auf der Platte (Wabenfreier Bereich ueber der Blatt-Unterkante)
-fin_cap    = 3;               // massive Oberkante der Fins (Auflage der Geraete)
+// ------------------------------- Rack (v6.6: lid rotated by 90 degrees, devices side by side) -------------------------------
+// The lid is rotated by 90 degrees: the devices now stand SIDE BY SIDE (slot 1 left,
+// slot n_slots right), each device stands on its long edge in the depth direction (y) and
+// leans to the right against the fin next to it. The fin blades run from front to back (y) and
+// are shorter (fin_len = base_d - 2*fin_y0); the devices protrude slightly at the front/back.
+// The rack plate is two-layered as since v6.2: below the honeycomb layer (plate_t, honeycomb like the
+// other plates, solid under the foot areas and tenons), above it the groove layer (tab_h = plate_t).
+// The fin feet are narrow ribs (fin_tabs = 5 columns one above the other in the depth direction y, fin_ribs = 3 ribs
+// per column). In the installed position the ribs run from left to right (x) and plug into 15 continuous
+// narrow grooves that are cut only into the upper layer (groove bottom = honeycomb layer). The grooves
+// run through across the full rack width without interruption: fins and watch holders can be
+// positioned freely along the grooves, the spacing between them is freely selectable.
+// The rack honeycomb: rack_hex_centers() / rack_hex_2d() place two centred hex rows in every free band
+// between the five groove columns (default 4 gaps x 2 rows, 24 + 23 staggered cells per gap = 188 open cells;
+// the end bands are too narrow), avoiding grooves, groove rims and tenons. The rings around the grooves
+// (1.5 mm) and the tenons remain solid.
+// The watch holders use the same groove grid: one column (3 ribs) per holder.
+// The rack plate is now base_w x rack_d = base_w x base_d (box footprint, no overhang).
+tab_h      = plate_t;         // height of the groove layer = height of the foot ribs
+rack_t     = plate_t + tab_h; // total thickness of the rack plate: 6 (honeycomb layer + groove layer)
+fin_h_std  = fin_h;           // height of the standard fins
+fin_sh     = 8;               // bearing length: this is how far each blade end rests on the plate (the foot is correspondingly shorter)
+fin_tabs   = 5;               // columns per fin (= 5 groups one above the other in the depth direction y)
+fin_tab_l  = 10;              // width of a foot plate / column (longitudinal direction y)
+fin_foot_d = 12;              // depth of the foot area (ribs run in x = print-orientation z)
+fin_ribs   = 3;               // narrow ribs/grooves side by side per column (5 x 3 = 15 continuous grooves)
+fin_rib_w  = 2;               // width of a narrow rib/groove (y)
+fin_rib_gap = (fin_tab_l - fin_ribs * fin_rib_w) / (fin_ribs + 1);               // border/web between the ribs: 1.0
+function fin_rib_x(j) = fin_rib_gap + j * (fin_rib_w + fin_rib_gap);             // start of the j-th rib in the column: 1 / 4 / 7
+fin_flange_t = 1.2;           // foot plate on the rack plate (connects the ribs to the blade/stem; 3 perimeters)
+fin_overlap  = 0.02;          // overlap of the foot plate with blade/flare (one closed shell; support +0.02)
+fin_rib_embed = 0.2;          // ribs extend this far into the foot plate (full fusion, one shell)
+fin_rib_inset = 0.02;         // ribs end this far before the end edges of the foot plate (no coplanar faces)
+fin_foot_h = tab_h - fit;     // height of the foot ribs (fit clearance at the bottom to the groove bottom)
+fin_base_h = fin_foot_h + fin_flange_t;   // height of the foot plate top surface in the printed part (blade/stem start here)
+fin_r      = 6;               // radius of the rounded upper corners of the fins (side profile)
+fin_er     = fin_t / 2;       // edge radius of fins without cable clamp (top edge, end edges), max. fin_t/2; 0 = sharp
+fin_y0     = 7;               // rim front/back: fin blade starts at y = 7 and ends at base_d - 7
+fin_len    = base_d - 2 * fin_y0;   // length of the fin blade in the depth direction (131 at base_d = 145)
+fin_foot_l = fin_len - 2 * fin_sh;                               // length of the foot area (centre of the foot): 115
+fin_tab_gap = (fin_foot_l - fin_tabs * fin_tab_l) / (fin_tabs - 1);   // spacing between the columns: 16.25
+function fin_tab_x(k) = fin_sh + k * (fin_tab_l + fin_tab_gap);       // start of the k-th column in print-orientation x
+fin_foot   = 5;               // solid foot of the fins on the plate (honeycomb-free area above the blade bottom edge)
+fin_cap    = 3;               // solid top edge of the fins (support surface for the devices)
 
-// --------------------- Geraete (inkl. Huelle) -------------------------
-// [ Laenge (X) , Hoehe (Z, steht hoch) , Dicke (Y) ]
+// Slot widths: the slots now lie side by side in x; slot i (0-based) between fin i (left) and fin i+1 (right)
+function fy(i) = i <= 0 ? 0 : fy(i - 1) + fin_t + slots[i - 1];
+// Standard grid centred on the rack width: first fin at rack_x0, last foot strip ends at rack_x0 + fy(n_slots) + fin_foot_d
+rack_x0 = (base_w - (fy(n_slots) + fin_foot_d)) / 2;
+function fx(i) = rack_x0 + fy(i);   // left edge (blade start) of the i-th fin on the rack plate
+// Rack depth = box depth (no overhang any more; the rack plate is flush with the footprint)
+rack_d = base_d;
+
+// --------------------- Devices (incl. case) -------------------------
+// [ length (Y, depth), height (Z, standing upright), thickness (X) ]
 function dev_dims(name) =
   name == "phone"  ? phone  :
   name == "pbank"  ? pbank  :
   name == "tablet" ? tablet :
                      [0, 0, 0];
 
-// Fin hinter Fach i - 1 (i = 0: vorderster Fin, i = n_slots: hinterster Fin). Hinter einem Tablet-Fach ist der
-// Fin hoch (fin_h_tab), weil das Tablet breiter als die Fins ist.
+// Fin i is to the left of slot i (i = 0: leftmost fin, i = n_slots: rightmost fin). To the left of a tablet slot
+// (i.e. the fin behind the tablet in the x direction) the fin is tall (fin_h_tab), because the tablet is taller than the fins.
 function fin_is_tab(i) = i > 0 && slot_dev[min(i, n_slots) - 1] == "tablet";
-// Alle Fins stehen gleich (Halter in Einbaulage rechts oben auf der Rueckseite), nur die Hoehe unterscheidet sich.
+// All fins are identical (clamp in the installed position at the front top of the end face); only the height differs.
 function fin_h_i(i)  = fin_is_tab(i) ? fin_h_tab : fin_h;
 
-// ------------------------------ Kabel --------------------------------
-// Alle Kabel-Oeffnungen liegen in der RECHTEN Seitenwand des Netzteil-
-// Kastens. Die Wand ist eine ganz normale, flaechige Wabenwand wie die linke
-// (volle Flaeche, Rand hex_border); die Langloecher liegen WAAGERECHT
-// (liegend) und mittig (Wandmitte) und sind von einem 2 mm breiten massiven
-// Rahmen umgeben (cable_frame, siehe wall slot_frame): der Rahmen ueberdeckt
-// die Wabenstege rund um das Loch, die ovale Oeffnung bleibt in der
-// Wabenwand klar erkennbar. Gleichmaessig von vorn nach hinten: je USB-Loch
-// eines, dahinter das Netzkabel-Loch.
-// Langloecher [Breite entlang der Wand, Hoehe] - gross genug fuer den Stecker:
-// USB-C: Stecker-Gehaeuse bis ca. 11 x 6 mm passt liegend durch 14 x 8 mm;
-// Netzkabel (C7-Stecker, "Acht"-Kupplung): 21 x 11 mm.
+// ------------------------------ Cables (v6.6: USB front, mains cable back right) --------------------------------
+// The USB-C slots (14 x 8 mm) sit in the FRONT PSU wall (psu_wall_front), one per slot,
+// evenly distributed horizontally and centred on the wall (vertically at pw_h / 2). The mains cable hole
+// (C7, 21 x 11 mm) sits in the BACK PSU wall (psu_wall_back) on the right. Both walls are normal
+// honeycomb walls (full area, border hex_border); around each slot is a 2 mm wide solid frame
+// (cable_frame, see wall slot_frame) that covers the honeycomb webs - the oval opening remains clearly visible.
+// Slots [width along the wall, height] - large enough for the connector:
+// USB-C: connector housing up to approx. 11 x 6 mm fits lying flat through 14 x 8 mm;
+// Mains cable (C7 connector, "figure-8" coupler): 21 x 11 mm.
 usb_slot = [14, 8];
 c7_slot  = [21, 11];
-cable_slots_list = concat([for (i = [0 : n_usb - 1]) usb_slot], with_c7 ? [c7_slot] : []);
-cable_y0    = rim_w + wall + fit;             // zwischen den Ausklinkungen vorn
-cable_y1    = base_d - rim_w - wall - fit;     // und hinten
+cable_frame = 2;
+cable_wall_l = base_w - 2 * rim_w;                    // length of the front/back PSU wall: 204
+cable_x0 = wall + fit + cable_frame;                  // usable area in wall coordinates (behind the rebate)
+cable_x1 = cable_wall_l - wall - fit - cable_frame;
+// USB centres (wall coordinates, x = 0 .. cable_wall_l): evenly distributed and centred on the wall
+function usb_slot_list() =
+  let (n = n_usb, g = (cable_x1 - cable_x0 - n * usb_slot[0]) / (n + 1))
+    [for (k = [0 : n - 1]) [cable_x0 + g + usb_slot[0] / 2 + k * (usb_slot[0] + g), pw_h / 2, usb_slot[0], usb_slot[1]]];
+// Mains cable hole (C7) on the right of the back wall (wall coordinates, x = 0 .. cable_wall_l)
+c7_margin = 24;
+c7_x_local = cable_wall_l - c7_margin;
+function c7_slot_list() = with_c7 ? [[c7_x_local, pw_h / 2, c7_slot[0], c7_slot[1]]] : [];
 
-// y-Vorderkante des i-ten Fins (vorn = 0)
-function fy(i) = i <= 0 ? 0 : fy(i - 1) + fin_t + slots[i - 1];
-// Rack-Tiefe: Rand + Fachbreiten + (n_slots + 1) Fins + Fussstreifen (fin_foot_d) + halbe
-// Plattendicke (rack_t/2, damit die Rillen innerhalb der gerundeten Deckflaeche liegen).
-// Der hinterste Fussstreifen endet rack_t/2 vor der Hinterkante der Deckflaeche.
-rack_d = rim_w + fy(n_slots) + fin_foot_d + rack_t / 2;   // 160,4 (Blatt-Rueckkante bei 148,3)
+// ---------------------- Rollers, rails, pull-out stop (v4.4) ----------------------
+// With rollers (with_rollers) the drawer stands on four rollers: each
+// side wall carries two forks at the bottom (printed in one piece, in the wall plane) with
+// a hole in which the hub of the roller runs. The roller is inserted from the inside
+// through the fork hole; the mushroom head at the hub end snaps behind the
+// fork and holds it. The drawer therefore stands "lift" higher, the
+// front panel remains panel_gap clearance above the plate. Rails on the
+// inner faces of the box side walls guide it (with rollers or with
+// pull-out stop), and a catch tab at each rear corner of the
+// drawer bottom hits a stop block on the box wall after stop_travel mm of
+// travel (with_stop).
+roller_d      = 12;                // roller diameter
+roller_t      = 2.5;               // thickness of the roller disc
+roller_gap    = 0.5;               // clearance between disc and fork
+hub_d         = 3.3;               // hub outer (runs in the fork hole fork_hole)
+hub_bore      = 1.7;               // hub inner (thin wall that stretches over the mushroom head)
+hub_len       = 4.5;               // hub length from the disc: 3 mm fork + 0.5 clearance + 1 mm mushroom head
+cap_d         = 4.0;               // mushroom head at the hub end (holds the roller behind the fork)
+cap_h         = 0.5;               //   height
+cap_ch        = 0.5;               //   chamfer at the bottom (lead-in, 45 degrees)
+fork_hole     = 3.5;               // hole in the fork
+fork_w        = 14;                // fork width (depth direction)
+fork_drop     = 13;                // fork height below the side wall bottom edge (1 mm above the plate)
+roller_y      = [56, 116];        // roller centres (depth direction) in drawer coordinates
+lift          = with_rollers ? roller_d : 0;   // lift of the drawer by the rollers
+panel_gap     = 2;                 // clearance between front panel bottom edge and plate top
+rail_w        = 2.7;               // rail thickness (from the wall inner face; 0.3 mm clearance to the drawer)
+rail_h        = 3;                 // rail height
+with_rails    = with_rollers || with_stop;     // rails guide the drawer (rollers or stop)
+rail_z        = drawer_h - 40;     // rail bottom edge, station z (plate bottom edge = 0)
+stop_travel   = 45;                // travel to the stop
+stop_len      = 8;                 // length of the stop block (depth direction)
+stop_h        = 8;                 // height of the stop block
+catch_w       = 2;                 // catch tab on the bottom: width beyond the outer edge
+catch_len     = 6;                 //   length (depth direction)
 
-// ---------------------- Rollen, Schienen, Auszugssperre (v4.4) ----------------------
-// Mit Rollen (with_rollers) steht die Schublade auf vier Rollen: jede
-// Seitenwand traegt unten zwei Gabeln (mitgedruckt, in der Wandebene) mit
-// einem Loch, in dem die Nabe der Rolle laeuft. Die Rolle wird von innen
-// durch das Gabelloch gesteckt; der Pilz am Nabenende schnappt hinter der
-// Gabel und haelt sie. Die Schublade steht dadurch "lift" hoeher, die
-// Blende bleibt mit panel_gap Luft ueber der Platte. Schienen auf den
-// Innenflaechen der Kasten-Seitenwaende fuehren sie (mit Rollen oder mit
-// Auszugssperre), und eine Fanglasche an jeder hinteren Ecke des
-// Schubladen-Bodens schlaegt nach stop_travel mm Auszug auf einen
-// Anschlagblock an der Kastenwand (with_stop).
-roller_d      = 12;                // Rollen-Durchmesser
-roller_t      = 2.5;               // Staerke der Rollenscheibe
-roller_gap    = 0.5;               // Luft zwischen Scheibe und Gabel
-hub_d         = 3.3;               // Nabe aussen (laeuft im Gabelloch fork_hole)
-hub_bore      = 1.7;               // Nabe innen (duenne Wand, die sich ueber den Pilz dehnt)
-hub_len       = 4.5;               // Nabulaenge ab Scheibe: 3 mm Gabel + 0,5 Luft + 1 mm Pilz
-cap_d         = 4.0;               // Pilz am Nabenende (haelt die Rolle hinter der Gabel)
-cap_h         = 0.5;               //   Hoehe
-cap_ch        = 0.5;               //   Anfasung unten (Einfuehrhilfe, 45 Grad)
-fork_hole     = 3.5;               // Loch in der Gabel
-fork_w        = 14;                // Gabelbreite (Tiefenrichtung)
-fork_drop     = 13;                // Gabelhoehe unter der Seitenwand-Unterkante (1 mm ueber der Platte)
-roller_y      = [56, 116];        // Rollen-Mitten (Tiefenrichtung) in Schubladen-Koordinaten
-lift          = with_rollers ? roller_d : 0;   // Anhebung der Schublade durch die Rollen
-panel_gap     = 2;                 // Luft zwischen Blenden-Unterkante und Platten-Oberseite
-rail_w        = 2.7;               // Schienen-Dicke (von der Wand-Innenflaeche; 0,3 mm Luft zur Schublade)
-rail_h        = 3;                 // Schienen-Hoehe
-with_rails    = with_rollers || with_stop;     // Schienen fuehren die Schublade (Rollen oder Sperre)
-rail_z        = drawer_h - 40;     // Schienen-Unterkante, Station z (Platten-Unterkante = 0)
-stop_travel   = 45;                // Auszug bis zum Anschlag
-stop_len      = 8;                 // Laenge des Anschlagblocks (Tiefenrichtung)
-stop_h        = 8;                 // Hoehe des Anschlagblocks
-catch_w       = 2;                 // Fanglasche am Boden: Breite ueber die Aussenkante
-catch_len     = 6;                 //   Laenge (Tiefenrichtung)
+// ------------------------------ Fin cable clamp (v6.6: at the front of the fin, cables come from the front wall) ------------------------------
+// In the installed position, each fin carries a small cable clamp at the FRONT end on top of its top edge,
+// sitting LENGTHWISE: a low C-ring whose channel runs parallel to the fin length (y, fin_holder_len
+// mm long), the channel bottom lies fin_holder_lift mm above the fin top edge (0 = the cable lies
+// on the fin). In print orientation (fin lies flat, blade length = print-orientation x, blade height = y, blade thickness
+// = z) the ring stands with its underside on the print bed, the slot points vertically upwards -
+// no overhanging material, no supports. A saddle in the blade plane (print orientation z = 0..fin_t)
+// fills the honeycomb cells under the ring, connects the ring to the blade and runs along as a nose (up to
+// fin_holder_nose mm beyond the blade end) under the ring. In the installed position the opening faces
+// upwards: the cable is pressed from above into the slot (fin_holder_neck), the lips snap over
+// it. It comes from the front out of the PSU compartment (USB hole in psu_wall_front), runs lengthwise through
+// the clamp and drops next to the clamp to the USB port of the device.
+// The clamp sits at the front fin end (nose fin_holder_nose mm beyond the blade). In the new arrangement
+// side by side, the device in the slot LEFT of the fin leans against the fin top edge and protrudes above it to the
+// right; the device in the slot RIGHT stands with its left face close beside the fin top edge.
+// The ring is therefore offset to the right per fin type by fin_holder_shift (in print orientation +z):
+// on the left passing the device back face (minimum offset, fin_holder_shift_min_dev) and on the right still
+// within the clear width of the right slot (maximum offset, fin_holder_shift_max_dev).
+// This only works because all devices are centred in the depth direction y and the clamp is at the front:
+// even the longest device (tablet) covers the clamp area (y = fin_y0 - nose .. + length).
+fin_holder_d     = holder_d;                                   // inner diameter of the cable ring (nylon-sheathed USB cables: approx. 4 mm)
+fin_holder_wall  = 0.9;                                        // wall thickness of the ring (narrower than v6.3 so that the ring fits into the narrow slots side by side)
+fin_holder_len   = 12;                                         // length of the clamp along the fin (cable direction)
+fin_holder_neck  = fin_holder_d - 0.4;                         // slot width between the lips (cable snaps in from the side)
+fin_holder_lift  = 0;                                         // clearance between fin top edge and channel bottom (0 = cable lies on the fin)
+fin_holder_clr   = 1.0;                                       // no longer used (offset comes from fin_holder_shift_min_dev / _max_dev)
+fin_holder_nose  = 3;                                         // clamp protrudes this far beyond the fin end at the front (space requirement in the layout)
+function fin_holder_xc0()     = -fin_holder_nose;                              // clamp start in print orientation (blade starts at x = 0)
+function fin_holder_ro()      = fin_holder_d / 2 + fin_holder_wall;             // outer radius of the ring
+function fin_holder_yc(h)     = fin_base_h + h + fin_holder_lift + fin_holder_d / 2; // ring centre (height) in print orientation
+function fin_holder_zc(shift) = fin_holder_ro() + shift;                        // ring centre (thickness) in print orientation: frontmost rounding flush with the blade front
+function fin_holder_protr()   = 2 * fin_holder_ro() - fin_t;                    // how far the clamp protrudes to the right from the blade (without offset)
+function fin_holder_top()     = fin_holder_d + fin_holder_wall;                // how far the clamp protrudes above the fin top edge
+// Offset to the right (new arrangement: devices side by side, clamp at the front of the fin):
+// The device in the slot LEFT of the fin (d = [length y, height, thickness x], slot width w, fin height hf) leans
+// against the fin top edge (lean angle th = lean(w, hf, d[2])) and protrudes above it to the right over the fin.
+// Its left face lies at a distance (height above the fin top edge)*tan(th) to the left of the top edge.
+// The ring (centre at zc = ro + shift, left point at zc - ro) must pass on the left of it, so
+//   shift >= ri*tan(th) + ro*(1/cos(th) - 1)   (ring on the left at the deepest point of the device back face).
+// The device in the slot RIGHT (slot width w, fin height hfr of the fin behind it, height hfi of this fin)
+// starts to the right of the fin at fin_t + w - T/cos(th) + (hfi - hfr)*tan(th) (bottom left, depending on height);
+// the ring must not reach it, so
+//   shift <= fin_t + w - T/cos(th) + (hfi - hfr)*tan(th) + ri*tan(th) - ro*(1/cos(th) + 1).
+// Between the two limits a fixed offset is chosen per fin type (standard fin or tall fin),
+// so that all fins can be built as the same two printed parts (fin / fin_rear). The offset
+// depends only on the device dimensions and slot widths, not on the actual slot assignment
+// (whose devices are never wider than the standard slots).
+function fin_holder_shift_min_dev(d, w, hf) =
+  let (th = lean(w, hf, d[2]))
+    (fin_holder_d / 2) * tan(th) + fin_holder_ro() * (1 / cos(th) - 1);
+function fin_holder_shift_max_dev(d, w, hf, hfi, hfr) =
+  let (th = lean(w, hf, d[2]))
+    fin_t + w - d[2] / cos(th) + (hfi - hfr) * tan(th) + (fin_holder_d / 2) * tan(th)
+      - fin_holder_ro() * (1 / cos(th) + 1);
+function fin_holder_shift_pick(req, allow) =
+  allow > req ? req + min(0.25, (allow - req) / 2) : req;
+function fin_holder_shift_std() =
+  let (req = max([for (d = [phone, pbank]) fin_holder_shift_min_dev(d, slot_ph, fin_h)]),
+       allow = min([fin_holder_shift_max_dev(phone, slot_ph, fin_h, fin_h, fin_h),
+                    fin_holder_shift_max_dev(pbank, slot_ph, fin_h, fin_h, fin_h),
+                    fin_holder_shift_max_dev(tablet, slot_tab, fin_h_tab, fin_h, fin_h_tab)]))
+    fin_holder_shift_pick(req, allow);
+function fin_holder_shift_tab() =
+  let (req = fin_holder_shift_min_dev(tablet, slot_tab, fin_h_tab),
+       allow = min([fin_holder_shift_max_dev(phone, slot_ph, fin_h, fin_h_tab, fin_h),
+                    fin_holder_shift_max_dev(pbank, slot_ph, fin_h, fin_h_tab, fin_h),
+                    fin_holder_shift_max_dev(tablet, slot_tab, fin_h_tab, fin_h_tab, fin_h_tab)]))
+    fin_holder_shift_pick(req, allow);
+function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_holder_shift_std();
 
-// ------------------------------ Fin-Kabelhalter (v5.2) ------------------------------
-// Jeder Fin traegt rechts in Einbaulage oben auf seiner Oberkante einen kleinen Kabelhalter,
-// der LAENGS sitzt: ein niedriger C-Ring, sein Kanal verlaeuft parallel zur Fin-Laenge
-// (fin_holder_len mm lang), die Kanalunterkante liegt fin_holder_lift mm ueber der Fin-Oberkante
-// (0 = das Kabel liegt auf dem Fin auf). Der Ring steht mit seiner vordersten Rundung buendig mit
-// der Blattvorderseite und ragt nach hinten aus dem Blatt. Drucklage: Fin liegt, der Ring steht
-// mit seiner Unterseite auf dem Druckbett, der Schlitz zeigt senkrecht nach oben - kein
-// schwebendes Material, keine Stuetzen. Ein Sattel in der Blattebene fuellt die Waben unter dem
-// Ring, verbindet den Ring mit dem Blatt und laeuft als Nase (bis fin_holder_nose mm ueber das
-// Blattende) unter dem Ring mit. Die Oeffnung zeigt in Einbaulage nach oben: das Kabel wird von
-// oben in den Schlitz (fin_holder_neck) gedrueckt, die Lippen schnappen ueber es hinweg. Es kommt
-// von rechts aus dem Netzteil-Fach, laeuft laengs durch den Halter und faellt vor dem Halter zum
-// USB-Port des Geraets ab. Der Halter beginnt fin_holder_gap mm rechts neben dem rechten Ende der
-// Geraete (Geraete stehen mittig); kein Geraet stoesst mit seiner Front an den Halter. Das im
-// Fach VOR dem Fin stehende Geraet lehnt sich an die Fin-Oberkante; ist es breiter als der
-// Abstand der Geraete-Enden (Tablet), erreicht seine Rueckflaeche den x-Bereich des Halters und
-// steigt hinter der Fin-Oberkante an - dort wird der Halter um fin_holder_shift nach hinten
-// versetzt (mindestens fin_holder_clr mm Luft zur Geraete-Rueckflaeche).
-fin_holder_d     = holder_d;                                   // Innendurchmesser des Kabelrings (nylonumwickelte USB-Kabel: ca. 4 mm)
-fin_holder_wall  = 1.2;                                        // Wandstaerke des Rings
-fin_holder_len   = 12;                                         // Laenge des Halters entlang der Fin (Kabelrichtung)
-fin_holder_neck  = fin_holder_d - 0.4;                         // Schlitzweite zwischen den Lippen (Kabel schnappt seitlich ein)
-fin_holder_lift  = 0;                                         // Luft zwischen Fin-Oberkante und Kanalunterkante (0 = Kabel liegt auf dem Fin auf)
-fin_holder_clr   = 1.0;                                       // Luft zwischen Haltervorderseite und Rueckflaeche eines anlehnenden Geraets
-fin_holder_gap   = 1;                                         // Luft zwischen dem rechten Geraete-Ende und dem Halter
-fin_holder_x0    = (base_w + max(phone[0], pbank[0])) / 2 + fin_holder_gap;      // Einbaulage x des Halter-Anfangs (rechts neben den Geraeten)
-fin_holder_nose  = max(0, -fin_holder_xc0());                // Halter ragt so weit ueber das Fin-Ende hinaus (Platzbedarf im Layout)
-function fin_holder_ro()      = fin_holder_d / 2 + fin_holder_wall;             // Aussenradius des Rings
-function fin_holder_yc(h)     = fin_base_h + h + fin_holder_lift + fin_holder_d / 2; // Ring-Mitte (Hoehe) in Drucklage
-function fin_holder_zc(shift) = fin_holder_ro() + shift;                        // Ring-Mitte (Dicke) in Drucklage: vorderste Rundung buendig mit der Blattvorderseite
-function fin_holder_protr()   = 2 * fin_holder_ro() - fin_t;                    // so weit ragt der Halter hinten aus dem Blatt (ohne Versatz)
-function fin_holder_top()     = fin_holder_d + fin_holder_wall;                // so weit ragt der Halter ueber die Fin-Oberkante
-// Versatz nach hinten: Geraet d = [Breite, Hoehe, Dicke] im Fach der Breite w lehnt an die Oberkante eines Fins der Hoehe hf.
-// Nur ein Geraet, das breiter als der Abstand der Geraete-Enden ist, erreicht den Halter; seine Rueckflaeche
-// liegt hinter der Fin-Oberkante bei (Hoehe ueber der Oberkante) * tan(Neigung). Vorderster Ringpunkt:
-// Fin-Oberkante + fin_holder_d/2 + (Aussenradius - 1).
-function fin_holder_shift_dev(d, w, hf) =
-  d[0] <= 2 * fin_holder_x0 - base_w ? 0
-  : (fin_holder_d + fin_holder_wall - 1) * tan(lean(w, hf, d[2])) + fin_holder_clr;
-function fin_holder_shift(i) =
-  i <= 0 ? 0 : fin_holder_shift_dev(dev_dims(slot_dev[min(i, n_slots) - 1]), slots[min(i, n_slots) - 1], fin_h_i(i));
-function fin_holder_shift_std() = max([for (d = [phone, pbank]) fin_holder_shift_dev(d, slot_ph, fin_h)]);   // Standard-Fin: kein Tablet-Fach davor
-function fin_holder_shift_tab() = fin_holder_shift_dev(tablet, slot_tab, fin_h_tab);                           // Fin hinter einem Tablet-Fach
+// ------------------------------ Watch holders (v6.3 geometry, rotated by 90 degrees with the lid) ------------------------------
+// Three watch holders, each with ONE foot in the groove grid of the rack plate: one column (10 mm wide)
+// with three narrow, continuous ribs side by side (like a fin foot, but only one
+// column). They plug into three of the five columns (instead of the fin), side by side in the
+// depth direction y in columns 0, 2 and 4 (spacing 52.5 mm at base_d = 145); their position in the
+// fin-row direction (x) is freely selectable along the continuous grooves, as with the fins.
+// At the top each holder carries a round platform (watch_plat_d) tilted by watch_tilt = 45 degrees;
+// because of the lid rotation its upper face points to the front (tilted 45° up): the display faces the front
+// and is tilted 45° up, so it can be read while charging. The pocket holds the standard charging adapter;
+// it is inserted from above and stays in the holder, the watch is placed flat on it (back
+// on the adapter). The pocket is slightly shallower than the adapter (depth = adapter height -
+// watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
+// exits on the local back side (+y, in the installed position tilted up/back) through an
+// open cable slot; in the outer ring the slot is narrowed to watch_cable - 0.1 mm
+// (press in the cable, it clamps the adapter firmly).
+// Shape of the holders: printed part = installed position. Foot: three ribs (2 x 2.9 mm, 12 mm long in y)
+// in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck; a slim round Ø10 mm stem sits on the right side
+// under the platform (offset watch_stem_off = 18 mm), with no flare because the stem diameter equals the foot width
+// (watch_flare_h = 0 at a 10-mm stem). The cantilevered platform (Ø 50 mm) floats almost freely above the deck:
+// the platform is a 45-degree inclined disc whose underside lies in a 45-degree plane (printable without supports),
+// and the stem ends just below that plane outside the platform outline, reaching watch_overlap into the disc
+// only inside the round platform so that it never protrudes beyond the platform edge.
+watch_plat_d  = 50;             // diameter of the round watch platform (Ø 35 Withings puck + 7.5 mm rim)
+watch_plat_r  = watch_plat_d / 2;
+watch_col_w   = 10;             // diameter of the round stem (print orientation x/y): slim so that the platform appears to float freely
+watch_stem_r  = watch_col_w / 2; // stem radius (full rounding, like the outer edges of plates and fins)
+watch_stem_off = 18;            // stem sits to the right of the platform centre (platform cantilevers to the left)
+watch_foot_w  = fin_tab_l;      // width of the foot plate: 10
+watch_flare_h = max(0, (watch_col_w - watch_foot_w) / 2);   // 45-degree flare from foot to stem (0 with 10-mm stem)
+watch_tilt    = 45;             // tilt of the platform (degrees; display faces front/up)
+watch_overlap = 0.4;            // how deep the stem reaches into the inclined disc inside its outline (along the platform normal)
+watch_stem_inset = 0.2;         // stem overlap stays this far inside the platform outline (avoids coincident faces)
+watch_stem_clear = 0.05;        // stem ends this far below the inclined underside outside the overlap (no coplanar contact)
+watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
+watch_deck    = 2.5;            // material under the adapter pocket (pocket bottom)
+watch_edge_r  = 1.5;            // rounding of the upper outer edge of the platform (only with round_edges)
+watch_chan_w  = watch_cable + 2.0;           // wide cable slot from the adapter pocket
+watch_neck_w  = watch_cable - 0.1;           // clamp in the outer ring (cable snaps in from above)
+watch_neck_y0 = watch_plat_r - 7;            // start of the clamp (distance from the centre)
+watch_neck_y1 = watch_plat_r - 4;            // end of the clamp, then flare to the edge
+watch_slots   = [0, 2, 4];      // columns of the fin row (depth direction y): 1st, 3rd and 5th column (spacing 2*(fin_tab_l+fin_tab_gap))
 
-// ------------------------------ Uhrenhalter (v6.4: Saeule mit Band umlaufend, Puck vorn) ------------------------------
-// Drei Uhrenhalter mit je EINEM Fuss im Rillenraster der Rack-Platte: eine Spalte (10 mm breit)
-// mit drei schmalen, durchgehenden Rippen nebeneinander (wie ein Fin-Fuss, aber nur eine
-// Spalte). Sie stecken in drei der fuenf Spalten (statt des Fins), nebeneinander in den
-// Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210); ihre Lage in Fin-Reihenrichtung (y)
-// ist wie bei den Fins frei entlang der durchgehenden Rillen waehlbar.
-// Jeder Halter ist eine handgelenkaehnliche Saeule (watch_col_w x watch_col_d, Eckenradius watch_col_r),
-// um die eine Uhr mit GESCHLOSSENEM Band von oben gelegt wird: das Band umschliesst die Saeule
-// wie ein Handgelenk (Umfang watch_col_perim, rund 161 mm), die Uhr liegt mit der Rueckseite auf
-// dem Ladeadapter an der Vorderflaeche, das Display zeigt nach vorn (12-6 waagerecht, Uhr also
-// seitlich). Die Vorderflaeche ist um watch_lean = 5 Grad nach hinten geneigt (Puck zeigt leicht
-// nach oben); die Saeule ist ein gerades Prisma mit horizontalem Querschnitt, das nach oben um
-// (z - zfl) * tan(watch_lean) nach hinten wandert.
-// Der Ladeadapter sitzt in einer U-Aufnahme in der Vorderflaeche: unten folgt die Tasche dem
-// Adapterumriss (rund bzw. abgerundetes Rechteck), nach oben ist sie als breiter Kanal bis zur
-// Saeulen-Oberkante offen (Druck ohne Stuetzen, Adapter von oben einsetzbar, Kabel laeuft oben
-// heraus). Die Tasche ist watch_depth(i) = Adapterhoehe - watch_proud tief, sodass die
-// Adapter-Oberflaeche watch_proud mm vor der Vorderflaeche steht und die Uhr flach darauf liegt.
-// Weil die Flaeche nach hinten geneigt ist, drueckt das Gewicht den Puck an den Taschenboden.
-// Form: Fuss (drei Rippen 2 x 2,9 mm, 12 mm lang in y, + Fussplatte 10 x 12 x 1,2 mm), Auslauf
-// 10 x 12 -> 52 x 32 (watch_flare_h = 21; in x 45 Grad, in y flacher), Saeule bis watch_top_z() + watch_col_top.
-watch_col_w   = 52;             // Breite der Saeule (x; Halter-Abstand 70 -> 18 mm Luft)
-watch_col_d   = 32;             // Tiefe der Saeule (y, Grundriss)
-watch_col_r   = 4;              // Eckenradius der Saeule im Grundriss
-watch_col_top = 27;             // Saeulen-Ueberstand ueber die Puck-Mitte (haelt das geschlossene Band)
-watch_col_perim = 2 * (watch_col_w + watch_col_d) - (8 - 2 * 3.14159265) * watch_col_r;   // ~161 mm
-watch_foot_w  = fin_tab_l;      // Breite der Fussplatte / Grundriss des 45-Grad-Auslaufs: 10
-watch_flare_h = max((watch_col_w - watch_foot_w) / 2, (watch_col_d - fin_foot_d) / 2);   // Auslaufhoehe: 21 (x 45 Grad, y flacher)
-watch_lean    = 5;              // Neigung der Saeule nach hinten (Grad; Puck zeigt 5 Grad nach oben)
-watch_proud   = 0.4;            // so weit steht der Ladeadapter ueber die Vorderflaeche (Uhr liegt auf dem Adapter)
-watch_wall    = 3.5;            // Wandstaerke der hohlen Saeule (Seiten und Boden)
-watch_back_min = 3.5;           // Material hinter der Adaptertasche bzw. hinter der Hohlkammer (Rueckwand)
-watch_slots   = [0, 2, 4];      // Spalten der Fin-Reihe: 1., 3. und 5. Spalte (Abstand 70 mm bei base_w = 210)
-
-// Standard-Ladeadapter: [Form (0 = rund, 1 = abgerundetes Rechteck), Breite x, Tiefe y, Hoehe, Eckradius]
-// 1 = Galaxy Watch 7 BT: Samsung EP-OR900, runder Puck Ø 29.3 x 6.8 mm (Uhr Ø 44.4 x 9.7 bzw. Ø 40.4 x 9.7 mm)
-// 2 = Withings ScanWatch: runder Lade-Puck Ø 35 x 9.5 mm (Uhr Ø 42 x 13.7 bzw. Ø 38.4 x 13.2 mm)
-// 3 = Xplora Kidzi: Magnet-Pogo-Stecker, ca. 10 x 20 x 4.5 mm, Kabel nach oben (Uhr 48 x 41 x 14 mm).
-//     Die Stecker-Maße sind nicht oeffentlich; die Tasche ist grosszuegig (10.4 x 20.4 mm).
-//     Groessere Stecker: Werte in watch_adapter anpassen.
+// Standard charging adapter: [shape (0 = round, 1 = rounded rectangle), width x, depth y, height, corner radius]
+// 1 = Galaxy Watch 7 BT: Samsung EP-OR900, round puck Ø 29.3 x 6.8 mm (watch Ø 44.4 x 9.7 or Ø 40.4 x 9.7 mm)
+// 2 = Withings ScanWatch: round charging puck Ø 35 x 9.5 mm (watch Ø 42 x 13.7 or Ø 38.4 x 13.2 mm)
+// 3 = Xplora Kidzi: magnetic pogo connector, approx. 10 x 20 x 4.5 mm, cable +y (watch 48 x 41 x 14 mm).
+//     The connector dimensions are not public; the pocket is generous (10.4 x 20.4 mm) and
+//     the cable is clamped in the slot. Larger connectors: adjust the values in watch_adapter.
 function watch_adapter(i) =
   i == 1 ? [0, 29.3, 29.3, 6.8, 14.65] :
   i == 2 ? [0, 35.0, 35.0, 9.5, 17.5] :
@@ -532,103 +592,106 @@ function watch_adapter(i) =
            [0, 0, 0, 0, 0];
 function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
 function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
-function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;   // Tiefe der Adaptertasche ab Vorderflaeche
-// Puck-Mitte (Drehpunkt der Uhr) in Teil-Koordinaten; Fuss-Unterkante = 0, Deck-Oberseite = fin_foot_h.
-// watch_h ist die Hoehe der Puck-Mitte ueber der Deck-Oberseite (Einbaulage).
-function watch_top_z()         = fin_foot_h + watch_h;
-function watch_floor_l(i)      = -watch_depth(i);                      // Taschenboden in Kopf-Koordinaten (Vorderflaeche = 0)
-// Saeulen-Mitte y auf Hoehe z: Saeule lehnt sich ab dem Auslauf (zfl) nach hinten
-function watch_col_y(z)        = (z - (fin_base_h + watch_flare_h)) * tan(watch_lean);
-function watch_face_y()        = watch_col_y(watch_top_z()) - watch_col_d / 2;   // Vorderflaeche bei Puck-Mitte
-// Hohlkammer der Saeule (nach oben offen): hinten hinter der Adaptertasche (watch_back_min), rundum watch_wall
-function watch_cav_w()         = watch_col_w - 2 * watch_wall;
-function watch_cav_d()         = watch_col_d - watch_depth(2) - 2 * watch_back_min;
-function watch_cav_yoff()      = watch_depth(2) / 2;   // Mitte der Kammer liegt so weit hinter der Saeulen-Mitte
-// Fuss-Mitten in Einbaulage: x = Mittellinie der k-ten Spalte, y = Mitte der Fin-Reihe i
-// (Vorschau/Standardposition; im Raster sind die Rillen durchgehend, y ist frei waehlbar)
-function watch_x(k) = fin_x0 + fin_tab_x(k) + fin_tab_l / 2;
-function watch_y(i) = fyr(i) + fin_foot_d / 2;
-// Uhrgehaeuse (nur fuer Vorschau/Tests), in Kopf-Koordinaten: [Breite x (12-6 waagerecht), Hoehe y, Dicke]
+function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;            // depth of the adapter pocket from the platform top (adapter stands watch_proud proud)
+function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // thickness of the platform (with pocket bottom)
+// Platform centre (pivot of the tilt) in part coordinates; foot bottom edge = 0, deck top = fin_foot_h.
+// watch_h is the height of the platform centre above the deck top (installed position).
+function watch_top_z()         = fin_foot_h + watch_h;                         // platform top (centre) in the rotated head = pivot
+function watch_floor_l(i)      = -watch_depth(i);                              // pocket bottom in head coordinates (top = 0)
+// Foot centres in the installed position: y = centreline of the k-th column (depth), x = centre of fin row i
+// (preview/default position; in the grid the grooves are continuous, x is freely selectable)
+function watch_col_y(k) = fin_y0 + fin_tab_x(k) + fin_tab_l / 2;
+function watch_row_x(i) = fx(i) + fin_foot_d / 2;
+// Watch case (for preview/tests only): [width x, depth y, thickness]
 function watch_case_dims(i) =
   i == 1 ? [44.4, 44.4, 9.7] :
   i == 2 ? [42.0, 42.0, 13.7] :
-  i == 3 ? [48.0, 41.0, 14.0] :
+  i == 3 ? [41.0, 48.0, 14.0] :
            [0, 0, 0];
 
-// 2D-Umriss eines Adapters/einer Tasche (Mitte im Ursprung): rund oder abgerundetes Rechteck
+// 2D outline of an adapter/pocket (centre at origin): round or rounded rectangle
 module watch_shape_2d(w, d, r, round_shape) {
   if (round_shape) circle(d = w, $fn = 48);
   else translate([-w / 2, -d / 2]) polygon(rrect(w, d, r, 0, 8));
 }
-// Grundriss der Saeule (2D, Mitte im Ursprung)
-module watch_col_2d() {
-  translate([-watch_col_w / 2, -watch_col_d / 2])
-    polygon(rrect(watch_col_w, watch_col_d, watch_col_r, 0, 8));
-}
-// Grundriss der Hohlkammer (2D, Mitte im Ursprung)
-module watch_cavity_2d() {
-  translate([-watch_cav_w() / 2, -watch_cav_d() / 2])
-    polygon(rrect(watch_cav_w(), watch_cav_d(), 1.5, 0, 4));
-}
-// Kopf-Koordinaten: Vorderflaeche = z 0, +z = Display-Normale (nach vorn, 5 Grad nach oben),
-// +y = Saeulenachse nach oben (entlang der Vorderflaeche), +x = waagerecht. Der Ursprung liegt
-// in der Puck-Mitte auf der Vorderflaeche.
+// Head coordinates: platform top = z 0, +z = display normal (in the installed position forward/up),
+// +y = direction of the cable slot. The head modules are tilted with watch_head_frame(i):
+// display faces the front (installed position), the stem sits to the right of the platform centre.
 module watch_head_frame(i) {
-  translate([0, watch_face_y(), watch_top_z()]) rotate([90 - watch_lean, 0, 0]) children();
+  translate([0, -watch_stem_off, watch_top_z()]) rotate([0, 0, 90]) rotate([watch_tilt, 0, 0]) children();
 }
-// Obere Ende des offenen U-Kanals in Kopf-Koordinaten (etwas ueber die Saeulen-Oberkante hinaus)
-function watch_cut_top() = (watch_col_top + 2) / cos(watch_lean) + 2;
-// U-Aufnahme in der Vorderflaeche: Adapterumriss + senkrechter Kanal nach oben (offen bis zur
-// Saeulen-Oberkante). Extrusion entlang +z (nach vorn) aus der Tasche heraus.
 module watch_pocket_cut(i) {
   a  = watch_adapter(i);
   z0 = watch_floor_l(i);
-  pw = watch_pocket_w(i);
   translate([0, 0, z0])
     linear_extrude(-z0 + 1)
-      union() {
-        watch_shape_2d(pw, watch_pocket_d(i), a[4], a[0] == 0);
-        translate([-pw / 2, 0]) square([pw, watch_cut_top()]);   // Kanal nach oben offen (Druck, Einsetzen, Kabel)
-      }
+      watch_shape_2d(watch_pocket_w(i), watch_pocket_d(i), a[4], a[0] == 0);
 }
-// Fuss (Rippen + Fussplatte), 45-Grad-Auslauf 10 x 12 -> 52 x 32 und Saeule (nach hinten geneigt),
-// mit der U-Aufnahme in der Vorderflaeche.
-module watch_post(i) {
-  zfl  = fin_base_h + watch_flare_h;
-  ztop = watch_top_z() + watch_col_top;
-  zcav = zfl + watch_wall;                                                              // Boden der Hohlkammer (Saeule bleibt unten stabil)
+// Open cable slot towards +y (head coordinates): wide channel from the pocket to the clamp,
+// narrow clamp (watch_neck_w), then wide again to the outer edge. Down to the pocket bottom.
+module watch_chan_cut(i) {
+  z0 = watch_floor_l(i);
+  h  = -z0 + 1;
+  translate([-watch_chan_w / 2, 0, z0]) cube([watch_chan_w, watch_neck_y0 + 0.01, h]);
+  translate([-watch_neck_w / 2, watch_neck_y0, z0]) cube([watch_neck_w, watch_neck_y1 - watch_neck_y0, h]);
+  translate([-watch_chan_w / 2, watch_neck_y1, z0]) cube([watch_chan_w, watch_plat_r + 1 - watch_neck_y1, h]);
+}
+// Profile of the round platform (rotate_extrude, head coordinates): underside flat at z0, top
+// at z1 = 0, upper outer edge rounded
+function watch_profile(R, z0, z1, er, n = 6) =
+  let (m = er > 0.01 ? n : 0)
+  concat([[0, z0], [R, z0]],
+         m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
+         [[0, z1]]);
+module watch_head(i) {
+  er = round_edges ? min(watch_edge_r, watch_plat_t(i) / 2) : 0;
   difference() {
+    rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, -watch_plat_t(i), 0, er));
+    watch_pocket_cut(i);
+    watch_chan_cut(i);
+  }
+}
+// Foot (ribs + foot plate), 45-degree flare and stem. The stem ends just below the inclined
+// platform underside outside the platform outline and reaches only inside the round disc
+// watch_overlap into the platform, so it never protrudes beyond the platform edge.
+module watch_post(i) {
+  zfl = fin_base_h + watch_flare_h;
+  zhi = watch_top_z() + watch_col_w + 2;
+  intersection() {
     union() {
-      for (j = [0 : fin_ribs - 1])                                                        // drei schmale Rippen in den Rillen
+      for (j = [0 : fin_ribs - 1])                                                        // three narrow ribs in the grooves
         translate([-fin_tab_l / 2 + fin_rib_x(j), -fin_foot_d / 2 + fin_rib_inset, 0])
           cube([fin_rib_w, fin_foot_d - 2 * fin_rib_inset, fin_foot_h + fin_rib_embed]);
-      // Fussplatte 10 x 12 auf dem Deck; um fin_overlap ueber fin_base_h hinaus, damit sie den Auslauf ueberlappt
+      // foot plate 10 x 12 on the deck; extends fin_overlap above fin_base_h so that it overlaps the flare
       translate([-fin_tab_l / 2, -fin_foot_d / 2, fin_foot_h])
         cube([fin_tab_l, fin_foot_d, fin_flange_t + fin_overlap]);
-      hull() {                                                                            // 45-Grad-Auslauf 10 x 12 -> 52 x 32
-        translate([-watch_foot_w / 2, -fin_foot_d / 2, fin_base_h])
-          cube([watch_foot_w, fin_foot_d, 0.02]);
-        translate([0, watch_col_y(zfl - 0.02), zfl - 0.02]) linear_extrude(0.02) watch_col_2d();
-      }
-      hull() {                                                                            // Saeule, nach hinten geneigt (setzt am Auslauf bei zfl an)
-        translate([0, watch_col_y(zfl), zfl]) linear_extrude(0.02) watch_col_2d();
-        translate([0, watch_col_y(ztop - 0.04), ztop - 0.04]) linear_extrude(0.04) watch_col_2d();
-      }
+      if (watch_col_w > watch_foot_w + 0.01)
+        hull() {                                                                          // 45-degree flare foot -> stem
+          translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
+          translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
+        }
+      translate([0, 0, max(fin_base_h, zfl - 0.02)])
+        cylinder(r = watch_stem_r, h = zhi - max(fin_base_h, zfl - 0.02) + 0.04, $fn = 64);   // slim round Ø10 stem
     }
-    watch_head_frame(i) watch_pocket_cut(i);
-    // Hohlkammer (nach oben offen, Kammerboden zcav): spart Material, die Wand bleibt 3,5 mm stark
-    hull() {
-      translate([0, watch_col_y(zcav) + watch_cav_yoff(), zcav]) linear_extrude(0.02) watch_cavity_2d();
-      translate([0, watch_col_y(ztop + 1) + watch_cav_yoff(), ztop + 1]) linear_extrude(0.02) watch_cavity_2d();
+    watch_head_frame(i) union() {
+      // half-space slightly below the inclined platform underside (head coordinates z <= -watch_plat_t - watch_stem_clear)
+      translate([-400, -400, -800])
+        cube([800, 800, 800 - watch_plat_t(i) - watch_stem_clear]);
+      // overlap into the platform only well inside its round outline (hidden inside the disc)
+      translate([0, 0, -watch_plat_t(i) - watch_stem_clear - 0.02])
+        cylinder(r = watch_plat_r - watch_stem_inset, h = watch_overlap + watch_stem_clear + 0.02, $fn = 64);
     }
   }
 }
-// Uhrenhalter i in Drucklage = Einbaulage (Fuss-Rippen unten auf dem Druckbett, Saeule oben)
+// Watch holder i in print orientation = installed position (foot ribs at the bottom on the print bed, inclined platform on top)
 module watch(i) {
-  watch_post(i);
+  union() {
+    watch_post(i);
+    watch_head_frame(i) watch_head(i);
+  }
 }
-// Ladeadapter und Uhr (nur Vorschau/Tests, Halter-Koordinaten): Adapter steht auf dem Taschenboden,
-// Uhr liegt flach auf dem Adapter (Rueckseite bei watch_proud vor der Vorderflaeche, Display nach vorn).
+// Charging adapter and watch (for preview/tests only, holder coordinates): adapter stands on the pocket bottom,
+// watch lies flat on the adapter (back watch_proud above the platform, display facing front/up).
 module watch_adapter_demo(i) {
   a = watch_adapter(i);
   watch_head_frame(i) translate([0, 0, watch_floor_l(i)])
@@ -640,79 +703,76 @@ module watch_case_demo(i) {
     if (i == 1 || i == 2) cylinder(d = d[0], h = d[2], $fn = 48);
     else linear_extrude(d[2]) translate([-d[0] / 2, -d[1] / 2]) polygon(rrect(d[0], d[1], 8, 0, 8));
 }
-// Drei Uhrenhalter in Fin-Reihe i (0..n_slots), Reihenfolge von links: Galaxy, Withings, Xplora
+// Three watch holders in fin row i (0..n_slots), order from front to back: Galaxy, Withings, Xplora
 module watch_row_at(z, i) {
   for (m = [0 : len(watch_slots) - 1])
-    translate([watch_x(watch_slots[m]), watch_y(i), z]) watch(m + 1);
+    translate([watch_row_x(i), watch_col_y(watch_slots[m]), z]) rotate([0, 0, -90]) watch(m + 1);
 }
-// Vorschau: Adapter und Uhren in einer montierten Fin-Reihe (nur bei show_devices)
+// Preview: adapters and watches in a mounted fin row (only with show_devices)
 module watch_demo_row(z, i) {
   for (m = [0 : len(watch_slots) - 1])
-    translate([watch_x(watch_slots[m]), watch_y(i), z]) {
+    translate([watch_row_x(i), watch_col_y(watch_slots[m]), z]) rotate([0, 0, -90]) {
       color("#30343a") watch_adapter_demo(m + 1);
       color("#3d4450") watch_case_demo(m + 1);
     }
 }
 
-// ------------------------------ Schublade ------------------------------
-dwt      = 3;                    // Wandstaerke der Schublade
-dt       = 3;                    // Bodenstaerke der Schublade
-dz0      = dt - chan_d;                      // Wand-Unterkante im Schubladen-Boden: 2
-dchan_w  = dwt + chan_slack;     // Nut im Schubladen-Boden
-body_w   = base_w - 2 * rim_w - 2 * wall - 6;   // 188 (3 mm Luft je Seite zu den Kastenwaenden)
-body_d   = base_d - 20;                      // Einschubtiefe: 125
-body_h   = drawer_h - plate_t - 1 - lift - dz0;   // Hoehe des Schubladen-Korpus: 82 (mit Rollen)
+// ------------------------------ Drawer ------------------------------
+dwt      = 3;                    // wall thickness of the drawer
+dt       = 3;                    // bottom thickness of the drawer
+dz0      = dt - chan_d;                      // wall bottom edge in the drawer bottom: 2
+dchan_w  = dwt + chan_slack;     // groove in the drawer bottom
+body_w   = base_w - 2 * rim_w - 2 * wall - 6;   // 188 (3 mm clearance per side to the box walls)
+body_d   = base_d - 20;                      // insertion depth: 125
+body_h   = drawer_h - plate_t - 1 - lift - dz0;   // height of the drawer body: 82 (with rollers)
 dx0      = (base_w - body_w) / 2;            // 11
-panel_w  = base_w - 1;                       // 209 (0,5 mm Luft je Seite)
-panel_h  = drawer_h - plate_t - 1 - (with_rollers ? panel_gap : 0);   // 96 (mit Rollen 94: 1 mm Luft zur Platte darueber, panel_gap darunter)
+panel_w  = base_w - 1;                       // 209 (0.5 mm clearance per side)
+panel_h  = drawer_h - plate_t - 1 - (with_rollers ? panel_gap : 0);   // 96 (with rollers 94: 1 mm clearance to the plate above, panel_gap below)
 panel_t  = 4;
-pk_d     = 3;                                // Taschentiefe in der Blende (Seitenwaende und Feder des Bodens); 1 mm Blende bleibt stehen
-handle_w  = 60;                              // Griff auf der Blende: Breite
-handle_h  = 8;                               //   Hoehe der Griffleiste (volle Rundung = halbe Hoehe)
-handle_d  = 12;                              //   steht so weit vor die Blende
-handle_y  = panel_h / 2;                     //   Mitte der Blende ueber ihrer Unterkante
-d_h      = body_h - dz0;                     // Wandhoehe der Schublade: 80
-d_front  = panel_t - pk_d + fit;             // Seitenwand-Anfang (in der Blendentasche): 1,1
-d_back   = panel_t + body_d - dwt / 2 - fit; // Seitenwand-Ende (in der Rueckwand-Ausklinkung): 127,4
-dside_len = d_back - d_front;                // 125,3
-// Rollen-Mitte in Station-z: die Rolle steht mit roller_d / 2 ueber der Platten-Oberseite
+pk_d     = 3;                                // pocket depth in the front panel (side walls and tongue of the bottom); 1 mm front panel remains
+handle_w  = 60;                              // handle on the front panel: width
+handle_h  = 8;                               //   height of the handle bar (full rounding = half the height)
+handle_d  = 12;                              //   protrudes this far in front of the front panel
+handle_y  = panel_h / 2;                     //   centre of the front panel above its bottom edge
+d_h      = body_h - dz0;                     // wall height of the drawer: 80
+d_front  = panel_t - pk_d + fit;             // side wall start (in the front panel pocket): 1.1
+d_back   = panel_t + body_d - dwt / 2 - fit; // side wall end (in the back wall rebate): 127.4
+dside_len = d_back - d_front;                // 125.3
+// Roller centre in station z: the roller stands roller_d / 2 above the plate top
 roller_cz = plate_t + roller_d / 2;                    // 9
-fork_cy   = roller_cz - plate_t - dz0 - lift;         // Rollenachse in Seitenwand-Koordinaten (Hoehe): -8
-// Rueckkante des Anschlagblocks in Wand-x der Kasten-Seitenwand: Vorderkante der Fanglasche
-// (Kasten-y = body_d - catch_len + panel_t - (panel_t - rim_w)) nach stop_travel Auszug, minus rim_w
+fork_cy   = roller_cz - plate_t - dz0 - lift;         // roller axis in side wall coordinates (height): -8
+// Rear edge of the stop block in wall x of the box side wall: front edge of the catch tab
+// (box y = body_d - catch_len + panel_t - (panel_t - rim_w)) after stop_travel travel, minus rim_w
 stop_x1   = body_d - catch_len - stop_travel;         // 74
-// Mitte der Fanglasche in Wand-y der Kasten-Seitenwand (Wand-Unterkante = Platten-Oberseite); ohne Rollen liegt sie
-// direkt ueber der Platte, der Block beginnt dann an der Wand-Unterkante.
-stop_y0   = max(0, lift + dt / 2 - stop_h / 2);   // mit Rollen 9,5, ohne Rollen 0
+// Centre of the catch tab in wall y of the box side wall (wall bottom edge = plate top); without rollers it lies
+// directly above the plate, the block then starts at the wall bottom edge.
+stop_y0   = max(0, lift + dt / 2 - stop_h / 2);   // with rollers 9.5, without rollers 0
 
-// ------------------------------ Pruefungen ------------------------------
-assert(n_slots >= 1 && n_slots <= 8, "n_slots muss zwischen 1 und 8 liegen");
-assert(drawer_levels >= 1, "drawer_levels muss mindestens 1 sein");
-assert(n_usb >= 0 && n_usb <= 8, "n_usb muss zwischen 0 und 8 liegen");
-assert(len(cable_slots_list) == 0 ||
-       (cable_y1 - cable_y0 - cable_len(len(cable_slots_list) - 1)) / (len(cable_slots_list) + 1) >= 1.5,
-       "Kabel-Loecher passen nicht nebeneinander in die Netzteil-Wand (Anzahl verringern oder Box tiefer machen)");
-assert(body_h >= 20, "Schubladen-Ebene zu niedrig (drawer_h erhoehen)");
-assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box zu schmal fuer die Fin-Fuesse (base_w erhoehen)");
-assert(holder_d >= 3 && holder_d <= 8, "holder_d muss zwischen 3 und 8 liegen");
-assert(watch_row >= 0 && watch_row <= n_slots + 1, "watch_row muss zwischen 0 und n_slots + 1 liegen");
+// ------------------------------ Checks ------------------------------
+assert(n_slots >= 1 && n_slots <= 8, "n_slots must be between 1 and 8");
+assert(drawer_levels >= 1, "drawer_levels must be at least 1");
+assert(n_usb >= 0 && n_usb <= 8, "n_usb must be between 0 and 8");
+assert(n_usb == 0 || (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >= 1.5,
+       "USB slots do not fit side by side in the front PSU wall (reduce the number)");
+assert(body_h >= 20, "Drawer level too low (increase drawer_h)");
+assert(fy(n_slots) + fin_foot_d <= base_w - 2 * rim_w,
+       "The slot row does not fit on the rack plate (increase base_w or use narrower slots)");
+assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box too narrow for the fin feet (increase base_d)");
+assert(holder_d >= 3 && holder_d <= 8, "holder_d must be between 3 and 8");
+assert(watch_row >= 0 && watch_row <= n_slots + 1, "watch_row must be between 0 and n_slots + 1");
 assert(watch_row == 0 || watch_slots_free(watch_row),
-       "Die Fin-Reihe mit den Uhrenhaltern braucht Platz: zwei Fächer davor und zwei dahinter leer (slot = none; z.B. n_slots = 8, watch_row = 9)");
-assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_col_w + 2,
-       "Drei Uhrenhalter nebeneinander brauchen mehr Platz zwischen den Fin-Spalten (base_w erhoehen)");
+       "The fin row with the watch holders needs space: leave two slots empty on the left and two on the right (slot = none; e.g. n_slots = 8, watch_row = 9)");
+assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_plat_d + 2,
+       "Three watch holders side by side need more space between the fin columns (increase base_d)");
 assert(watch_h >= 70 && watch_h <= 90,
-       "watch_h muss zwischen 70 und 90 mm liegen (die Uhr mit geschlossenem Band muss ueber die Saeule passen)");
-assert(watch_top_z() >= fin_base_h + watch_flare_h + 10,
-       "watch_h zu klein fuer die Saeule (die Puck-Mitte muss ueber dem Auslauf liegen)");
-assert(watch_col_w - 2 * watch_col_r >= max(watch_pocket_w(1), watch_pocket_w(2), watch_pocket_w(3)) + 4,
-       "Saeule zu schmal fuer die Adapter-Aufnahme (watch_col_w erhoehen)");
-assert(watch_col_d >= watch_depth(2) + 2 * watch_back_min + 4,
-       "Saeule zu flach fuer Adapter-Aufnahme und Hohlkammer (watch_col_d erhoehen)");
+       "watch_h must be between 70 and 90 mm (the watch platform must reach above the 40-mm fins of neighbouring rows)");
+assert(watch_top_z() - watch_col_w / 2 - (watch_plat_t(2) - watch_overlap) * sqrt(2) >= fin_base_h + watch_flare_h + 1,
+       "watch_h too small for the inclined watch platform (the stem ends before the flare)");
+assert(watch_stem_off > 0 && watch_stem_off + watch_col_w / 2 <= watch_plat_r,
+       "The stem must sit on the right under the watch platform (decrease watch_stem_off)");
+assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable must be between 2.5 and 5 mm");
 
-// Summe der Langloch-Breiten 0..k (k = -1 -> 0)
-function cable_len(k, i = 0, s = 0) = (i > k || i >= len(cable_slots_list)) ? s : cable_len(k, i + 1, s + cable_slots_list[i][0]);
-
-// Senkrechtes Langloch: Breite w entlang X, Hoehe hh entlang Y, Tiefe entlang Z (0..d)
+// Vertical slot: width w along X, height hh along Y, depth along Z (0..d)
 module vslot(w, hh, d) {
   hull() {
     translate([0, -(hh - w) / 2, 0]) cylinder(d = w, h = d);
@@ -720,14 +780,14 @@ module vslot(w, hh, d) {
   }
 }
 
-// Langloch in beliebiger Lage: Breite w entlang X, Hoehe hh entlang Y, Tiefe entlang Z (0..d) - ein
-// senkrechtes Langloch (vslot, Rundung = kuerzeres Mass), quer gelegt, wenn die Breite die groessere ist
+// Slot in any orientation: width w along X, height hh along Y, depth along Z (0..d) - a
+// vertical slot (vslot, rounding = shorter dimension), placed crosswise if the width is the larger one
 module lslot(w, hh, d) {
   if (w > hh) rotate([0, 0, 90]) vslot(hh, w, d);
   else vslot(w, hh, d);
 }
 
-// Senkrechtes Langloch als 2D-Flaeche: Breite w entlang X, Hoehe hh entlang Y, Mitte im Ursprung
+// Vertical slot as 2D area: width w along X, height hh along Y, centre at origin
 module vslot2d(w, hh) {
   hull() {
     translate([0, -(hh - w) / 2]) circle(d = w);
@@ -736,15 +796,15 @@ module vslot2d(w, hh) {
 }
 
 // ======================================================================
-//  Abgerundete Platte: Grundriss L x D mit Ecken-Radius rr, Dicke t.
-//  Mit round_edges sind die mit "edges" ausgewaehlten Kanten ueber die Dicke
-//  voll gerundet (Radius t/2), die uebrigen scharf. Der Koerper besteht nur
-//  aus einfachen Grundkoerpern - ein um t/2 verkleinerter, extrudierter
-//  Grundriss (Kern), Rohre (Zylinder) entlang der gerundeten Kanten und
-//  Viertel-Ringe an den runden Ecken. Ohne round_edges: 2D-Grundriss mit
-//  runden Ecken, extrudiert.
+//  Rounded plate: footprint L x D with corner radius rr, thickness t.
+//  With round_edges, the edges selected by "edges" are fully rounded
+//  across the thickness (radius t/2), the others are sharp. The body consists only
+//  of simple primitives - a footprint (core) reduced by t/2 and extruded,
+//  tubes (cylinders) along the rounded edges and
+//  quarter rings at the rounded corners. Without round_edges: 2D footprint with
+//  rounded corners, extruded.
 // ======================================================================
-// Punkte des um re verkleinerten Grundrisses (Mittellinie der Kanten-Rundung)
+// Points of the footprint reduced by re (centreline of the edge rounding)
 function rrect(L, D, rr0, re, n = 8) =
   let (rr = max(rr0, re), R = rr - re, m = R > 0.01 ? n : 0, q = 90 / max(m, 1))
     concat(
@@ -753,8 +813,8 @@ function rrect(L, D, rr0, re, n = 8) =
       m > 0 ? [for (k = [0 : m]) [L - rr + R * cos(k * q), D - rr + R * sin(k * q)]]   : [[L - re, D - re]],
       m > 0 ? [for (k = [0 : m]) [rr - R * sin(k * q),     D - rr + R * cos(k * q)]]  : [[re, D - re]]);
 
-// Rechteck (x0, y0)-(x1, y1) mit eigenem Radius je Ecke (unten links, unten rechts,
-// oben rechts, oben links; 0 = rechter Winkel), gegen den Uhrzeigersinn wie rrect.
+// Rectangle (x0, y0)-(x1, y1) with its own radius per corner (bottom left, bottom right,
+// top right, top left; 0 = right angle), counter-clockwise like rrect.
 function rrect4(x0, y0, x1, y1, r00, r10, r11, r01, n = 8) =
   let (q = 90 / max(n, 1))
     concat(
@@ -763,36 +823,36 @@ function rrect4(x0, y0, x1, y1, r00, r10, r11, r01, n = 8) =
       [for (k = [0 : r11 > 0.01 ? n : 0]) [x1 - r11 * (1 - cos(k * q)), y1 - r11 * (1 - sin(k * q))]],
       [for (k = [0 : r01 > 0.01 ? n : 0]) [x0 + r01 * (1 - sin(k * q)), y1 - r01 * (1 - cos(k * q))]]);
 
-// Rohr (Zylinder) entlang x bzw. y, Achse auf Hoehe z. Das 12-Eck ist um 15 Grad
-// gedreht (halbe Facette): so liegt keine Knotenkante auf der Hoehe der Rohrachse
-// (= Mitte der Dicke). Ein Strahl genau in der Mittelebene trifft sonst eine
-// Kantenecke; Bambu Studios Pruefung auf "umgekehrte Flaechen" (Strahlentest mit
-// float32-Koordinaten) verwirft so einen Treffer und meldet fälschlich eine
-// Rueckseite. Mit der Drehung trifft der Strahl die Facettenmitte.
-// tube_r: Umradius eines n-Ecks, dessen Facetten (nicht die Ecken) auf dem Radius r liegen -
-// so bleiben Aussenmass, Ober- und Unterseite exakt auf r.
+// Tube (cylinder) along x or y, axis at height z. The 12-gon is rotated by 15 degrees
+// (half a facet): thus no node edge lies at the height of the tube axis
+// (= centre of the thickness). A ray exactly in the centre plane would otherwise hit
+// a corner vertex; Bambu Studio's check for "reversed faces" (ray test with
+// float32 coordinates) rejects such a hit and falsely reports a back face.
+// With the rotation the ray hits the facet centre.
+// tube_r: circumradius of an n-gon whose facets (not the corners) lie on radius r -
+// this keeps the outer dimension, top and bottom exactly at r.
 function tube_r(r, n = 12) = r / cos(180 / n);
 module tube12(r, h) { rotate([0, 0, 180 / 12]) cylinder(r = tube_r(r), h = h, $fn = 12); }
 module tube_x(r, x0, x1, y, z) { translate([x0, y, z]) rotate([0, 90, 0]) tube12(r, x1 - x0); }
 module tube_y(r, y0, y1, x, z) { translate([x, y0, z]) rotate([-90, 0, 0]) tube12(r, y1 - y0); }
 
-// Viertel-Ring (Torus-Segment) um (cx, cy) auf Hoehe z, Radius R, Rohr-Radius r,
-// ab Winkel a0 (Grad) ueber 90 Grad. Kreuzt das Rohr die Achse (R <= r,
-// z. B. Wand: Ecken-Radius 4, Kanten-Radius 2,5), uebernimmt eine Kugel-Kette
-// den Bogen (15-Grad-Schritte, Abweichung von der idealen Flaeche < 0,01 mm).
+// Quarter ring (torus segment) around (cx, cy) at height z, radius R, tube radius r,
+// from angle a0 (degrees) over 90 degrees. If the tube crosses the axis (R <= r,
+// e.g. wall: corner radius 4, edge radius 2.5), a chain of spheres
+// takes over the arc (15-degree steps, deviation from the ideal surface < 0.01 mm).
 module torus_seg(R, r, cx, cy, z, a0) {
   if (R > r + 0.01)
     translate([cx, cy, z]) rotate([0, 0, a0])
       rotate_extrude(angle = 90, $fn = 12)
-        translate([R, 0, 0]) rotate(180 / 12) circle(r = tube_r(r), $fn = 12);   // Profil wie die Rohre gedreht (Facette am Scheitel)
+        translate([R, 0, 0]) rotate(180 / 12) circle(r = tube_r(r), $fn = 12);   // profile rotated like the tubes (facet at the apex)
   else
     for (k = [0 : 6])
       translate([cx + R * cos(a0 + 15 * k), cy + R * sin(a0 + 15 * k), z]) sphere(d = 2 * r, $fn = 12);
 }
 
-// Kern-Extrusion eines Grundrisses (Punkteliste) von z0 bis z1. cut = true: die
-// 2D-Nachfolger (hex_2d) werden vor dem Extrudieren aus dem Grundriss geschnitten
-// (ein Knoten statt hunderten Prisma-Schnitten).
+// Core extrusion of a footprint (point list) from z0 to z1. cut = true: the
+// 2D children (hex_2d) are cut out of the footprint before extruding
+// (one node instead of hundreds of prism cuts).
 module ext(pts, z0, z1, cut = true) {
   translate([0, 0, z0]) linear_extrude(z1 - z0)
     if (cut && $children > 0) difference() {
@@ -801,8 +861,8 @@ module ext(pts, z0, z1, cut = true) {
     } else polygon(pts);
 }
 
-// Kern mit Waben-Haut: skin = "top" (Haut an z1, die Wabenoefnungen an z0 - die Flaeche
-// bei z1 ist geschlossen), "bottom" (Haut an z0), "none" (Waben durchgehend oder keine).
+// Core with honeycomb skin: skin = "top" (skin at z1, the honeycomb openings at z0 - the surface
+// at z1 is closed), "bottom" (skin at z0), "none" (honeycomb through or none).
 module core_z(pts, z0, z1, skin = "top") {
   s = skin_t > 0 && $children > 0 ? skin_t : 0;
   if (skin == "top" && s > 0) {
@@ -816,24 +876,24 @@ module core_z(pts, z0, z1, skin = "top") {
 }
 module core(pts, t, skin_top = true) { core_z(pts, 0, t, skin_top ? "top" : "bottom") { if ($children > 0) for (i = [0 : $children - 1]) children(i); } }
 
-// Abgerundete Platte: Ein optionaler 2D-Nachfolger (z. B. hex_2d) wird aus dem Kern-Grundriss
-// geschnitten - vor dem Extrudieren, in 2D (siehe ext).
-// edges = [Kante y = 0, Kante y = D, Kante x = 0, Kante x = L]: nur diese Kanten ueber die
-// Dicke sind gerundet (Radius t/2) - Rundungen nur an Kanten, die im Zusammenbau aussen
-// liegen. Kanten in Steckverbindungen bleiben scharf (volle Auflage, kein Spalt).
-// Eine Grundriss-Ecke ist nur gerundet (Radius rr), wenn beide Kanten daran gerundet sind;
-// sonst bleibt sie ein rechter Winkel, und das Rohr der gerundeten Kante endet dort flach.
-// flat = true: flache Unterseite (Kanten scharf), nur die Oberkanten sind gerundet (
-// Blende - sonst beruehrten die Rundungs-Rohre die Platten-Oberseite nur tangential).
-// skin_top: Seite der Waben-Haut (siehe core) - true = Oberseite (z = t).
+// Rounded plate: an optional 2D child (e.g. hex_2d) is cut out of the core footprint
+// before extruding, in 2D (see ext).
+// edges = [edge y = 0, edge y = D, edge x = 0, edge x = L]: only these edges across the
+// thickness are rounded (radius t/2) - roundings only on edges that are outside
+// in the assembly. Edges in plugged joints remain sharp (full contact, no gap).
+// A footprint corner is only rounded (radius rr) if both edges at it are rounded;
+// otherwise it remains a right angle, and the tube of the rounded edge ends flat there.
+// flat = true: flat underside (edges sharp), only the top edges are rounded (
+// front panel - otherwise the rounding tubes would touch the plate top only tangentially).
+// skin_top: side of the honeycomb skin (see core) - true = top side (z = t).
 module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, true, true], er) {
-  re = is_undef(er) ? t / 2 : er;    // Kanten-Radius (Standard t/2: Kanten ueber die volle Dicke gerundet)
+  re = is_undef(er) ? t / 2 : er;    // edge radius (default t/2: edges rounded across the full thickness)
   if (round_edges && !flat) {
-    rrm = max(rr, re);                                           // Eckzentren = Ecken des verkleinerten Grundrisses
+    rrm = max(rr, re);                                           // corner centres = corners of the reduced footprint
     R  = rrm - re;
     ex0 = edges[2]; ex1 = edges[3]; ey0 = edges[0]; ey1 = edges[1];
-    full = t > 2 * re + 1e-6;                                    // Kanten nicht voll gerundet: Mantel zwischen Ober- und Unterkante
-    if (full)                                                    // Mantel mit vollem Grundriss zwischen den beiden Rundungen
+    full = t > 2 * re + 1e-6;                                    // edges not fully rounded: shell between top and bottom edge
+    if (full)                                                    // shell with full footprint between the two roundings
       core_z(rrect(L, D, rrm, 0), re, t - re, "none") {
         if ($children > 0) for (i = [0 : $children - 1]) children(i);
       }
@@ -841,15 +901,15 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
                 ex0 && ey0 ? R : 0, ex1 && ey0 ? R : 0, ex1 && ey1 ? R : 0, ex0 && ey1 ? R : 0), t, skin_top) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
-    tx0 = ex0 ? rrm : 0;  tx1 = L - (ex1 ? rrm : 0);              // Rohre: an runden Ecken bis zum Eckzentrum
+    tx0 = ex0 ? rrm : 0;  tx1 = L - (ex1 ? rrm : 0);              // tubes: at rounded corners up to the corner centre
     ty0 = ey0 ? rrm : 0;  ty1 = D - (ey1 ? rrm : 0);
-    for (zz = full ? [re, t - re] : [re]) {                       // Kanten unten (und oben, wenn nicht voll gerundet)
+    for (zz = full ? [re, t - re] : [re]) {                       // edges bottom (and top if not fully rounded)
       if (ey0) tube_x(re, tx0, tx1, re, zz);
       if (ey1) tube_x(re, tx0, tx1, D - re, zz);
       if (ex0) tube_y(re, ty0, ty1, re, zz);
       if (ex1) tube_y(re, ty0, ty1, L - re, zz);
       for (c = [[ex0 && ey0, rrm, rrm, 180], [ex1 && ey0, L - rrm, rrm, 270],
-                [ex1 && ey1, L - rrm, D - rrm, 0], [ex0 && ey1, rrm, D - rrm, 90]])   // runde Ecken
+                [ex1 && ey1, L - rrm, D - rrm, 0], [ex0 && ey1, rrm, D - rrm, 90]])   // rounded corners
         if (c[0])
           if (R > 0.01) torus_seg(R, re, c[1], c[2], zz, c[3]);
           else translate([c[1], c[2], zz]) sphere(d = 2 * re, $fn = 12);
@@ -857,18 +917,18 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
   } else if (round_edges) {
     rrm = max(rr, re);
     R  = rrm - re;
-    core_z(rrect(L, D, rrm, 0), 0, t - re, skin_top ? "none" : "bottom") {   // voller Grundriss bis t/2, scharfe Unterseite
+    core_z(rrect(L, D, rrm, 0), 0, t - re, skin_top ? "none" : "bottom") {   // full footprint up to t/2, sharp underside
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
     translate([0, 0, t - re]) {
-      core_z(rrect(L, D, rrm, re), 0, re, skin_top ? "top" : "none") {       // Kern oben
+      core_z(rrect(L, D, rrm, re), 0, re, skin_top ? "top" : "none") {       // core top
         if ($children > 0) for (i = [0 : $children - 1]) children(i);
       }
-      tube_x(re, rrm, L - rrm, re, 0);                                 // Kanten
+      tube_x(re, rrm, L - rrm, re, 0);                                 // edges
       tube_x(re, rrm, L - rrm, D - re, 0);
       tube_y(re, rrm, D - rrm, re, 0);
       tube_y(re, rrm, D - rrm, L - re, 0);
-      for (c = [[rrm, rrm, 180], [L - rrm, rrm, 270], [L - rrm, D - rrm, 0], [rrm, D - rrm, 90]])   // runde Ecken
+      for (c = [[rrm, rrm, 180], [L - rrm, rrm, 270], [L - rrm, D - rrm, 0], [rrm, D - rrm, 90]])   // rounded corners
         if (R > 0.01) torus_seg(R, re, c[0], c[1], 0, c[2]);
         else translate([c[0], c[1], 0]) sphere(d = 2 * re, $fn = 12);
     }
@@ -878,7 +938,7 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
     }
 }
 
-// Zelle (Mitte cu, cv, Eckradius R) berueht den Bereich a = [u0, v0, u1, v1] (je inkl. Steg)?
+// Does the cell (centre cu, cv, corner radius R) touch the area a = [u0, v0, u1, v1] (each incl. web)?
 function rect_hit(cu, cv, R, a) =
   cu + hex_c / 2 + hex_t > a[0] && cu - hex_c / 2 - hex_t < a[2] &&
   cv + R + hex_t > a[1] && cv - R - hex_t < a[3];
@@ -888,18 +948,18 @@ function any_hit(cu, cv, R, avoid, i = 0) =
   rect_hit(cu, cv, R, avoid[i]) ? true : any_hit(cu, cv, R, avoid, i + 1);
 
 
-//  Waben: Hexagon-Zellen (Spitzen oben/unten) in einer rechteckigen
-//  Flaeche u in [u0,u1], v in [v0,v1]. Alle Teile liegen in Drucklage
-//  (Flaeche in XY), die Zellen werden entlang Z geschnitten (Mitte w,
-//  Dicke d). Zellen, die einen der "avoid"-Bereiche [u0,v0,u1,v1]
-//  beruehren, entfallen (Kabel-Loecher, Taschen, Schlitze).
+//  Honeycomb: hexagonal cells (points top/bottom) in a rectangular
+//  area u in [u0,u1], v in [v0,v1]. All parts lie in print orientation
+//  (area in XY), the cells are cut along Z (centre w,
+//  thickness d). Cells that touch one of the "avoid" areas [u0,v0,u1,v1]
+//  are omitted (cable holes, pockets, slots).
 // ======================================================================
-// Mittelpunkte aller Zellen im Bereich u in [u0,u1], v in [v0,v1]; die Reihen beginnen an der Unterkante v0.
-// Zellen, die einen der "avoid"-Bereiche [u0,v0,u1,v1] beruehren, entfallen (Kabel-Loecher, Taschen, Schlitze).
+// Centres of all cells in the area u in [u0,u1], v in [v0,v1]; the rows start at the bottom edge v0.
+// Cells that touch one of the "avoid" areas [u0,v0,u1,v1] are omitted (cable holes, pockets, slots).
 function hex_centers(u0, u1, v0, v1, avoid = []) =
   let (R = hex_c / sqrt(3), p = hex_c + hex_t, dy = p * sqrt(3) / 2,
        nx = floor((u1 - u0 - 2 * hex_t) / p), ny = floor((v1 - v0 - 2 * hex_t - 2 * R) / dy),
-       eps = 1e-3)                              // Toleranz gegen Rundungsfehler an den Grenzen
+       eps = 1e-3)                              // tolerance against rounding errors at the boundaries
     [for (j = [0 : ny], i = [0 : nx + 1])
       let (cu = u0 + hex_t + hex_c / 2 + i * p + (j % 2 ? p / 2 : 0),
            cv = v0 + hex_t + R + j * dy)
@@ -907,45 +967,45 @@ function hex_centers(u0, u1, v0, v1, avoid = []) =
           cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps && !any_hit(cu, cv, R, avoid))
       [cu, cv]];
 
-// Waben als 2D-Flaeche (Spitzen oben/unten). Wird vor dem Extrudieren aus dem
-// Grundriss subtrahiert - ein Knoten statt hunderten Prisma-Schnitten.
+// Honeycomb as 2D area (points top/bottom). Subtracted from the
+// footprint before extruding - one node instead of hundreds of prism cuts.
 module hex_2d(u0, u1, v0, v1, avoid = []) {
   for (c = hex_centers(u0, u1, v0, v1, avoid))
     translate([c[0], c[1]]) rotate(30) circle(d = 2 * hex_c / sqrt(3), $fn = 6);
 }
 
-// Waben als 3D-Schnitt entlang Z (Mitte w, Dicke d)
+// Honeycomb as 3D cut along Z (centre w, thickness d)
 module hex_cells(u0, u1, v0, v1, w, d, avoid = []) {
   translate([0, 0, w]) linear_extrude(d + 2, center = true) hex_2d(u0, u1, v0, v1, avoid);
 }
 
-// Bereich um Rechtecke vergroessern
+// Enlarge area around rectangles
 function grow(rs, g) = [for (r = rs) [r[0] - g, r[1] - g, r[2] + g, r[3] + g]];
 
 // ======================================================================
-//  Zapfen-Positionen (Platten-Koordinaten): 8 Rechtecke [x0,y0,x1,y1],
-//  entlang der Wand ll lang, quer zur Wand hw breit, mittig im Wandstreifen
-//  (rim_w .. rim_w + wall bzw. gegenueber). tenon_rects() = Locher der
-//  Platten und Taschen der Bodenplatte (Lochbreite deck_pocket_w, Zapfenlaenge
-//  + Luft fit_tenon); tenon_rects(deck_tenon_w, tenon_l) = Zapfen der Rack-Platte.
+//  Tenon positions (plate coordinates): 8 rectangles [x0,y0,x1,y1],
+//  ll long along the wall, hw wide across the wall, centred in the wall strip
+//  (rim_w .. rim_w + wall or opposite). tenon_rects() = holes of the
+//  plates and pockets of the base plate (hole width deck_pocket_w, tenon length
+//  + clearance fit_tenon); tenon_rects(deck_tenon_w, tenon_l) = tenons of the rack plate.
 // ======================================================================
 function tenon_rects(hw = deck_pocket_w, ll = tenon_l + fit_tenon) =
   let (tl = ll / 2, c0 = rim_w + wall / 2, c1 = base_w - rim_w - wall / 2, d1 = base_d - rim_w - wall / 2)
   concat(
-    [for (x = tp_long) [x - tl, c0 - hw / 2, x + tl, c0 + hw / 2]],      // vorn
-    [for (x = tp_long) [x - tl, d1 - hw / 2, x + tl, d1 + hw / 2]],      // hinten
-    [for (y = tp_side) [c0 - hw / 2, y - tl, c0 + hw / 2, y + tl]],      // links
-    [for (y = tp_side) [c1 - hw / 2, y - tl, c1 + hw / 2, y + tl]]       // rechts
+    [for (x = tp_long) [x - tl, c0 - hw / 2, x + tl, c0 + hw / 2]],      // front
+    [for (x = tp_long) [x - tl, d1 - hw / 2, x + tl, d1 + hw / 2]],      // back
+    [for (y = tp_side) [c0 - hw / 2, y - tl, c0 + hw / 2, y + tl]],      // left
+    [for (y = tp_side) [c1 - hw / 2, y - tl, c1 + hw / 2, y + tl]]       // right
   );
 
-// Platten-Locher: Rechtecke der Zapfenpositionen, von der Platten-Oberseite depth tief (depth = t: durchgehend)
+// Plate holes: rectangles of the tenon positions, depth deep from the plate top (depth = t: through)
 module plate_holes(t, depth) {
   for (r = tenon_rects())
     translate([r[0], r[1], t - depth]) cube([r[2] - r[0], r[3] - r[1], depth + 1]);
 }
 
-// Platten-Kern (Waben um die Zapfenpositionen ausgespart, ohne Locher). Kanten mit Radius plate_t/2
-// gerundet - auch bei der dickeren Bodenplatte, damit die Taschen im vollen Material bleiben.
+// Plate core (honeycomb omitted around the tenon positions, without holes). Edges rounded with radius plate_t/2
+// - also for the thicker base plate, so that the pockets remain in solid material.
 module plate_body(t = plate_t, skin_top = true) {
   rbox(base_w, base_d, t, corner_r, skin_top = skin_top, er = plate_t / 2)
     if (hex_cut && hex_plate)
@@ -953,75 +1013,114 @@ module plate_body(t = plate_t, skin_top = true) {
 }
 
 // ======================================================================
-//  Platte base_w x base_d x 3 (Decke der Schubladen-Ebenen, Boden des Netzteil-
-//  Fachs): nur mit acht durchgehenden Lochern. Die Zapfen der Waende darunter
-//  greifen durch sie hindurch in die Taschen der Waende darueber.
-//  Drucklage = Einbaulage (Waben-Haut oben; mit Haut zum Drucken gewendet).
+//  Plate base_w x base_d x 3 (top of the drawer levels, bottom of the PSU
+//  compartment): with eight through holes only. The tenons of the walls below
+//  reach through them into the pockets of the walls above.
+//  Print orientation = installed position (honeycomb skin on top; with skin flipped for printing).
 // ======================================================================
 module plate()   { difference() { plate_body(); plate_holes(plate_t, plate_t); } }
 module plate_p() { bed_flip(base_d, plate_t) plate(); }
 
 // ======================================================================
-//  Bodenplatte: unterste Platte des Stapels, base_t dick, keine Zapfen -
-//  nur acht Taschen (pocket_h tief, von der Oberseite) fuer die Zapfen der
-//  untersten Waende. Im Stapel liegt ihre Oberseite wie bei jeder Platte bei
-//  level_z + plate_t (sie ragt nach unten). Drucklage = Einbaulage
-//  (Taschen oben, Waben-Haut unten).
+//  Base plate: lowest plate of the stack, base_t thick, no tenons -
+//  only eight pockets (pocket_h deep, from the top) for the tenons of the
+//  lowest walls. In the stack its top lies at
+//  level_z + plate_t like any plate (it extends downwards). Print orientation = installed position
+//  (pockets on top, honeycomb skin at the bottom).
 // ======================================================================
 module base_plate()   { difference() { plate_body(base_t, skin_top = false); plate_holes(base_t, pocket_h); } }
 module base_plate_p() { base_plate(); }
 
 // ======================================================================
-//  Rack-Platte base_w x rack_d x rack_t (6 mm) aus zwei Schichten:
-//    unten Wabenschicht (plate_t, Waben wie die uebrigen Platten; unter den
-//    Fussflaechen und Zapfen massiv),
-//    darueber Rillenschicht (tab_h = plate_t) mit den schmalen Rillen.
-//  5 Spalten (fin_tabs) nebeneinander, je Spalte fin_ribs (3) schmale Rillen
-//  (fin_rib_w + fit breit) NEBENEINANDER; jede Rille laeuft von vorn bis hinten
-//  durch (y = rim_w .. rack_d - rack_t/2), ohne Unterbrechung nach drei Rillen.
-//  So lassen sich Fins und Uhrhalter entlang der Rillen frei positionieren und
-//  der Abstand zwischen ihnen selbst festlegen. Die Uhrhalter nutzen je eine
-//  Spalte. Die Rillen sind nur in die obere Schicht geschnitten, der Rillenboden
-//  ist die massive untere Schicht. Dazu acht schmale Zapfen (deck_tenon_w x
-//  tenon_l, grip mm) an der Unterseite fuer die geschlossenen Taschen an der
-//  Oberkante der Netzteil-Waende.
-//  Einbaulage: Zapfen unten; Drucklage: gewendet (rack_plate_p: Zapfen oben,
-//  Rillen unten auf dem Bett; die 2,1-mm-Rillen werden von der unteren Schicht
-//  als lange, gerade Bruecken ueberdeckt).
+//  Rack plate base_w x rack_d (= base_d) x rack_t (6 mm) of two layers:
+//    below honeycomb layer (plate_t, honeycomb like the other plates; solid under the
+//    foot areas and tenons),
+//    above groove layer (tab_h = plate_t) with the narrow grooves.
+//  5 columns (fin_tabs) one above the other in the depth direction y, each column with fin_ribs (3) narrow
+//  grooves (fin_rib_w + fit wide) SIDE BY SIDE; each groove runs from left to right
+//  through (x = rim_w .. base_w - rack_t/2), without interruption after three grooves.
+//  This allows fins and watch holders to be positioned freely along the grooves and
+//  the spacing between them to be chosen freely. The watch holders use one
+//  column each. The grooves are cut only into the upper layer, the groove bottom
+//  is the solid lower layer. Plus eight narrow tenons (deck_tenon_w x
+//  tenon_l, grip mm) on the underside for the closed pockets on the
+//  top edge of the PSU walls.
+//  Installed position: tenons at the bottom; print orientation: flipped (rack_plate_p: tenons on top,
+//  grooves at the bottom on the bed; the 2.1-mm grooves are covered by the lower layer
+//  as long, straight bridges).
 // ======================================================================
-function fyr(i) = rim_w + fy(i);   // y-Vorderkante des i-ten Fins auf der Rack-Platte (Vorschau/Standardraster)
-// Durchgehende Rillen in Einbaulage: [x0, y0, x1, y1] je Spalte k und Rippe j (mit Luft fit).
-// Sie laufen ueber den gesamten Fussbereich von der Vorderkante der ersten Fin-Reihe
-// (rim_w) bis zum Ende des hintersten Fussstreifens (rack_d - rack_t/2).
-function rack_groove_y0() = rim_w;
-function rack_groove_y1() = rack_d - rack_t / 2;
+// Continuous grooves in the installed position: [x0, y0, x1, y1] per column k and rib j (with clearance fit).
+// They run across the full rack width from x = rim_w to x = base_w - rack_t/2.
+function rack_groove_x0() = rim_w;
+function rack_groove_x1() = base_w - rack_t / 2;
 function rack_grooves() =
   [for (k = [0 : fin_tabs - 1], j = [0 : fin_ribs - 1])
-    let (x0 = fin_x0 + fin_tab_x(k) + fin_rib_x(j))
-    [x0 - fit / 2, rack_groove_y0(), x0 + fin_rib_w + fit / 2, rack_groove_y1()]];
+    let (y0 = fin_y0 + fin_tab_x(k) + fin_rib_x(j))
+    [rack_groove_x0(), y0 - fit / 2, rack_groove_x1(), y0 + fin_rib_w + fit / 2]];
 
-// Zapfen-Profil (a = Laengsrichtung, z): von der Platten-Unterseite h nach unten, Spitze um c angefast
+// Rack plate honeycomb (installed position): between the groove blocks of each column
+// lies a free band. There the cell rows are placed centred so that
+// two rows of honeycomb cells fit between the grooves (with smaller cells accordingly
+// more, with larger ones fewer). The rings around the grooves (1.5 mm) and the tenons
+// remain solid. With the default values this gives 4 free bands x 2 centred rows
+// (24 + 23 staggered cells per band = 188 open cells in total; the end bands are too narrow).
+// Return: [cu, cv] per cell.
+function rack_hex_centers() =
+  let (R = hex_c / sqrt(3), p = hex_c + hex_t, dy = p * sqrt(3) / 2,
+       u0 = hex_border, u1 = base_w - hex_border,
+       v0 = hex_border, v1 = rack_d - hex_border,
+       clr = 0.5, eps = 1e-3,
+       av = grow(tenon_rects(deck_tenon_w, tenon_l), 1.5),
+       // groove blocks per column in y: [start, end] incl. 1.5 mm border
+       blocks = [for (k = [0 : fin_tabs - 1])
+         let (ya = fin_y0 + fin_tab_x(k) + fin_rib_x(0) - fit / 2,
+              ye = fin_y0 + fin_tab_x(k) + fin_rib_x(fin_ribs - 1) + fin_rib_w + fit / 2)
+         [ya - 1.5, ye + 1.5]],
+       // free bands between groove blocks (and at the edge if there is room there)
+       bands = let (b = [for (i = [-1 : fin_tabs - 1])
+         let (lo = i < 0 ? v0 : max(v0, blocks[i][1]),
+              hi = i >= fin_tabs - 1 ? v1 : min(v1, blocks[i + 1][0]))
+         if (hi - lo > 1e-6) [lo, hi]])
+         b,
+       maxi = ceil((u1 - u0) / p) + 2)
+    [for (band = bands)
+      let (lo = band[0], hi = band[1], H = hi - lo,
+           n = (H >= 2 * R + 2 * clr) ? floor((H - 2 * clr - 2 * R) / dy) + 1 : 0,
+           mid = (lo + hi) / 2)
+      for (r = [0 : n - 1])
+        let (cv = mid + (r - (n - 1) / 2) * dy,
+             stag = (r % 2) * p / 2)
+        for (i = [0 : maxi])
+          let (cu = u0 + hex_t + hex_c / 2 + i * p + stag)
+          if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
+              cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps &&
+              !any_hit(cu, cv, R, av))
+          [cu, cv]];
+module rack_hex_2d() {
+  for (c = rack_hex_centers())
+    translate([c[0], c[1]]) rotate(30) circle(d = 2 * hex_c / sqrt(3), $fn = 6);
+}
+
+// Tenon profile (a = longitudinal direction, z): h downwards from the plate underside, tip chamfered by c
 function tenon_poly(a0, a1, h, c) =
   [[a0, 0.5], [a1, 0.5], [a1, -h + c], [a1 - c, -h], [a0 + c, -h], [a0, -h + c]];
-// Zapfen unterhalb einer Platte (z < 0) an den 8 Wandpositionen: w breit (quer zur Wand), h hoch
+// Tenons below a plate (z < 0) at the 8 wall positions: w wide (across the wall), h high
 module plate_tenons(h, w = deck_tenon_w) {
-  c = 1;                                                        // Anfasung der Zapfen
+  c = 1;                                                        // chamfer of the tenons
   for (r = tenon_rects(w, tenon_l))
-    if (r[2] - r[0] > r[3] - r[1])                                 // vorn/hinten: Profil (x, z), entlang y extrudiert
+    if (r[2] - r[0] > r[3] - r[1])                                 // front/back: profile (x, z), extruded along y
       translate([0, r[3], 0]) rotate([90, 0, 0]) linear_extrude(r[3] - r[1]) polygon(tenon_poly(r[0], r[2], h, c));
-    else                                                           // links/rechts: Profil (y, z), entlang x extrudiert
+    else                                                           // left/right: profile (y, z), extruded along x
       translate([r[0], 0, 0]) rotate([0, 0, 90]) rotate([90, 0, 0]) linear_extrude(r[2] - r[0]) polygon(tenon_poly(r[1], r[3], h, c));
 }
 
 module rack_plate() {
   grooves = rack_grooves();
-  tenons_r = tenon_rects(deck_tenon_w, tenon_l);
-  av = concat(grow(grooves, 1.5), grow(tenons_r, 1.5));   // Fussflaechen und Zapfen bleiben massiv (Rillenboden)
   difference() {
     rbox(base_w, rack_d, rack_t, corner_r)
       if (hex_cut && hex_plate)
-        hex_2d(hex_border, base_w - hex_border, hex_border, rack_d - hex_border, av);
-    // Rillen nur in der oberen Schicht (z = plate_t .. rack_t); die untere Schicht bleibt als Boden stehen
+        rack_hex_2d();
+    // grooves only in the upper layer (z = plate_t .. rack_t); the lower layer remains as the bottom
     for (s = grooves)
       translate([s[0], s[1], plate_t - 0.01])
         cube([s[2] - s[0], s[3] - s[1], tab_h + 1.01]);
@@ -1030,63 +1129,63 @@ module rack_plate() {
 }
 
 // ======================================================================
-//  Wand in Wand-Koordinaten (Drucklage der Druckteile siehe *_p): x = Laenge, y = Hoehe
-//  (0 = Unterkante bis h; Zapfen von -tenon_h bis 0), z = Staerke (0 = Aussenflaeche,
-//  Haut bei z = t = Innenseite).
-//  tpos   = Zapfen-Mitten entlang x: Zapfen an der Unterkante, Taschen an der Oberkante
-//  rebate = Ausklinkung an beiden Enden (innere Haelfte der Staerke) fuer die Seitenwand
-//  slots  = Kabel-Langloecher [[Mitte x, Mitte y, Breite, Hoehe], ...] (waagerecht oder senkrecht)
-//  hex_area = Wabenbereich [x0, y0, x1, y1]; [] = [hex_border, hex_border, L - hex_border, h - hex_border]
-//             (Seitenwaende Kasten: bis 5 mm unter die Oberkante, damit eine Wabenreihe mehr Platz hat)
-//  slot_gap = Abstand der Zellen um die Langloecher (nur wirksam, wenn slot_frame = 0)
-//  slot_frame = Breite der massiven Umrandung um jedes Langloch (> 0: das volle Wabenmuster bleibt,
-//             keine Zelle wird ausgelassen; um jedes Langloch liegt ein massiver Rahmen dieser Breite,
-//             der die Wabenstege darunter ueberdeckt) - Kabel-Wand
-//  avoid_extra = zusaetzliche Bereiche [x0, y0, x1, y1] ohne Wabenzellen (Schiene, Anschlagblock)
-//  pocket_w = Breite der geschlossenen Taschen an der Oberkante (Standard deck_pocket_w, mittig
-//             in der Wanddicke; an beiden Wandflaechen bleibt Material stehen)
-//  mir = true: Spiegelbild der Wand (rechtes Teil, gleiche Wand-Koordinaten). Zapfen, Taschen und
-//         Langloecher liegen dann an gespiegelten Positionen (x -> L - x) und das Wabenmuster
-//         ist gespiegelt - die Werte tpos/slots/avoid_extra beschreiben dabei immer die linke
-//         Wand. Der Grundriss ist achsensymmetrisch; die Rundungs-Rohre werden nicht
-//         gespiegelt (sie beruehren den Kern nur tangential, beim Spiegeln entarteten sie).
+//  Wall in wall coordinates (print orientation of the printed parts see *_p): x = length, y = height
+//  (0 = bottom edge to h; tenons from -tenon_h to 0), z = thickness (0 = outer face,
+//  skin at z = t = inside).
+//  tpos   = tenon centres along x: tenons on the bottom edge, pockets on the top edge
+//  rebate = rebate at both ends (inner half of the thickness) for the side wall
+//  slots  = cable slots [[centre x, centre y, width, height], ...] (horizontal or vertical)
+//  hex_area = honeycomb area [x0, y0, x1, y1]; [] = [hex_border, hex_border, L - hex_border, h - hex_border]
+//             (box side walls: up to 5 mm below the top edge, so that one more honeycomb row has room)
+//  slot_gap = spacing of the cells around the slots (only effective if slot_frame = 0)
+//  slot_frame = width of the solid border around each slot (> 0: the full honeycomb pattern remains,
+//             no cell is omitted; around each slot is a solid frame of this width,
+//             which covers the honeycomb webs underneath) - cable walls (psu_wall_front/back)
+//  avoid_extra = additional areas [x0, y0, x1, y1] without honeycomb cells (rail, stop block)
+//  pocket_w = width of the closed pockets on the top edge (default deck_pocket_w, centred
+//             in the wall thickness; material remains on both wall faces)
+//  mir = true: mirror image of the wall (right part, same wall coordinates). Tenons, pockets and
+//         slots then lie at mirrored positions (x -> L - x) and the honeycomb pattern
+//         is mirrored - the values tpos/slots/avoid_extra always describe the left
+//         wall. The footprint is axis-symmetric; the rounding tubes are not
+//         mirrored (they touch the core only tangentially, mirroring would degenerate them).
 // ======================================================================
 module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = [], avoid_extra = [], mir = false, slot_gap = 1.5, slot_frame = 0, pocket_w = deck_pocket_w) {
-  c = 1;                                        // Anfasung der Zapfen
+  c = 1;                                        // chamfer of the tenons
   ha = len(hex_area) ? hex_area : [hex_border, hex_border, L - hex_border, h - hex_border];
-  tp3 = mir ? [for (tp = tpos) L - tp] : tpos;                 // Zapfen und Taschen (3D)
-  sl3 = mir ? [for (s = slots) [L - s[0], s[1], s[2], s[3]]] : slots;   // Langloecher (3D)
-  // Zellen um die Langloecher (ausser bei Rahmen) und die Taschen an der Oberkante auslassen
+  tp3 = mir ? [for (tp = tpos) L - tp] : tpos;                 // tenons and pockets (3D)
+  sl3 = mir ? [for (s = slots) [L - s[0], s[1], s[2], s[3]]] : slots;   // slots (3D)
+  // omit cells around the slots (except with frames) and the pockets on the top edge
   avoid = concat(avoid_extra,
     slot_frame > 0 ? [] : [for (s = slots) [s[0] - s[2] / 2 - slot_gap, s[1] - s[3] / 2 - slot_gap, s[0] + s[2] / 2 + slot_gap, s[1] + s[3] / 2 + slot_gap]],
     [for (tp = tpos) [tp - tenon_l / 2 - fit_tenon / 2 - 1.5, h - notch_h - 1.5, tp + tenon_l / 2 + fit_tenon / 2 + 1.5, h + 1.5]]);
   difference() {
     union() {
       difference() {
-        // Kern mit Waben (2D, vor dem Extrudieren geschnitten); Waben-Haut oben = Innenseite
+        // core with honeycomb (2D, cut before extruding); honeycomb skin at the top = inside
         rbox(L, h, t, corner_r, edges = no_round) {
           if (hex_cut && hex)
             if (mir) mirror([1, 0, 0]) translate([-L, 0, 0]) hex_2d(ha[0], ha[2], ha[1], ha[3], avoid);
             else hex_2d(ha[0], ha[2], ha[1], ha[3], avoid);
         }
-        // Blatt-Ausklinkung an den Enden: innen duenner, hier steckt die Seitenwand.
-        // Der Boden der Ausklinkung liegt 0,3 mm unter der Mittelebene - auf ihr wuerde
-        // ein Strahl genau entlang der Flaeche laufen (numerisch unbestimmt, siehe tube12).
-        // Sie reicht nur ueber den Wandkoerper (nicht in die Zapfen).
+        // blade rebate at the ends: thinner inside, the side wall plugs here.
+        // The bottom of the rebate lies 0.3 mm below the centre plane - a ray exactly along
+        // that plane would run along the surface (numerically indeterminate, see tube12).
+        // It extends only over the wall body (not into the tenons).
         if (rebate)
           for (sx = [0, 1])
             translate([sx ? L - t - fit : -1, 0, t / 2 - 0.3])
               cube([t + fit + 1, h + 1, t + 1]);
       }
-      // Umrandung der Kabel-Langloecher: jedes Langloch um slot_frame vergroessert (Stadium mit
-      // demselben Mittelpunkt und derselben Laenge, nur breiter/hoeher) als massive Flaeche ueber
-      // die ganze Wanddicke. Benachbarte Rahmen ueberlappen und bilden zwischen den Loechern einen
-      // durchgehenden Steg; die Wabenzellen laufen darunter weiter (das volle Muster bleibt).
+      // Border of the cable slots: each slot enlarged by slot_frame (stadium with
+      // the same centre and the same length, only wider/taller) as a solid area through
+      // the full wall thickness. Adjacent frames overlap and form a continuous web between the holes;
+      // the honeycomb cells continue underneath (the full pattern remains).
       if (slot_frame > 0)
         for (s = sl3)
           translate([s[0], s[1], 0]) lslot(s[2] + 2 * slot_frame, s[3] + 2 * slot_frame, t);
-      // Zapfen unten (schmal und mittig in der Wanddicke; ragen durch die Platte darunter in die
-      // geschlossenen Taschen der Wand darunter)
+      // tenons at the bottom (narrow and centred in the wall thickness; protrude through the plate below into the
+      // closed pockets of the wall below)
       for (tp = tp3)
         translate([0, 0, (t - deck_tenon_w) / 2])
           linear_extrude(deck_tenon_w)
@@ -1094,11 +1193,11 @@ module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = []
                      [tp + tenon_l / 2, -tenon_h + c], [tp + tenon_l / 2 - c, -tenon_h],
                      [tp - tenon_l / 2 + c, -tenon_h], [tp - tenon_l / 2, -tenon_h + c]]);
     }
-    // Kabel-Langloecher: 3D durch die ganze Dicke (auch durch die Waben-Haut)
+    // cable slots: 3D through the full thickness (also through the honeycomb skin)
     for (s = sl3)
       translate([s[0], s[1], -1]) lslot(s[2], s[3], t + 2);
-    // Geschlossene Taschen an der Oberkante fuer die Zapfen der Wand (bzw. der Rack-Platte) darueber:
-    // pocket_w breit und mittig in der Wanddicke, an beiden Wandflaechen bleibt Material stehen.
+    // Closed pockets on the top edge for the tenons of the wall (or rack plate) above:
+    // pocket_w wide and centred in the wall thickness, material remains on both wall faces.
     for (tp = tp3)
       translate([tp - tenon_l / 2 - fit_tenon / 2, h - notch_h, (t - pocket_w) / 2])
         cube([tenon_l + fit_tenon, notch_h + 1, pocket_w]);
@@ -1106,110 +1205,98 @@ module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = []
 }
 
 // ======================================================================
-//  Kabel-Langloecher in der rechten Seitenwand (Wand-Koordinaten in
-//  Drucklage: x entlang der Wand, y = Hoehe ueber der Wand-Unterkante).
+//  The individual walls (wall coordinates; print orientation = *_p). All walls have
+//  tenons on the bottom edge and pockets on the top edge; the PSU walls
+//  carry the same full-area honeycomb pattern (at 45 mm three rows). The two
+//  cable walls (front USB, back C7 right) are normal honeycomb walls with the
+//  slots punched into them (see psu_wall_front / psu_wall_back).
 // ======================================================================
-// Waagerechte Langloecher als [Mitte x (Kasten-y), Mitte y (Hoehe), Breite, Hoehe] - gleichmaessig zwischen
-// vorn und hinten verteilt, alle mittig in der Wandhoehe (Mitte pw_h / 2)
-function cable_slot_list() =
-  let (n = len(cable_slots_list), g = (cable_y1 - cable_y0 - cable_len(n - 1)) / (n + 1))
-    [for (k = [0 : n - 1])
-      [cable_y0 + g + cable_len(k - 1) + k * g + cable_slots_list[k][0] / 2, pw_h / 2,
-       cable_slots_list[k][0], cable_slots_list[k][1]]];
-
-// ======================================================================
-//  Die einzelnen Waende (Wand-Koordinaten; Drucklage = *_p). Alle Waende haben
-//  Zapfen an der Unterkante und Taschen an der Oberkante; die Netzteil-Waende
-//  tragen dasselbe flaechige Wabenmuster (bei 45 mm drei Reihen). Die Kabel-
-//  Wand ist eine normale Wabenwand, in die die Langloecher mittig gestanzt
-//  sind (siehe psu_wall_cable).
-// ======================================================================
-module wall_back()       { wall(base_w - 2 * rim_w, dw_h, wall, tp_long_o, true); }          // Schubladen-Kasten, hinten
-// Schubladen-Kasten, links/rechts - mit Schiene (bei Rollen oder Auszugssperre) und Anschlagblock
-// (Auszugssperre) auf der Innenflaeche = Oberseite in Drucklage; Wand-Koordinaten, siehe wall).
-// Schiene: Wand-y = rail_z - plate_t (Station z - Plattendicke), ueber die ganze Laenge. Anschlagblock:
-// Wand-x bis stop_x1, Wand-y ab stop_y0 (faengt die Fanglasche des Schubladen-Bodens, beginnt an der Platten-Oberseite).
-// r = true: rechtes Teil - Spiegelbild des linken Teils bei gleichen Wand-Koordinaten (Aussenflaeche z = 0,
-// Haut oben): Zapfen, Taschen und Anschlagblock werden von hinten gezaehlt (x -> L - x). Im Zusammenbau
-// wird es starr montiert (stand_right) und trifft damit dieselben Positionen wie das linke Teil.
-// Die rechten Waende muessen eigene Druckteile sein: Zapfen, Anschlagblock und Gabeln liegen nicht
-// symmetrisch zur Wandmitte - ein nur gedrehtes zweites Exemplar des linken Teils wuerde nicht passen.
+module wall_back()       { wall(base_w - 2 * rim_w, dw_h, wall, tp_long_o, true); }          // drawer box, back
+// drawer box, left/right - with rail (with rollers or pull-out stop) and stop block
+// (pull-out stop) on the inner face = top side in print orientation; wall coordinates, see wall).
+// Rail: wall y = rail_z - plate_t (station z - plate thickness), over the full length. Stop block:
+// wall x up to stop_x1, wall y from stop_y0 (catches the catch tab of the drawer bottom, starts at the plate top).
+// r = true: right part - mirror image of the left part with the same wall coordinates (outer face z = 0,
+// skin on top): tenons, pockets and stop block are counted from the back (x -> L - x). In the assembly
+// it is mounted rigidly (stand_right) and thus meets the same positions as the left part.
+// The right walls must be separate printed parts: tenons, stop block and forks are not
+// symmetrical about the wall centre - a merely rotated second copy of the left part would not fit.
 function rail_avoid() =
   let (L = side_open)
-    concat(with_rails ? [[-1, rail_z - plate_t - 1, L + 1, rail_z - plate_t + rail_h + 1]] : [],   // Schiene: kein zusaetzlicher Rand, das Zell-Mass hex_t reicht
+    concat(with_rails ? [[-1, rail_z - plate_t - 1, L + 1, rail_z - plate_t + rail_h + 1]] : [],   // rail: no additional border, the cell size hex_t is enough
            with_stop  ? grow([[stop_x1 - stop_len, stop_y0, stop_x1, stop_y0 + stop_h]], 1.5) : []);
 module wall_side_dir(r = false) {
   L  = side_open;
-  rail_l = base_d - 2 * rim_w - wall - chan_slack;   // bis 0,3 mm vor der Rueckwand-Innenflaeche
-  // Wabenfeld bis notch_h + hex_t (5 mm) unter die Wand-Oberkante: so traegt die Wand 11 statt 10 Reihen
-  // (oberste Reihe 85,3 mm ueber der Unterkante, 11,7 mm Rand unter der Wand-Oberkante). Die Taschen an
-  // der Oberkante bleiben frei (avoid in wall); Schiene und Anschlagblock bleiben ausgespart (rail_avoid).
+  rail_l = base_d - 2 * rim_w - wall - chan_slack;   // up to 0.3 mm before the back wall inner face
+  // honeycomb area up to notch_h + hex_t (5 mm) below the wall top edge: so the wall carries 11 instead of 10 rows
+  // (top row 85.3 mm above the bottom edge, 11.7 mm border below the wall top edge). The pockets on
+  // the top edge remain free (avoid in wall); rail and stop block remain omitted (rail_avoid).
   hex_area = [hex_border, hex_border, L - hex_border, dw_h - notch_h - hex_t];
   union() {
     wall(L, dw_h, wall, tp_side_o, false, [], true, hex_area, rail_avoid(), r);
     if (with_rails)
-      translate([r ? L - rail_l : 0, rail_z - plate_t, wall]) cube([rail_l, rail_h, rail_w]);       // Schiene, endet vor der Rueckwand
+      translate([r ? L - rail_l : 0, rail_z - plate_t, wall]) cube([rail_l, rail_h, rail_w]);       // rail, ends before the back wall
     if (with_stop)
-      translate([r ? L - stop_x1 : stop_x1 - stop_len, stop_y0, wall]) cube([stop_len, stop_h, rail_w]);   // Anschlagblock
+      translate([r ? L - stop_x1 : stop_x1 - stop_len, stop_y0, wall]) cube([stop_len, stop_h, rail_w]);   // stop block
   }
 }
-module wall_side()            { wall_side_dir(false); }                                 // linke Seitenwand
-module wall_side_r()          { wall_side_dir(true); }                                  // rechte Seitenwand (Spiegelbild)
-// Die vier Netzteil-Waende tragen wie alle Waende geschlossene Taschen an der Oberkante
-// (Standard deck_pocket_w) fuer die schmalen Zapfen der Rack-Platte bzw. der Wand darueber.
-module psu_wall_fb()     { wall(base_w - 2 * rim_w, pw_h, wall, tp_long_o, true); }          // Netzteil-Kasten, vorn/hinten
-module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c); }                // Netzteil-Kasten, links
-// Breite der massiven Umrandung um jedes Kabel-Langloch: so weit steht die ovale Oeffnung rundum
-// in massivem Material, bevor die Waben beginnen (2 mm = etwas mehr als ein Wabensteg)
-cable_frame = 2;
-module psu_wall_cable() {
-  L = side_closed;
-  // Druckteil = Spiegelbild der Wand (rechte Seite, mir = true, siehe wall): Die Langloecher liegen
-  // gespiegelt (von hinten gezaehlt) - das C7-Loch steht am Teilanfang und im Zusammenbau hinten.
-  // Die Wand ist eine ganz normale, flaechige Wabenwand wie die linke (volle Flaeche, Rand
-  // hex_border, bei 45 mm drei Reihen); um jedes mittige Langloch liegt ein massiver Rahmen
-  // (slot_frame), damit die ovale Oeffnung in der Wabenwand klar erkennbar bleibt.
-  wall(L, pw_h, wall, tp_side_c, false,
-       [for (s = cable_slot_list()) [s[0] - yf_closed, s[1], s[2], s[3]]], true, [], [], true, 1.5, cable_frame);   // Netzteil-Kasten, rechts (Kabel)
+module wall_side()            { wall_side_dir(false); }                                 // left side wall
+module wall_side_r()          { wall_side_dir(true); }                                  // right side wall (mirror image)
+// The four PSU walls carry closed pockets on the top edge like all walls
+// (default deck_pocket_w) for the narrow tenons of the rack plate or of the wall above.
+// Front wall: USB-C slots (one per slot, centred on the wall); back wall:
+// mains cable hole (C7) on the right; left and right walls are the same smooth honeycomb part (psu_wall_side),
+// the right one is rotated by 180 degrees about the vertical axis in the assembly (stand_right).
+module psu_wall_front() {
+  L = base_w - 2 * rim_w;
+  // rebate at the ends (rebate = true) for the side walls; full honeycomb wall with solid frame around the holes
+  wall(L, pw_h, wall, tp_long_o, true, usb_slot_list(), true, [], [], false, 1.5, cable_frame);   // PSU box, front (USB)
 }
+module psu_wall_back() {
+  L = base_w - 2 * rim_w;
+  wall(L, pw_h, wall, tp_long_o, true, c7_slot_list(), true, [], [], false, 1.5, cable_frame);    // PSU box, back (C7 right)
+}
+module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c); }                  // PSU box, left and right (same part)
 
 // ======================================================================
-//  Fin in Drucklage: Blatt x = 0..fin_len, y = fin_base_h..fin_base_h+h, z = 0..fin_t;
-//  Fuss: fin_tabs Spalten x = fin_tab_x(k)..+fin_tab_l, je Spalte fin_ribs schmale
-//  Rippen (x = fin_rib_x(j)..+fin_rib_w, Laenge fin_foot_d in z, Hoehe fin_foot_h) auf
-//  dem Druckbett, darueber eine Fussplatte (y = fin_foot_h..fin_base_h + fin_overlap,
-//  z = 0..fin_foot_d) auf dem Deck. Im Rack stecken die Rippen in den durchgehenden
-//  Rillen der oberen Rack-Schicht (fin_rib_w + fit breit, volle Rack-Tiefe); die
-//  Fussplatten liegen auf der Deck-Oberseite auf. In Einbaulage laufen die Rippen
-//  in y (vorn-hinten), der Fin ist entlang der Rillen frei verschiebbar.
-//  Rundungen: Die beiden oberen Ecken des Blattes (Seitenprofil) sind mit
-//  fin_r abgerundet, seine obere Kante und die Stirnkanten mit fin_er
-//  (volle Rundung = halbe Fin-Staerke). Die Unterkante bleibt scharf.
+//  Fin in print orientation: blade x = 0..fin_len, y = fin_base_h..fin_base_h+h, z = 0..fin_t;
+//  foot: fin_tabs columns x = fin_tab_x(k)..+fin_tab_l, each column fin_ribs narrow
+//  ribs (x = fin_rib_x(j)..+fin_rib_w, length fin_foot_d in z, height fin_foot_h) on
+//  the print bed, above them a foot plate (y = fin_foot_h..fin_base_h + fin_overlap,
+//  z = 0..fin_foot_d) on the deck. In the rack the ribs plug into the continuous
+//  grooves of the upper rack layer (fin_rib_w + fit wide, full rack depth); the
+//  foot plates rest on the deck top. In the installed position the ribs run
+//  in y (front-back), the fin can be slid freely along the grooves.
+//  Roundings: The two upper corners of the blade (side profile) are rounded with
+//  fin_r. Its top edge and end edges get the edge fillet fin_er (full rounding =
+//  half the fin thickness) only when no cable clamp is fitted; with the cable
+//  clamp (default) the top edge where the clamp sits stays sharp across the blade
+//  thickness, and the end edges are sharp as well. The bottom edge remains sharp.
 // ======================================================================
-// Punkte des um re verkleinerten Seitenprofils (Mittellinie der Kanten-Rundung),
-// Unterkante bleibt auf y = 0 (Auflage)
+// Points of the side profile reduced by re (centreline of the edge rounding),
+// bottom edge remains at y = 0 (support)
 function fin_profile(L, h, rr0, re, n = 8) =
   let (rr = max(rr0, re), R = rr - re, m = R > 0.01 ? n : 0, q = 90 / max(m, 1), cy = h - rr)
     concat([[re, 0], [L - re, 0]],
            m > 0 ? [for (k = [0 : m]) [L - rr + R * cos(k * q), cy + R * sin(k * q)]] : [[L - re, cy]],
            m > 0 ? [for (k = [0 : m]) [rr - R * sin(k * q),     cy + R * cos(k * q)]] : [[re, cy]]);
 
-// Fin-Blatt mit runden Kanten (nur einfache Grundkoerper): Kern, Rohre an den
-// Stirnkanten und der Oberkante, Viertel-Ringe an den runden oberen Ecken.
-// Die Unterkante bleibt scharf und voll dick - mit ihr steht der Fin auf der Platte.
-// Ein optionaler 2D-Nachfolger (hex_2d) wird vor dem Extrudieren aus dem Kern geschnitten.
-// skin_top: Seite der Waben-Haut (siehe core) - true = z = fin_t (Rueckseite im Rack).
+// Fin blade with rounded edges (simple primitives only): core, tubes at the
+// end edges and the top edge, quarter rings at the rounded upper corners.
+// The bottom edge remains sharp and full thickness - the fin stands on the plate with it.
+// An optional 2D child (hex_2d) is cut out of the core before extruding.
+// skin_top: side of the honeycomb skin (see core) - true = z = fin_t (back side in the rack).
 module fin_blade(L, h, t, rr, re, skin_top = true) {
   if (re > 0.01) {
-    rr = max(rr, re);                                            // Eckzentren = Ecken des verkleinerten Grundrisses
+    rr = max(rr, re);                                            // corner centres = corners of the reduced footprint
     R  = rr - re;
     cy = h - rr;
     core(fin_profile(L, h, rr, re), t, skin_top) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
-    tube_y(re, 0, cy, re, t / 2);                                   // Stirnkanten
+    tube_y(re, 0, cy, re, t / 2);                                   // end edges
     tube_y(re, 0, cy, L - re, t / 2);
-    tube_x(re, rr, L - rr, h - re, t / 2);                          // Oberkante
+    tube_x(re, rr, L - rr, h - re, t / 2);                          // top edge
     if (R > 0.01) { torus_seg(R, re, rr, cy, t / 2, 90); torus_seg(R, re, L - rr, cy, t / 2, 0); }
     else { translate([rr, cy, t / 2]) sphere(d = t, $fn = 12); translate([L - rr, cy, t / 2]) sphere(d = t, $fn = 12); }
   } else
@@ -1218,19 +1305,15 @@ module fin_blade(L, h, t, rr, re, skin_top = true) {
     }
 }
 
-// Querschnitt des Kabelhalter-Koerpers (2D, Ring-Mitte im Ursprung): Kreis mit flachem, abgerundetem
-// Kopf nach +y (Oeffnungsseite); die beiden Lippen des Schlitzes sitzen am Kopf.
+// Cross-section of the cable clamp body (2D, ring centre at origin): slim circle; the slot
+// cuts the opening towards +y (the lips are the two arms of the C-ring). In the new
+// arrangement side by side the ring sits between two devices; the round cross-section fits into the
+// narrow wedge above the fin, without the shoulders of a flat head (width remains 2*ro).
 module fin_clip_body_2d() {
-  ri = fin_holder_d / 2;
-  ro = ri + fin_holder_wall;
-  hull() {
-    circle(d = 2 * ro, $fn = 72);
-    translate([-(ro - 1), ro - 1]) circle(d = 2, $fn = 24);
-    translate([ro - 1, ro - 1]) circle(d = 2, $fn = 24);
-  }
+  circle(d = 2 * fin_holder_ro(), $fn = 72);
 }
-// Ausschnitt: Kabelkanal und Schlitz nach +y. Die Schlitzweite fin_holder_neck ist kleiner als der Kanal:
-// das Kabel schnappt zwischen den Lippen ein.
+// Cutout: cable channel and slot towards +y. The slot width fin_holder_neck is smaller than the channel:
+// the cable snaps in between the lips.
 module fin_clip_cut_2d() {
   ri = fin_holder_d / 2;
   ro = ri + fin_holder_wall;
@@ -1239,77 +1322,79 @@ module fin_clip_cut_2d() {
     translate([-fin_holder_neck / 2, 0]) square([fin_holder_neck, ro + 1]);
   }
 }
-// Ring-Koerper (body = true) oder Ausschnitt (false) entlang der Drucklage-x (Laenge len):
-// 2D-x (Blattdicke) -> Drucklage z, 2D-y (Hoehe, Oeffnung nach oben) -> Drucklage y.
+// Ring body (body = true) or cutout (false) along print-orientation x (length len):
+// 2D x (blade thickness) -> print-orientation z, 2D y (height, opening upwards) -> print-orientation y.
 module fin_clip_extrude(len, body) {
   rotate([90, 0, 90]) linear_extrude(len) rotate(-90) if (body) fin_clip_body_2d(); else fin_clip_cut_2d();
 }
-// Position des Halters in Drucklage (alle Fins gleich): x des Halter-Anfangs, Ring-Mitte (y, z)
-function fin_holder_xc0() = base_w - fin_x0 - fin_holder_x0 - fin_holder_len;   // Einbaulage x = fin_holder_x0 .. + fin_holder_len (rechts)
-// Ring-Koerper an seiner Position (fuer den Test holder_pad)
+// Position of the clamp in print orientation (all fins identical): at the front of the blade (x = -nose .. +length), ring centre (y, z) from the functions above
+// Ring body at its position (for the test holder_pad)
 module fin_ring_body(h, shift = 0) { translate([fin_holder_xc0(), fin_holder_yc(h), fin_holder_zc(shift)]) fin_clip_extrude(fin_holder_len, true); }
 
-// Fin in Drucklage mit Kabelhalter oben auf der Oberkante am rechten Ende (Einbaulage), laengs zur Fin
-// (Drucklage z = fin_t = Rueckseite in Einbaulage), Kanal parallel zur Fin-Laenge, Oeffnung nach oben.
-// shift: Versatz des Halters nach hinten (Geraet lehnt an der Fin-Oberkante, siehe fin_holder_shift).
-// ring = false: nur Blatt und Sattel (Pruefung der Verankerung).
+// Fin in print orientation with cable clamp on top of the top edge at the front end (installed position), lengthwise to the fin
+// (print-orientation x = fin length -> installed-position y; print-orientation z = fin_t = back side in the installed position), channel
+// parallel to the fin length, opening upwards.
+// shift: offset of the clamp to the right (in print orientation +z; devices lean left and right against the fin, see fin_holder_shift).
+// ring = false: blade and saddle only (check of the anchoring).
 module fin(h, ring = true, shift = 0) {
   ro  = fin_holder_ro();
-  re  = round_edges ? min(fin_er, fin_t / 2) : 0;                // Kanten-Rundung des Blattes (wie fin_blade)
+  // Edge fillet of the blade across its thickness. With the cable clamp fitted the top edge
+  // under the clamp (and the end edges) stay sharp; the fin_r corners in the blade plane remain.
+  re  = round_edges && !with_holder ? min(fin_er, fin_t / 2) : 0;
   xc0 = fin_holder_xc0();
   yc  = fin_holder_yc(h);
   zc  = fin_holder_zc(shift);
   difference() {
     union() {
-      // Waben im Blatt (2D im Kern), Bereich fin_foot..h - fin_cap ueber der Blatt-Unterkante
+      // honeycomb cells in the blade (2D in the core), area fin_foot..h - fin_cap above the blade bottom edge
       translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re) {
         if (hex_cut && h - fin_foot - fin_cap > hex_c + 2 * hex_t)
           hex_2d(hex_border, fin_len - hex_border, fin_foot, h - fin_cap);
       }
-      for (k = [0 : fin_tabs - 1]) {                                           // Fuss je Spalte: Fussplatte + schmale Rippen
+      for (k = [0 : fin_tabs - 1]) {                                           // foot per column: foot plate + narrow ribs
         x0 = fin_tab_x(k);
-        // Fussplatte um fin_overlap ueber fin_base_h hinaus, damit sie das Blatt ueberlappt (eine geschlossene Schale)
+        // foot plate extends fin_overlap above fin_base_h so that it overlaps the blade (one closed shell)
         translate([x0, fin_foot_h, 0]) cube([fin_tab_l, fin_flange_t + fin_overlap, fin_foot_d]);
-        // drei schmale Rippen nebeneinander, in Drucklage entlang z (Fusstiefe 12 mm);
-        // fin_rib_embed verbindet sie voll mit der Fussplatte, fin_rib_inset haelt die
-        // Stirnkanten der Rippen von den Fussplatten-Stirnkanten frei
+        // three narrow ribs side by side, in print orientation along z (foot depth 12 mm);
+        // fin_rib_embed connects them fully to the foot plate, fin_rib_inset keeps the
+        // end edges of the ribs clear of the foot plate end edges
         for (j = [0 : fin_ribs - 1])
           translate([x0 + fin_rib_x(j), 0, fin_rib_inset])
             cube([fin_rib_w, fin_foot_h + fin_rib_embed, fin_foot_d - 2 * fin_rib_inset]);
       }
       if (with_holder) {
-        // Sattel in der Blattebene: fuellt die Waben unter dem Ring und verbindet den Ring mit dem
-        // Blatt (bis zur Ring-Mitte), laeuft ueber das Blattende hinaus (Nase unter dem Ring).
-        // Er folgt dem Versatz des Rings (shift), damit seine Vorderseite hinter der Rueckflaeche
-        // eines an der Fin-Oberkante lehnenden Geraets bleibt.
+        // Saddle in the blade plane: fills the honeycomb cells under the ring and connects the ring to the
+        // blade (up to the ring centre), runs beyond the blade end (nose under the ring).
+        // It follows the offset of the ring (shift) so that its front side remains behind the back face
+        // of a device leaning against the fin top edge.
         translate([xc0, yc - ro, shift]) cube([fin_holder_len, ro, fin_t]);
-        // Ring: sitzt auf der Fin-Oberkante, Oeffnung nach oben
+        // ring: sits on the fin top edge, opening upwards
         if (ring) fin_ring_body(h, shift);
       }
     }
-    // Kabelkanal und Schlitz
+    // cable channel and slot
     if (with_holder && ring)
       translate([xc0 - 1, yc, zc]) fin_clip_extrude(fin_holder_len + 2, false);
   }
 }
 module fin_std()  { fin(fin_h, shift = fin_holder_shift_std()); }
 module fin_tab()  { fin(fin_h_tab, shift = fin_holder_shift_tab()); }
-// Fin hinter Fach i - 1 in Drucklage: hinter einem Tablet-Fach hoch (fin_rear), sonst Standard-Fin (fin)
+// Fin behind slot i - 1 in print orientation: tall behind a tablet slot (fin_rear), otherwise standard fin (fin)
 module fin_i(i)   { fin(fin_h_i(i), shift = fin_holder_shift(i)); }
-// Hoehe des Fin-Druckteils in Drucklage (mit Halter oberhalb der Fin-Oberkante) - Platzbedarf im Layout
+// Height of the fin printed part in print orientation (with clamp above the fin top edge) - space requirement in the layout
 function fin_part_h(h) = fin_base_h + h + (with_holder ? fin_holder_top() : 0);
 
 // ======================================================================
-//  Schublade (Schubladen-Koordinaten: x wie Kasten, Blende y = 0..4,
-//  Korpus y = 4..194, Boden z = 0..3). Alle Teile in Drucklage.
+//  Drawer (drawer coordinates: x as box, front panel y = 0..4,
+//  body y = 4..194, bottom z = 0..3). All parts in print orientation.
 // ======================================================================
-// Griff der Blende: Leiste auf der Vorderseite (Drucklage z ab panel_t), Laenge entlang X.
-// Querschnitt (Y/Z): Rechteck in voller Breite (handle_h) von der Blende bis zur Mitte der
-// Front-Rundung, davor ein Halbkreis (Radius halbe Griffhoehe) - an der Blende steht der
-// Griff mit scharfer Kante (keine Rundung zur Blendenflaeche). In der Draufsicht runde Enden.
-// Zusammengesetzt aus Grundkoerpern (Kern, Rohre, Kugeln).
+// Handle of the front panel: bar on the front side (print-orientation z from panel_t), length along X.
+// Cross-section (Y/Z): rectangle in full width (handle_h) from the front panel to the centre of the
+// front rounding, in front of it a semicircle (radius half handle height) - at the front panel the
+// handle has a sharp edge (no rounding to the front panel face). In top view rounded ends.
+// Composed of primitives (core, tubes, spheres).
 function handle_x0() = (panel_w - handle_w) / 2;
-function handle_z1() = panel_t + handle_d - handle_h / 2;    // Mitte der Front-Rundung
+function handle_z1() = panel_t + handle_d - handle_h / 2;    // centre of the front rounding
 function handle_rect() = [handle_x0() - 1.5, handle_y - handle_h / 2 - 1.5,
                           handle_x0() + handle_w + 1.5, handle_y + handle_h / 2 + 1.5];
 module tube_z(r, z0, z1, x, y) { translate([x, y, z0]) rotate([0, 0, 180 / 24]) cylinder(r = tube_r(r, 24), h = z1 - z0, $fn = 24); }
@@ -1317,76 +1402,76 @@ module handle() {
   hr = handle_h / 2;
   x0 = handle_x0() + hr;
   x1 = handle_x0() + handle_w - hr;
-  zb = panel_t - 1;                              // beginnt 1 mm in der Blende (verschmilzt mit ihr)
+  zb = panel_t - 1;                              // starts 1 mm inside the front panel (fuses with it)
   z1 = handle_z1();
-  translate([x0, handle_y - hr, zb]) cube([x1 - x0, 2 * hr, z1 - zb]);   // Kern: volle Breite, scharf an der Blende
-  tube_x(hr, x0, x1, handle_y, z1);                                       // Rundung vorn
-  for (x = [x0, x1]) {                                                    // runde Enden
+  translate([x0, handle_y - hr, zb]) cube([x1 - x0, 2 * hr, z1 - zb]);   // core: full width, sharp at the front panel
+  tube_x(hr, x0, x1, handle_y, z1);                                       // rounding at the front
+  for (x = [x0, x1]) {                                                    // rounded ends
     tube_z(hr, zb, z1, x, handle_y);
     translate([x, handle_y, z1]) sphere(d = handle_h, $fn = 24);
   }
 }
-// Blende 209 x 96 x 4: Vorderseite oben (z = 4), Rueckseite auf dem Bett.
-// Taschen in der Rueckseite: zwei senkrechte fuer die Seitenwaende, eine waagrechte an der
-// Unterkante des Bodens fuer dessen Feder (pk_d tief). Griffleiste auf der Vorderseite.
-// Waben durchgehend (Oeffnungen zeigen nach vorn und hinten; mit Haut liegt sie unten).
+// Front panel 209 x 96 x 4: front side on top (z = 4), back side on the bed.
+// Pockets in the back side: two vertical for the side walls, one horizontal at the
+// bottom edge of the bottom for its tongue (pk_d deep). Handle bar on the front side.
+// Honeycomb through (openings face front and back; with skin it lies at the bottom).
 module drawer_front() {
-  pk  = lift - (with_rollers ? panel_gap : 0);          // Versatz der Taschen: Seitenwaende stehen so viel hoeher als die Blende
-  yb  = lift - (with_rollers ? panel_gap : 0);         // Unterkante des Schubladen-Bodens in Blenden-Koordinaten
-  xl  = dx0 - 0.5 - fit / 2;                            // Taschenanlage links (Blenden-x = Kasten-x - 0,5)
-  xr  = dx0 + body_w - dwt - 0.5 - fit / 2;             // Taschenanfang rechts
-  pockets = [[xl, d_front - fit / 2 + pk, xl + dwt + fit, body_h + fit / 2 + pk],      // Seitenwand links
-             [xr, d_front - fit / 2 + pk, xr + dwt + fit, body_h + fit / 2 + pk],      // Seitenwand rechts
-             [xl + dwt + fit, yb - fit / 2, xr, yb + dt + fit / 2]];                   // Feder des Bodens
+  pk  = lift - (with_rollers ? panel_gap : 0);          // offset of the pockets: side walls stand this much higher than the front panel
+  yb  = lift - (with_rollers ? panel_gap : 0);         // bottom edge of the drawer bottom in front panel coordinates
+  xl  = dx0 - 0.5 - fit / 2;                            // pocket stop on the left (front panel x = box x - 0.5)
+  xr  = dx0 + body_w - dwt - 0.5 - fit / 2;             // pocket start on the right
+  pockets = [[xl, d_front - fit / 2 + pk, xl + dwt + fit, body_h + fit / 2 + pk],      // side wall left
+             [xr, d_front - fit / 2 + pk, xr + dwt + fit, body_h + fit / 2 + pk],      // side wall right
+             [xl + dwt + fit, yb - fit / 2, xr, yb + dt + fit / 2]];                   // tongue of the bottom
   difference() {
     rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false) {
       if (hex_cut)
         hex_2d(hex_border, panel_w - hex_border, hex_border, panel_h - hex_border,
                concat(grow(pockets, 1.5), [handle_rect()]));
     }
-    for (p = pockets)                                                  // Taschen in der Rueckseite
+    for (p = pockets)                                                  // pockets in the back side
       translate([p[0], p[1], -1]) cube([p[2] - p[0], p[3] - p[1], pk_d + 1]);
   }
   handle();
 }
 
-// Boden body_w x body_d x 3 mit Nut auf der Oberseite (links, rechts, hinten) und Feder an der
-// Vorderkante (liegt in der Tasche der Blende: der Boden steckt in der Blende, nichts ist nur
-// angeklebt). Mit Rollen: offene Schlitze an den Seitenraendern fuer die Gabeln der Seitenwaende
-// und Fanglaschen an den hinteren Ecken (Auszugssperre gegen die Anschlagbloecke).
+// Bottom body_w x body_d x 3 with groove on the top side (left, right, back) and tongue at the
+// front edge (lies in the pocket of the front panel: the bottom plugs into the front panel, nothing is just
+// glued on). With rollers: open slots at the side edges for the forks of the side walls
+// and catch tabs at the rear corners (pull-out stop against the stop blocks).
 module drawer_bottom() {
   difference() {
     union() {
       rbox(body_w, body_d, dt, 3, edges = no_round) {
         if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, body_d - hex_border);
       }
-      // Feder: in der Ebene des Bodens, reicht (pk_d - fit) vor die Vorderkante in die Blendentasche,
-      // zwischen den Seitenwaenden (je fit Luft)
+      // Tongue: in the plane of the bottom, reaches (pk_d - fit) in front of the front edge into the front panel pocket,
+      // between the side walls (fit clearance each)
       translate([dwt + fit, -(pk_d - fit), 0]) cube([body_w - 2 * dwt - 2 * fit, pk_d - fit + 1, dt]);
       if (with_stop)
-        for (sx = [0, 1])                                                    // Fanglaschen
+        for (sx = [0, 1])                                                    // catch tabs
           translate([sx ? body_w : -catch_w, body_d - catch_len, 0]) cube([catch_w, catch_len, dt]);
     }
     translate([0, 0, dt - chan_d]) {
-      cube([dchan_w, body_d, chan_d + 1]);                                         // links
-      translate([body_w - dchan_w, 0, 0]) cube([dchan_w, body_d, chan_d + 1]);      // rechts
-      translate([0, body_d - dchan_w, 0]) cube([body_w, dchan_w, chan_d + 1]);     // hinten
+      cube([dchan_w, body_d, chan_d + 1]);                                         // left
+      translate([body_w - dchan_w, 0, 0]) cube([dchan_w, body_d, chan_d + 1]);      // right
+      translate([0, body_d - dchan_w, 0]) cube([body_w, dchan_w, chan_d + 1]);     // back
     }
     if (with_rollers)
-      for (ry = roller_y, sx = [0, 1])                                              // Gabel-Schlitze
+      for (ry = roller_y, sx = [0, 1])                                              // fork slots
         translate([sx ? body_w - dwt - fit / 2 : -1, ry - panel_t - fork_w / 2 - fit / 2, -1])
           cube([dwt + fit / 2 + 1, fork_w + fit, dt + 2]);
   }
 }
 
-// Seitenwand dside_len x d_h x 3 (Aussenflaeche z = 0; Drucklage gewendet mit der Haut auf dem Druckbett: drawer_side_p).
-// Mit Rollen: zwei Gabeln (mitgedruckt, in der Wandebene) unter der Unterkante mit Loch
-// fuer die Rollen-Nabe; die Rollen-Mitte liegt fork_cy unter der Unterkante (Hoehe).
-// r = true: rechtes Teil (Spiegelbild des linken Teils, gleiche Wand-Koordinaten: Aussenflaeche z = 0, Haut
-// oben) - die Gabeln werden von hinten gezaehlt und das Wabenmuster gespiegelt (der Grundriss mit seiner
-// Rundung ist achsensymmetrisch und bleibt unangetastet). Im Zusammenbau starr montiert (drawer_right_placed).
+// Side wall dside_len x d_h x 3 (outer face z = 0; print orientation flipped with the skin on the print bed: drawer_side_p).
+// With rollers: two forks (printed in one piece, in the wall plane) below the bottom edge with hole
+// for the roller hub; the roller centre lies fork_cy below the bottom edge (height).
+// r = true: right part (mirror image of the left part, same wall coordinates: outer face z = 0, skin
+// on top) - the forks are counted from the back and the honeycomb pattern is mirrored (the footprint with its
+// rounding is axis-symmetric and remains untouched). In the assembly mounted rigidly (drawer_right_placed).
 module drawer_side_dir(r = false) {
-  fx = [for (ry = roller_y) r ? dside_len - (ry - d_front) : ry - d_front];   // Gabel-Mitten (Tiefenrichtung)
+  fx = [for (ry = roller_y) r ? dside_len - (ry - d_front) : ry - d_front];   // fork centres (depth direction)
   difference() {
     union() {
       rbox(dside_len, d_h, dwt, 3, edges = top_round) {
@@ -1408,11 +1493,11 @@ module drawer_side_dir(r = false) {
         translate([x, fork_cy, -1]) cylinder(d = fork_hole, h = dwt + 2);
   }
 }
-module drawer_side()      { drawer_side_dir(false); }                                  // linke Seitenwand
-module drawer_side_r()    { drawer_side_dir(true); }                                   // rechte Seitenwand (Spiegelbild)
+module drawer_side()      { drawer_side_dir(false); }                                  // left side wall
+module drawer_side_r()    { drawer_side_dir(true); }                                   // right side wall (mirror image)
 
-// Rueckwand 188 x 80 x 3 mit Ausklinkungen an den Enden (innen) fuer die Seitenwaende.
-// Boden der Ausklinkung 0,3 mm unter der Mittelebene (siehe wall).
+// Back wall 188 x 80 x 3 with rebates at the ends (inside) for the side walls.
+// Bottom of the rebate 0.3 mm below the centre plane (see wall).
 module drawer_back() {
   difference() {
     rbox(body_w, d_h, dwt, 3, edges = top_round) {
@@ -1425,41 +1510,42 @@ module drawer_back() {
 }
 
 // ======================================================================
-//  Rolle in Drucklage: Scheibe (roller_d x roller_t) auf dem Druckbett,
-//  Nabe (hub_d, Bohrung hub_bore) nach oben, am Ende der Pilz (cap_d) mit
-//  Anfasung. In der Schublade laeuft die Nabe im Gabelloch (fork_hole) der
-//  Seitenwand; der Pilz hinter der Gabel haelt die Rolle. Die duenne
-//  Nabenwand (0,8 mm) dehnt sich beim Einsetzen ueber den Pilz.
+//  Roller in print orientation: disc (roller_d x roller_t) on the print bed,
+//  hub (hub_d, bore hub_bore) upwards, at the end the mushroom head (cap_d) with
+//  chamfer. In the drawer the hub runs in the fork hole (fork_hole) of the
+//  side wall; the mushroom head behind the fork holds the roller. The thin
+//  hub wall (0.8 mm) stretches over the mushroom head when inserted.
 // ======================================================================
 module roller() {
-  h1 = roller_t + hub_len - cap_h - cap_ch;        // Beginn der Pilz-Anfasung
+  h1 = roller_t + hub_len - cap_h - cap_ch;        // start of the mushroom chamfer
   difference() {
     union() {
-      cylinder(d = roller_d, h = roller_t);                                  // Scheibe
-      translate([0, 0, roller_t]) cylinder(d = hub_d, h = h1 - roller_t);     // Nabe
-      translate([0, 0, h1]) cylinder(d1 = hub_d, d2 = cap_d, h = cap_ch);    // Pilz-Anfasung
-      translate([0, 0, h1 + cap_ch]) cylinder(d = cap_d, h = cap_h);          // Pilzkopf
+      cylinder(d = roller_d, h = roller_t);                                  // disc
+      translate([0, 0, roller_t]) cylinder(d = hub_d, h = h1 - roller_t);     // hub
+      translate([0, 0, h1]) cylinder(d1 = hub_d, d2 = cap_d, h = cap_ch);    // mushroom chamfer
+      translate([0, 0, h1 + cap_ch]) cylinder(d = cap_d, h = cap_h);          // mushroom head
     }
-    translate([0, 0, -1]) cylinder(d = hub_bore, h = roller_t + hub_len + 2);  // Bohrung (0,8 mm Wand)
+    translate([0, 0, -1]) cylinder(d = hub_bore, h = roller_t + hub_len + 2);  // bore (0.8 mm wall)
   }
 }
 
 // ======================================================================
-//  Geraete: stehen auf der langen Kante und lehnen nach hinten.
-//  Vordere Unterkante an der Rueckseite des vorderen Fins, Rueckflaeche
-//  auf der Oberkante des hinteren Fins.
+//  Devices: stand side by side, each on its long edge, and lean to the right
+//  against the fin on the right (fin i + 1); the right face rests on the
+//  top edge of the right fin.
 // ======================================================================
 function lean(D, hf, T, th = 0, n = 0) =
   (n > 25) ? th : lean(D, hf, T, atan((D - T * cos(th)) / hf), n + 1);
 
 module device_at(i, d, z0) {
-  hf = fin_h_i(i + 1);                          // Finhoehe hinter dem Fach (hoch hinter einem Tablet-Fach)
-  th = lean(slots[i], hf, d[2]);                  // Neigungswinkel (lichte Fachbreite zwischen den Blaettern)
-  y0 = fyr(i + 1) - hf * tan(th);               // y der unteren hinteren Kante
-  translate([(base_w - d[0]) / 2, y0, z0])
-    rotate([-th, 0, 0])
-      translate([0, -d[2], 0])
-        cube([d[0], d[2], d[1]]);
+  hf = fin_h_i(i + 1);                          // fin height to the right of the slot (tall behind a tablet slot)
+  th = lean(slots[i], hf, d[2]);                  // lean angle (clear slot width between the blades)
+  x0 = fx(i + 1) - hf * tan(th);                // x of the lower right edge (on the deck)
+  y0 = (base_d - d[0]) / 2;                     // centred in the depth direction (y); longer devices protrude at the front/back
+  translate([x0, y0, z0])
+    rotate([0, th, 0])
+      translate([-d[2], 0, 0])
+        cube([d[2], d[0], d[1]]);
 }
 
 module devices(z0) {
@@ -1470,88 +1556,89 @@ module devices(z0) {
 }
 
 // ======================================================================
-//  Zusammenbau: Die Teile werden aus der Drucklage nur aufgestellt.
+//  Assembly: the parts are only stood up from the print orientation.
 // ======================================================================
-// Wand-Aufstellung: Aussenflaeche (Drucklage z = 0) zeigt nach aussen, im Plattenrand.
-// hinten:  Aussenflaeche bei y = base_d - rim_w
-// vorn:    Aussenflaeche bei y = rim_w   (Spiegelung der Staerke)
-// links:   Aussenflaeche bei x = rim_w, Anfang bei Kasten-y = y0
-// rechts:  Aussenflaeche bei x = base_w - rim_w, Anfang bei Kasten-y = y0. Das Teil ist das Spiegelbild
-//          des linken (wall_side_r / psu_wall_cable, siehe wall mit mir = true) und wird starr montiert:
-//          wie links aufgestellt, aber zusaetzlich um 180 Grad um seine Hoehenachse gedreht (rotate([0, 180, 0])) - Haut innen, Zapfen oben,
-//          sein Anfang (x = 0) liegt hinten. L = Teil-Laenge (side_open bzw. side_closed).
+// Wall placement: outer face (print orientation z = 0) faces outwards, in the plate rim.
+// back:  outer face at y = base_d - rim_w
+// front: outer face at y = rim_w   (mirroring of the thickness)
+// left:  outer face at x = rim_w, start at box y = y0
+// right: outer face at x = base_w - rim_w, start at box y = y0. The part is the mirror image
+//        of the left one (wall_side_r / psu_wall_side, see wall with mir = true) and is mounted rigidly:
+//        placed like the left one, but additionally rotated by 180 degrees about its vertical axis (rotate([0, 180, 0])) - skin inside, tenons on top,
+//        its start (x = 0) lies at the back. L = part length (side_open or side_closed).
 module stand_back()        { translate([rim_w, base_d - rim_w, 0]) rotate([90, 0, 0]) children(); }
 module stand_front()       { translate([rim_w, rim_w, 0]) rotate([90, 0, 0]) mirror([0, 0, 1]) children(); }
 module stand_left(y0)      { translate([rim_w, y0, 0]) rotate([0, 0, 90]) rotate([90, 0, 0]) children(); }
 module stand_right(y0, L)    { translate([base_w - rim_w, y0, 0]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-L, 0, 0]) children(); }
 
-// Waende eines Kastens, Wand-Unterkante bei z (Einzel-Module auch fuer Pruefskripte)
-module wall_back_placed(z, closed)  { translate([0, 0, z]) stand_back()  { if (closed) psu_wall_fb(); else wall_back(); } }
-module wall_front_placed(z, closed) { translate([0, 0, z]) stand_front() { if (closed) psu_wall_fb(); else wall_back(); } }
+// Walls of a box, wall bottom edge at z (individual modules also for test scripts)
+module wall_back_placed(z, closed)  { translate([0, 0, z]) stand_back()  { if (closed) psu_wall_back(); else wall_back(); } }
+module wall_front_placed(z, closed) { translate([0, 0, z]) stand_front() { if (closed) psu_wall_front(); else wall_back(); } }
 module wall_left_placed(z, closed)  { translate([0, 0, z]) stand_left(closed ? yf_closed : rim_w)  { if (closed) psu_wall_side(); else wall_side(); } }
-module wall_right_placed(z, closed) { translate([0, 0, z]) stand_right(closed ? yf_closed : rim_w, closed ? side_closed : side_open) { if (closed) psu_wall_cable(); else wall_side_r(); } }
-module walls_long(z, closed)  { wall_back_placed(z, closed); if (closed) wall_front_placed(z, closed); }   // vorn + hinten
-module walls_sides(z, closed) { wall_left_placed(z, closed); wall_right_placed(z, closed); }            // links + rechts
+module wall_right_placed(z, closed) { translate([0, 0, z]) stand_right(closed ? yf_closed : rim_w, closed ? side_closed : side_open) { if (closed) psu_wall_side(); else wall_side_r(); } }
+module walls_long(z, closed)  { wall_back_placed(z, closed); if (closed) wall_front_placed(z, closed); }   // front + back
+module walls_sides(z, closed) { wall_left_placed(z, closed); wall_right_placed(z, closed); }            // left + right
 module box_walls(z, closed)   { walls_long(z, closed); walls_sides(z, closed); }
-// Wand-Unterkante einer Ebene mit Platten-Unterkante level_z: die Wand steht auf der Platten-Oberseite
+// Wall bottom edge of a level with plate bottom edge level_z: the wall stands on the plate top
 function walls_z(level_z) = level_z + plate_t;
-// Ebenen-Hoehen (Platten-Unterkante) fuer Zusammenbau und Pruefskripte
-function drawer_level_z(k) = k * drawer_h;            // k-te Schubladen-Ebene (k ab 0)
-function psu_level_z()    = drawer_levels * drawer_h; // Netzteil-Ebene
-function rack_z()         = psu_level_z() + psu_h;    // Rack-Platte (Unterkante)
-function plate_top(level_z) = level_z + plate_t;      // Platten-Oberseite
-function rack_top(level_z)  = level_z + rack_t;        // Deck-Oberseite der Rack-Platte
-// Einbaulage der Rack-Teile (Fins, Uhrenhalter): Fuss-Rippen unten (fit ueber dem Rillenboden),
-// Fussplatten liegen auf der Deck-Oberseite (rack_z + rack_t).
+// Level heights (plate bottom edge) for assembly and test scripts
+function drawer_level_z(k) = k * drawer_h;            // k-th drawer level (k from 0)
+function psu_level_z()    = drawer_levels * drawer_h; // PSU level
+function rack_z()         = psu_level_z() + psu_h;    // rack plate (bottom edge)
+function plate_top(level_z) = level_z + plate_t;      // plate top
+function rack_top(level_z)  = level_z + rack_t;        // deck top of the rack plate
+// Installed position of the rack parts (fins, watch holders): foot ribs at the bottom (fit above the groove bottom),
+// foot plates rest on the deck top (rack_z + rack_t).
 function rack_parts_z(level_z) = level_z + plate_t + fit;
-// Bodenplatte in Einbaulage bei level_z: ihre Oberseite liegt wie bei jeder Platte bei level_z + plate_t
+// Base plate in installed position at level_z: its top lies at level_z + plate_t like any plate
 module base_plate_at(z) { translate([0, 0, z + plate_t - base_t]) base_plate(); }
 
-// Schubladen-Ebene: Bodenplatte (unterste Ebene) bzw. Platte + Waende (vorn offen)
+// Drawer level: base plate (lowest level) or plate + walls (open at the front)
 module drawer_level(z, base = false) {
   lift = explode ? 25 : 0;
   color("#d3d9de") if (base) base_plate_at(z); else translate([0, 0, z]) plate();
   color("#c3cad1") translate([0, 0, lift]) box_walls(walls_z(z), false);
 }
 
-// Netzteil-Ebene: Bodenplatte + 4 Waende
+// PSU level: base plate + 4 walls
 module psu_level(z) {
   lift = explode ? 25 : 0;
   color("#d3d9de") translate([0, 0, z]) plate();
   color("#c3cad1") translate([0, 0, lift]) box_walls(walls_z(z), true);
 }
 
-// Rack: Platte + Fins (hinterstem Fin hoch)
+// Rack: plate + fins (fin behind a tablet slot tall)
 module rack(z) {
   lift = explode ? 25 : 0;
   color("#d3d9de") translate([0, 0, z]) rack_plate();
-  color("#c3cad1") translate([0, 0, lift]) rack_fins(z);                     // Rippen stecken in den Rillen, Fussplatten liegen auf dem Deck
+  color("#c3cad1") translate([0, 0, lift]) rack_fins(z);                     // ribs plug into the grooves, foot plates rest on the deck
 }
-// Alle Fins stehen gleich: Drucklage x = 0 (Halter-Ende) liegt in Einbaulage rechts, der Halter auf der Rueckseite.
-// Ist watch_row gesetzt (1..n_slots+1), wird der Fin dieser Reihe weggelassen und durch die drei
-// Uhrenhalter in den Schlitzen 0, 2 und 4 ersetzt.
+// All fins are identical: print-orientation x = 0 (clamp end) lies at the front in the installed position (y = fin_y0),
+// the clamp sits on the fin top edge and protrudes to the right into the next slot; the blade length
+// runs in the depth direction (y). If watch_row is set (1..n_slots+1), the fin of this row is
+// omitted and replaced by the three watch holders in columns 0, 2 and 4 (depth direction).
 module rack_fins(z) {
   zp = rack_parts_z(z);
   for (i = [0 : n_slots])
     if (watch_row <= 0 || i != watch_row - 1)
-      translate([base_w - fin_x0, fyr(i), zp]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
+      translate([fx(i), fin_y0, zp]) rotate([0, 0, 90]) rotate([90, 0, 0]) fin_i(i);
   if (watch_row > 0) watch_row_at(zp, watch_row - 1);
 }
-// Ein einzelner Fin in Einbaulage an frei gewaehlter y-Position (fuer den Test fin_free)
-module fin_placed(y, z = rack_z(), h = fin_h, shift = 0) {
-  translate([base_w - fin_x0, y, rack_parts_z(z)]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin(h, shift = shift);
+// A single fin in installed position at freely chosen x position (for the test fin_free)
+module fin_placed(x, z = rack_z(), h = fin_h, shift = 0) {
+  translate([x, fin_y0, rack_parts_z(z)]) rotate([0, 0, 90]) rotate([90, 0, 0]) fin(h, shift = shift);
 }
 
-// Schublade im Zusammenbau (Blende liegt 4 mm vor dem Kasten)
+// Drawer in assembly (front panel lies 4 mm in front of the box)
 module drawer_placed(z) {
   color("#b9c0c7") translate([0, 0, z]) drawer_assembly();
 }
-module drawer_front_placed(e = 0)  { translate([0.5, panel_t - e, with_rollers ? panel_gap : 0]) rotate([90, 0, 0]) drawer_front(); }   // Blende
-module drawer_bottom_placed(e = 0) { translate([dx0, panel_t, lift - e]) drawer_bottom(); }                                           // Boden
-module drawer_left_placed(e = 0)   { translate([dx0 - e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) drawer_side(); }                // links
-module drawer_right_placed(e = 0)  { translate([dx0 + body_w + e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-dside_len, 0, 0]) drawer_side_r(); }   // rechts (Spiegelbild, starr montiert)
-module drawer_back_placed(e = 0)   { translate([dx0, panel_t + body_d + e, dz0 + lift]) rotate([90, 0, 0]) drawer_back(); }  // hinten
-// Rolle in der Gabel (side = -1 links, +1 rechts): Scheibe innen neben der Gabel, Nabe durch das Gabelloch, Pilz aussen dahinter
+module drawer_front_placed(e = 0)  { translate([0.5, panel_t - e, with_rollers ? panel_gap : 0]) rotate([90, 0, 0]) drawer_front(); }   // front panel
+module drawer_bottom_placed(e = 0) { translate([dx0, panel_t, lift - e]) drawer_bottom(); }                                           // bottom
+module drawer_left_placed(e = 0)   { translate([dx0 - e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) drawer_side(); }                // left
+module drawer_right_placed(e = 0)  { translate([dx0 + body_w + e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-dside_len, 0, 0]) drawer_side_r(); }   // right (mirror image, mounted rigidly)
+module drawer_back_placed(e = 0)   { translate([dx0, panel_t + body_d + e, dz0 + lift]) rotate([90, 0, 0]) drawer_back(); }  // back
+// Roller in the fork (side = -1 left, +1 right): disc inside next to the fork, hub through the fork hole, mushroom head outside behind it
 module roller_placed(ry, side) {
   x0 = side < 0 ? dx0 + dwt + roller_gap + roller_t : dx0 + body_w - dwt - roller_gap - roller_t;
   translate([x0, ry, roller_cz - plate_t]) rotate([0, side < 0 ? -90 : 90, 0]) roller();
@@ -1571,143 +1658,144 @@ module drawer_assembly(e = 0) {
   drawer_back_placed(e);
   rollers_placed();
 }
-function drawer_z() = plate_t;                       // Schubladen-Unterkante im Kasten
+function drawer_z() = plate_t;                       // drawer bottom edge in the box
 
 // ======================================================================
-//  Drucklage mit der Waben-Haut auf dem Druckbett (besseres Druckbild: die Haut
-//  ist die erste Schicht, nichts wird ueber die offenen Zellen gedruckt).
-//  Teile, deren Innenflaeche (Seite der Haut) keinen Aufbau traegt, werden zum
-//  Drucken gewendet (180 Grad um die Laengsachse) - die Module *_p liefern jedes
-//  Druckteil in Drucklage (output, layout). Im Zusammenbau liegt die Haut dadurch
-//  weiterhin innen; die Geometrie der Teile und der Zusammenbau aendern sich nicht.
-//  Nur bei wall_style = "honeycomb_skin" (skin_t > 0) werden die Teile gewendet,
-//  deren Haut sonst oben laege; ohne Haut (Waben offen, massiv) bleiben sie in
-//  Einbaulage. Ausnahme Rack-Platte: ihre Zapfen zeigen in Einbaulage nach unten
-//  und muessen beim Druck nach oben zeigen - sie wird immer gewendet.
-//  Gewendet: Platten (Waben-Haut oben), Rack-Platte (immer), Schubladen-Boden
-//  (Nut = Vertiefung, Fanglaschen in der Plattenebene), Seitenwaende der
-//  Schublade (Gabeln in der Wandebene), Netzteil-Waende links und rechts
-//  (Langloecher durch), Kasten-Seitenwaende ohne Schiene und Anschlagblock
-//  (with_rails = false). Die Blende liegt bereits mit der Haut unten.
-//  Nicht gewendet: Bodenplatte (Taschen oben, Haut unten), Rueckwaende (Blatt-
-//  Ausklinkung an den Enden innen: die Enden wuerden ueber dem Bett schweben),
-//  Fins (Fuss und Kabelhalter ragen ueber die Blattflaeche), Kasten-Seitenwaende
-//  mit Schiene und Anschlagblock.
-//  bed_flip(ymax, t): ymax = groesste y-Koordinate des Teilkorpers, t = Staerke; das gewendete
-//  Teil liegt bei y = 0 .. ymax - ymin, z = 0 .. t. Die Zapfen der Waende ragen in Wand-Koordinaten
-//  unter die Unterkante (y < 0): zum Drucken werden alle Waende zunaechst um tenon_h verschoben
-//  (Zapfen y = 0 .. tenon_h, Korper darueber) und erst danach gegebenenfalls gewendet.
+//  Print orientation with the honeycomb skin on the print bed (better print result:
+//  the skin is the first layer, nothing is printed over the open cells).
+//  Parts whose inner face (skin side) carries no structure are flipped for
+//  printing (180 degrees about the longitudinal axis) - the modules *_p deliver every
+//  printed part in print orientation (output, layout). In the assembly the skin therefore
+//  remains inside; the geometry of the parts and the assembly do not change.
+//  Only with wall_style = "honeycomb_skin" (skin_t > 0) are the parts flipped
+//  whose skin would otherwise lie on top; without skin (open honeycomb, solid) they remain in
+//  installed position. Exception: rack plate: its tenons point downwards in the installed position
+//  and must point upwards when printing - it is always flipped.
+//  Flipped: plates (honeycomb skin on top), rack plate (always), drawer bottom
+//  (groove = recess, catch tabs in the plate plane), side walls of the
+//  drawer (forks in the wall plane), PSU walls left and right
+//  (slots through), box side walls without rail and stop block
+//  (with_rails = false). The front panel already lies with the skin at the bottom.
+//  Not flipped: base plate (pockets on top, skin at the bottom), back walls (blade
+//  rebate at the ends inside: the ends would float above the bed),
+//  fins (foot and cable clamp protrude above the blade plane), box side walls
+//  with rail and stop block.
+//  bed_flip(ymax, t): ymax = largest y coordinate of the part body, t = thickness; the flipped
+//  part lies at y = 0 .. ymax - ymin, z = 0 .. t. The tenons of the walls protrude in wall coordinates
+//  below the bottom edge (y < 0): for printing all walls are first shifted by tenon_h
+//  (tenons y = 0 .. tenon_h, body above) and only then flipped if necessary.
 // ======================================================================
 module bed_flip(ymax, t) { if (skin_t > 0) translate([0, ymax, t]) rotate([180, 0, 0]) children(); else children(); }
 module plate_p()             { bed_flip(base_d, plate_t) plate(); }
-module base_plate_p()        { base_plate(); }                     // nicht wenden: Taschen oben, Haut unten
+module base_plate_p()        { base_plate(); }                     // do not flip: pockets on top, skin at the bottom
 module drawer_bottom_p()     { bed_flip(body_d, dt) drawer_bottom(); }
 module psu_wall_side_p()     { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_side(); }
-module psu_wall_cable_p()    { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_cable(); }
+module psu_wall_front_p()    { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_front(); }
+module psu_wall_back_p()     { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_back(); }
 module drawer_side_p()       { bed_flip(d_h, dwt) drawer_side(); }
 module drawer_side_r_p()     { bed_flip(d_h, dwt) drawer_side_r(); }
 module wall_side_p()         { if (with_rails) translate([0, tenon_h, 0]) wall_side();     else bed_flip(dw_h + tenon_h, wall) translate([0, tenon_h, 0]) wall_side(); }
 module wall_side_r_p()       { if (with_rails) translate([0, tenon_h, 0]) wall_side_r(); else bed_flip(dw_h + tenon_h, wall) translate([0, tenon_h, 0]) wall_side_r(); }
-// uebrige Druckteile: Drucklage = Teil-Koordinaten (Aufbau auf der Innenflaeche oder hinter dem Blatt)
-// Rack-Platte: immer gewendet (Zapfen nach oben, Haut unten)
+// remaining printed parts: print orientation = part coordinates (structure on the inner face or behind the blade)
+// Rack plate: always flipped (tenons on top, skin at the bottom)
 module rack_plate_p()        { translate([0, rack_d, rack_t]) rotate([180, 0, 0]) rack_plate(); }
-// rack_plate_p ist die Drucklage; die Rillen laufen dort ebenfalls durchgehend (in y).
-// uebrige Druckteile: Drucklage = Teil-Koordinaten (Aufbau auf der Innenflaeche oder hinter dem Blatt); Waende um tenon_h verschoben (Zapfen unter der Unterkante)
+// rack_plate_p is the print orientation; the grooves also run continuously there (in x).
+// remaining printed parts: print orientation = part coordinates (structure on the inner face or behind the blade); walls shifted by tenon_h (tenons below the bottom edge)
 module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
-module psu_wall_fb_p()       { translate([0, tenon_h, 0]) psu_wall_fb(); }
 module drawer_front_p()      { drawer_front(); }
 module drawer_back_p()       { drawer_back(); }
 module fin_p()               { fin_std(); }
 module fin_rear_p()          { fin_tab(); }
 module roller_p()            { roller(); }
-// Hoehe der Schubladen-Seitenwand in Drucklage (Gabeln ragen mit Rollen unter die Unterkante)
+// Height of the drawer side wall in print orientation (forks protrude below the bottom edge with rollers)
 dside_ph = d_h + (with_rollers ? fork_drop : 0);
 
-// Alle Druckteile in Drucklage, uebersichtlich nebeneinander (Teile-Uebersicht)
+// All printed parts in print orientation, clearly arranged side by side (parts overview)
 module layout() {
   g = 8;
-  color("#d3d9de") {                                                       // Platten
+  color("#d3d9de") {                                                       // plates
     base_plate_p();
     translate([base_w + g, 0, 0]) plate_p();
     translate([2 * (base_w + g), 0, 0]) rack_plate_p();
   }
-  color("#c3cad1") {                                                       // Waende Schubladen-Kasten
+  color("#c3cad1") {                                                       // drawer box walls
     translate([0, base_d + g, 0]) wall_back_p();
     translate([0, base_d + g + dw_h + tenon_h + g, 0]) wall_side_p();
     translate([0, base_d + 2 * (dw_h + tenon_h + g), 0]) wall_side_r_p();
   }
   y0 = base_d + 3 * (dw_h + tenon_h + g);
-  color("#b9c0c7") {                                                       // Waende Netzteil-Kasten
+  color("#b9c0c7") {                                                       // PSU box walls (front, back, 2x side)
     for (k = [0 : 3])
       translate([0, y0 + k * (pw_h + tenon_h + g), 0])
-        if (k < 2) psu_wall_fb_p(); else if (k == 2) psu_wall_side_p(); else psu_wall_cable_p();
+        if (k == 0) psu_wall_front_p(); else if (k == 1) psu_wall_back_p(); else psu_wall_side_p();
   }
-  xb = base_w + g + fin_holder_nose;                                        // Platz fuer den Halter ueber dem Fin-Ende
-  color("#c3cad1") {                                                       // Fins: Standard-Fins, dahinter die Tablet-Fins
+  xb = base_w + g + fin_holder_nose;                                        // space for the clamp above the fin end
+  color("#c3cad1") {                                                       // fins: standard fins, behind them the tablet fins
     n_tab = len([for (i = [0 : n_slots]) if (fin_is_tab(i)) 1]);
     for (k = [0 : n_slots - n_tab]) translate([xb, base_d + g + k * (fin_part_h(fin_h) + g), 0]) fin_p();
     for (k = [0 : n_tab - 1]) translate([xb, base_d + g + (n_slots + 1 - n_tab) * (fin_part_h(fin_h) + g) + k * (fin_part_h(fin_h_tab) + g), 0]) fin_rear_p();
   }
   xc = xb + fin_len + g;
-  color("#b9c0c7") {                                                       // Schublade (rechts neben den Fins)
-    yc = base_d + g;                                                       // wie Waende und Fins erst hinter der Platten-Reihe
-    yd0 = yc + body_d + g;                                                  // Blende
-    yd1 = yd0 + panel_h + g;                                               // Rueckwand
-    yd2 = yd1 + d_h + g;                                                   // Seitenwand links
-    yd3 = yd2 + dside_ph + g;                                              // Seitenwand rechts (Gabeln oben)
+  color("#b9c0c7") {                                                       // drawer (to the right of the fins)
+    yc = base_d + g;                                                       // like walls and fins, only behind the plate row
+    yd0 = yc + body_d + g;                                                  // front panel
+    yd1 = yd0 + panel_h + g;                                               // back wall
+    yd2 = yd1 + d_h + g;                                                   // side wall left
+    yd3 = yd2 + dside_ph + g;                                              // side wall right (forks on top)
     translate([xc, yc, 0]) drawer_bottom_p();
     translate([xc, yd0, 0]) drawer_front_p();
     translate([xc, yd1, 0]) drawer_back_p();
     translate([xc, yd2, 0]) drawer_side_p();
     translate([xc, yd3, 0]) drawer_side_r_p();
     if (with_rollers)
-      for (i = [0 : 3])                                                     // Rollen
+      for (i = [0 : 3])                                                     // rollers
         translate([xc + dside_len + g + 12 + i * 18, yd3 + dside_ph + g + 10, 0]) roller_p();
   }
-  color("#c3cad1")                                                         // Uhrenhalter (rechts neben der Schublade)
+  color("#c3cad1") {                                                       // watch holders (to the right of the drawer)
+    wd = 2 * watch_plat_r * cos(watch_tilt) + watch_plat_t(2) * sin(watch_tilt);   // plan depth of the inclined platform
     for (m = [0 : len(watch_slots) - 1])
-      translate([xc + body_w + g + watch_col_w / 2,
-                 base_d + g + watch_col_d / 2 + m * (watch_col_d + g), 0]) watch(m + 1);
+      translate([xc + body_w + g + watch_plat_r,
+                 base_d + g + wd / 2 + m * (wd + g), 0]) watch(m + 1);
+  }
 }
 
 module assembly() {
   gap = explode ? 70 : 0;
-  // Die Bodenplatte ragt um base_t - plate_t unter die Unterkante der ersten Ebene: der Stapel steht deshalb
-  // auf z = 0, alle Ebenen-Hoehen (drawer_level_z, psu_level_z, rack_z) bleiben unveraendert.
+  // The base plate protrudes by base_t - plate_t below the bottom edge of the first level: the stack therefore stands
+  // on z = 0, all level heights (drawer_level_z, psu_level_z, rack_z) remain unchanged.
   translate([0, 0, base_t - plate_t]) {
     for (k = [0 : drawer_levels - 1]) {
       zk = k * (drawer_h + gap);
-      drawer_level(zk, k == 0);                           // unterste Ebene: Bodenplatte (darueber Platten)
-      translate([0, -(panel_t - rim_w) - (explode ? 80 : 0), zk + plate_t]) drawer_placed(0);   // Blende stoesst an die Seitenwand-Enden (y = rim_w)
+      drawer_level(zk, k == 0);                           // lowest level: base plate (plates above)
+      translate([0, -(panel_t - rim_w) - (explode ? 80 : 0), zk + plate_t]) drawer_placed(0);   // front panel butts against the side wall ends (y = rim_w)
     }
     zp = drawer_levels * (drawer_h + gap);
     psu_level(zp);
     zr = zp + psu_h + gap;
     rack(zr);
     if (show_devices) {
-      devices(zr + rack_t + fin_flange_t + fin_overlap);     // Geraete liegen auf den Fussplatten der Fins auf (1,22 mm ueber dem Deck)
+      devices(zr + rack_t + fin_flange_t + fin_overlap);     // devices rest on the foot plates of the fins (1.22 mm above the deck)
       if (watch_row > 0) watch_demo_row(rack_parts_z(zr) + (explode ? 25 : 0), watch_row - 1);
     }
   }
 }
 
 // ======================================================================
-//  Ausgabe: jedes Teil in Drucklage
+//  Output: every part in print orientation
 // ======================================================================
-n_std_fins = len([for (i = [0 : n_slots]) if (!fin_is_tab(i)) 1]);   // Standard-Fins (fin), inkl. hinterstem Fin ohne Tablet-Fach
-n_tab_fins = n_slots + 1 - n_std_fins;                             // Fins hinter einem Tablet-Fach (fin_rear)
-echo(str("Teil: ", part, "   Rack-Tiefe: ", rack_d, " mm (Box-Tiefe ", base_d, " mm)   Schubladen-Ebenen: ", drawer_levels,
-         "   Waben: ", hex_cut ? (skin_t > 0 ? "mit Haut" : "offen") : "nein", "   Plattenrand: ", rim_w, " mm",
-         "   Kabelhalter: ", with_holder ? str("ja, Innendurchmesser ", fin_holder_d, " mm") : "nein"));
-echo(str("Stueckliste: Bodenplatte x1, Platte x", drawer_levels, ", Rack-Platte x1, Rueckwand Schubladen-Kasten x", drawer_levels,
-         ", Seitenwand Schubladen-Kasten links x", drawer_levels, ", Seitenwand Schubladen-Kasten rechts (Spiegelbild) x", drawer_levels, ", Netzteil-Wand vorn/hinten x2, Netzteil-Wand links x1, Netzteil-Wand rechts x1,",
-         " Fin Standard x", n_std_fins, ", Fin hinter Tablet-Fach x", n_tab_fins, ", Blende x", drawer_levels, ", Boden Schublade x", drawer_levels,
-         ", Seitenwand Schublade links x", drawer_levels, ", Seitenwand Schublade rechts (Spiegelbild) x", drawer_levels, ", Rueckwand Schublade x", drawer_levels, ", Rolle x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein Rillen-Fuss (10 x 12 mm, 3 durchgehende Rippen), Saeule 52 x 32 mm (Band umlaufend, geschlossen von oben aufgelegt), Puck vorn offen",
-         watch_row > 0 ? str("; montiert in Fin-Reihe ", watch_row, " (Spalten 1, 3, 5 statt Fin)") : " (watch_row = 0: nicht montiert)"));
-echo("Rillen: 5 Spalten x 3 schmale Rillen (2,1 mm breit) durchgehend von vorn nach hinten - Fins/Uhrenhalter entlang y frei steckbar");
-if (rack_d > base_d + fin_foot_d + rack_t / 2 + 1)
-  echo(str("Hinweis: Das Rack ist mit ", rack_d, " mm tiefer als die Box (", base_d, " mm) - base_d erhoehen, sonst ragt die Rack-Platte hinten ueber die Box."));
+n_std_fins = len([for (i = [0 : n_slots]) if (!fin_is_tab(i)) 1]);   // standard fins (fin), incl. last fin without tablet slot
+n_tab_fins = n_slots + 1 - n_std_fins;                             // fins behind a tablet slot (fin_rear)
+echo(str("Part: ", part, "   Rack depth: ", rack_d, " mm (box depth ", base_d, " mm)   Drawer levels: ", drawer_levels,
+         "   Honeycomb: ", hex_cut ? (skin_t > 0 ? "with skin" : "open") : "none", "   Plate rim: ", rim_w, " mm",
+         "   Cable clamp: ", with_holder ? str("yes, inner diameter ", fin_holder_d, " mm") : "no"));
+echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, back wall of drawer box x", drawer_levels,
+         ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
+         " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
+         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
+echo(str("Watch holders (optional, 1 each): watch_galaxy, watch_withings, watch_xplora - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem on the right under the cantilevered round platform Ø", watch_plat_d, " mm (offset watch_stem_off = 18 mm, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, adapter pocket + cable slot",
+         watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
+echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
+echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
 
 module output() {
   if (part == "base_plate")        color("#d3d9de") base_plate_p();
@@ -1716,9 +1804,9 @@ module output() {
   else if (part == "wall_back")    color("#c3cad1") wall_back_p();
   else if (part == "wall_side")    color("#c3cad1") wall_side_p();
   else if (part == "wall_side_r")  color("#c3cad1") wall_side_r_p();
-  else if (part == "psu_wall_fb")  color("#c3cad1") psu_wall_fb_p();
+  else if (part == "psu_wall_front") color("#c3cad1") psu_wall_front_p();
+  else if (part == "psu_wall_back") color("#c3cad1") psu_wall_back_p();
   else if (part == "psu_wall_side") color("#c3cad1") psu_wall_side_p();
-  else if (part == "psu_wall_cable") color("#c3cad1") psu_wall_cable_p();
   else if (part == "fin")          color("#c3cad1") fin_p();
   else if (part == "fin_rear")     color("#c3cad1") fin_rear_p();
   else if (part == "watch_galaxy") color("#c3cad1") watch(1);
@@ -1739,10 +1827,10 @@ module output() {
   else                             assembly();
 }
 
-// Zusammenbau als Vorschau fuer den MakerWorld Parametric Model Maker (nur Vorschau, kein Druckteil)
+// Assembly as preview for the MakerWorld Parametric Model Maker (preview only, no printed part)
 module mw_assembly_view() { assembly(); }
 
-// Ausgabe (Pruefskripte setzen no_output = 1 vor dem include). Schnittansicht: alles vor der Ebene y = cut_y entfernen
+// Output (test scripts set no_output = 1 before the include). Section view: remove everything in front of the plane y = cut_y
 if (is_undef(no_output)) {
   if (cut_y > 0) intersection() {
     output();

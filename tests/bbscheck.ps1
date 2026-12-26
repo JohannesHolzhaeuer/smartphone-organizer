@@ -1,8 +1,8 @@
-# Repliziert Bambu Studios Pruefung "reversed faces" (MeshDiagnostics.cpp, 2.9.x)
-# auf dem Mesh einer 3MF-Platte: Kanten-Diagnostik ueber Vertex-Indizes und
-# Strahlentest (46 Strahlen von aussen, aeusster Treffer darf keine Rueckseite sein).
-# -F32: Vertices wie beim Laden in Bambu Studio auf float32 runden (so wird getestet).
-# Prueft jedes <object>-Mesh der Datei einzeln.
+# Replicates Bambu Studio's "reversed faces" check (MeshDiagnostics.cpp, 2.9.x)
+# on the mesh of a 3MF plate: edge diagnostics via vertex indices and
+# ray test (46 rays from outside; the outermost hit must not be a back face).
+# -F32: round vertices to float32 as Bambu Studio does when loading (this is how it is tested).
+# Checks every <object> mesh in the file individually.
 param([switch]$F32, [Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Paths)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -TypeDefinition @"
@@ -26,12 +26,12 @@ public static class BbsCheck {
   static double Len(V a) => Math.Sqrt(Dot(a, a));
   static string F(V a) => string.Format(CultureInfo.InvariantCulture, "({0:0.###}, {1:0.###}, {2:0.###})", a.x, a.y, a.z);
 
-  // Ein Objekt-Mesh pruefen (Kanten + Strahlen), Rueckgabe: Text
+  // Check one object mesh (edges + rays), return text
   static string Check(List<V> verts, List<int[]> tris, string name) {
     var sb = new StringBuilder();
-    sb.AppendFormat("{0}: {1} Vertices, {2} Dreiecke\n", name, verts.Count, tris.Count);
+    sb.AppendFormat("{0}: {1} vertices, {2} triangles\n", name, verts.Count, tris.Count);
 
-    // ---- Kanten-Diagnostik (indexbasiert, wie its_edge_diagnostics) ----
+    // ---- edge diagnostics (index-based, like its_edge_diagnostics) ----
     var edges = new Dictionary<ulong, List<int>>();
     for (int f = 0; f < tris.Count; f++) {
       var t = tris[f];
@@ -50,10 +50,10 @@ public static class BbsCheck {
       if (l.Count(x => x > 0) >= 2 || l.Count(x => x < 0) >= 2) same++;
     }
     sb.AppendFormat("   open_edges={0} non_manifold_edges={1} same_direction_edges={2}\n", open, nm, same);
-    if (open != 0) { sb.Append("   -> Strahlentest wird von BBS uebersprungen (nicht waasserdicht)\n"); return sb.ToString(); }
-    if (nm != 0 || same != 0) { sb.Append("   -> FLAG ueber Kanten\n"); return sb.ToString(); }
+    if (open != 0) { sb.Append("   -> ray test skipped by BBS (not watertight)\n"); return sb.ToString(); }
+    if (nm != 0 || same != 0) { sb.Append("   -> FLAG via edges\n"); return sb.ToString(); }
 
-    // ---- Strahlentest (detect_visible_backfaces) ----
+    // ---- ray test (detect_visible_backfaces) ----
     V bmin = verts[0], bmax = verts[0];
     foreach (var v in verts) {
       bmin = new V { x = Math.Min(bmin.x, v.x), y = Math.Min(bmin.y, v.y), z = Math.Min(bmin.z, v.z) };
@@ -83,7 +83,7 @@ public static class BbsCheck {
       for (int f = 0; f < tris.Count; f++) {
         var t = tris[f];
         V v0 = verts[t[0]], v1 = verts[t[1]], v2 = verts[t[2]];
-        // Moeller-Trumbore wie intersect_triangle(): u/v-Bounds gegen det, eps relativ zur Ausdehnung
+        // Moller-Trumbore as in intersect_triangle(): u/v bounds against det, eps relative to extent
         V e1 = Sub(v1, v0), e2 = Sub(v2, v0);
         V pvec = Cross(ray, e2);
         double det = Dot(e1, pvec);
@@ -124,13 +124,13 @@ public static class BbsCheck {
       double ndot = Dot(N, Vv);
       if (ndot < -1e-4) {
         nBack++;
-        sb.AppendFormat("   RUECKSEITE: dir={0} Treffer face {1} bei {2} uvw=({3:0.###},{4:0.###},{5:0.###}) N={6} ndot={7:0.###}\n      Dreieck {8} {9} {10}\n",
+        sb.AppendFormat("   BACK FACE: dir={0} hit face {1} at {2} uvw=({3:0.###},{4:0.###},{5:0.###}) N={6} ndot={7:0.###}\n      triangle {8} {9} {10}\n",
           F(dir), hit.face, F(hitPt), hit.u, hit.v, w, F(N), ndot, F(A), F(B), F(C));
       } else nFront++;
     }
-    sb.AppendFormat("   Strahlen: {0} miss={1} odd={2} coplanar={3} coincident={4} sliver={5} boundary={6} graze={7} front={8} back={9}\n",
+    sb.AppendFormat("   rays: {0} miss={1} odd={2} coplanar={3} coincident={4} sliver={5} boundary={6} graze={7} front={8} back={9}\n",
       nRay, nMiss, nOdd, nCoplanar, nCoincident, nSliver, nBoundary, nGraze, nFront, nBack);
-    sb.AppendFormat("   ERGEBNIS: {0}\n", nBack > 0 ? "FLAG (Umgekehrte Flaechen erkannt)" : "ok (keine sichtbare Rueckseite)");
+    sb.AppendFormat("   RESULT: {0}\n", nBack > 0 ? "FLAG (reversed faces detected)" : "ok (no visible back face)");
     return sb.ToString();
   }
 
@@ -144,7 +144,7 @@ public static class BbsCheck {
     var verts = new List<V>(); var tris = new List<int[]>();
     int obj = 0;
     Action flush = () => {
-      if (tris.Count > 0) { obj++; sb.Append(Check(verts, tris, Path.GetFileName(path) + " Objekt " + obj)); }
+      if (tris.Count > 0) { obj++; sb.Append(Check(verts, tris, Path.GetFileName(path) + " object " + obj)); }
       verts = new List<V>(); tris = new List<int[]>();
     };
     using (var zip = System.IO.Compression.ZipFile.OpenRead(path)) {

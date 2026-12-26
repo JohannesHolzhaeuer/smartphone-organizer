@@ -1,5 +1,5 @@
-# Analysiert ASCII-STLs: gespeicherte vs. geometrische Normalen, entartete Dreiecke,
-# Kanten-Manigfaltigkeit, Orientierungskonsistenz, Schalen-Volumina (Vorzeichen).
+# Analyzes ASCII STLs: stored vs. geometric normals, degenerate triangles,
+# edge manifoldness, orientation consistency, shell volumes (sign).
 param([Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Paths)
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
 Add-Type -TypeDefinition @"
@@ -86,9 +86,9 @@ public static class StlCheck {
     var comps = vol.Values.OrderBy(v => v).ToList();
     double total = comps.Sum();
     var sb = new StringBuilder();
-    sb.AppendFormat("{0}: {1} Dreiecke, gespeicherte Normale entgegengesetzt: {2}, entartet: {3}, Normale 0: {4}, ganzzahlige Normalen: {5}\n",
+    sb.AppendFormat("{0}: {1} triangles, stored normal reversed: {2}, degenerate: {3}, zero normal: {4}, integer normals: {5}\n",
       Path.GetFileName(path), faces.Count, reversed, degenerate, zeroNormal, intNormals);
-    sb.AppendFormat("   Kanten: offen {0}, nicht-manigfalt {1}, gleichgerichtet (invertiert) {2}; Schalen: {3} ({4}), Gesamtvolumen {5:F2} cm3",
+    sb.AppendFormat("   edges: open {0}, non-manifold {1}, same-direction (inverted) {2}; shells: {3} ({4}), total volume {5:F2} cm3",
       boundary, nonManifold, inconsistent, comps.Count,
       string.Join(", ", comps.Select(c => string.Format(CultureInfo.InvariantCulture, "{0:F2}", c / 1000.0))), total / 1000.0);
     return sb.ToString();

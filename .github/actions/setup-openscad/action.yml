@@ -1,0 +1,32 @@
+name: Setup OpenSCAD
+description: Install OpenSCAD 2026.11-RC1 and Mesa (llvmpipe) on a Windows runner and export OPENSCAD / GALLIUM_DRIVER.
+
+runs:
+  using: composite
+  steps:
+    - name: Install OpenSCAD 2026.11-RC1
+      shell: pwsh
+      run: |
+        $url = 'https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86-64.zip'
+        $zip = Join-Path $env:RUNNER_TEMP 'openscad.zip'
+        Invoke-WebRequest -Uri $url -OutFile $zip
+        $sha = ((Invoke-RestMethod "$url.sha256") -split '\s+')[0].ToLower()
+        $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+        if ($got -ne $sha) { throw "OpenSCAD checksum mismatch: $got != $sha" }
+        $dir = Join-Path $env:RUNNER_TEMP 'openscad'
+        Expand-Archive -Path $zip -DestinationPath $dir -Force
+        $exe = Get-ChildItem $dir -Recurse -Filter 'openscad.com' | Select-Object -First 1
+        if (-not $exe) { throw 'openscad.com not found' }
+        # Windows runners have no GPU / no OpenGL framebuffer: place Mesa (llvmpipe) next to it
+        $mesaUrl = 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z'
+        $mesaZip = Join-Path $env:RUNNER_TEMP 'mesa3d.7z'
+        Invoke-WebRequest -Uri $mesaUrl -OutFile $mesaZip
+        $mesaSha = 'c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08'
+        if ((Get-FileHash $mesaZip -Algorithm SHA256).Hash.ToLower() -ne $mesaSha) { throw 'Mesa checksum mismatch' }
+        $mesaDir = Join-Path $env:RUNNER_TEMP 'mesa'
+        & 'C:\Program Files\7-Zip\7z.exe' x $mesaZip "-o$mesaDir" -y 'x64\opengl32.dll' 'x64\libgallium_wgl.dll' | Select-Object -Last 2
+        Copy-Item (Join-Path $mesaDir 'x64\opengl32.dll') $exe.DirectoryName -Force
+        Copy-Item (Join-Path $mesaDir 'x64\libgallium_wgl.dll') $exe.DirectoryName -Force
+        & $exe.FullName --version
+        "OPENSCAD=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+        'GALLIUM_DRIVER=llvmpipe' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append

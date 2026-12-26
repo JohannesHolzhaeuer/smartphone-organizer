@@ -1,104 +1,107 @@
 <#
-  make_3mf.ps1  –  erzeugt aus den STLs in .\stl fertige Bambu-Studio-Platten
-  für das Stecksystem v6 (parametrisch, Zapfen unten / Taschen oben).
+  make_3mf.ps1  –  creates ready-to-print Bambu Studio plates from the STLs in .\stl
+  for the slot-together system v6 (parametric, tenons on the bottom / pockets on top).
 
-  Jede Platte enthält nur wenige, flach liegende Teile - kein Druck dauert
-  damit länger als wenige Stunden. Ausgabe (Ordner .\plates, je eine Platte
-  pro Datei, in Bambu Studio öffnen, slicen, drucken), hier für eine
-  Schubladen-Ebene:
-    plate_1.3mf    Bodenplatte (7 mm dick, unterste Platte: nur mit geschlossenen Taschen fuer die Zapfen
-                    der untersten Waende)
-    plate_2.3mf    Rückwand + Seitenwand links des Schubladen-Kastens
-    plate_3.3mf    Seitenwand rechts des Schubladen-Kastens (Spiegelbild) + Blende der Schublade
-    plate_4.3mf    Boden + Seitenwand links der Schublade
-    plate_5.3mf    Rückwand + Seitenwand rechts der Schublade (Spiegelbild) + 4 Rollen
-    plate_6.3mf    Platte (Netzteil-Fach)
-    plate_7.3mf    4 Wände des Netzteil-Kastens (rechte Wand mit Kabel-Löchern)
-    plate_8.3mf    Rack-Platte (Wabenschicht + Rillenschicht mit 15 durchgehenden Rillen,
-                    mit Zapfen an der Unterseite, zum Drucken gewendet)
-    plate_9.3mf    4 Fins
-    plate_10.3mf   3 Fins (davon der hohe Tablet-Fin)
-    plate_11.3mf   3 Uhrenhalter (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), aufrecht,
-                    Saeule mit offener U-Aufnahme (Band um die Saeule)
+  Each plate contains only a few parts lying flat - so no print takes longer
+  than a few hours. Output (folder .\plates, one plate per file, open in
+  Bambu Studio, slice, print), here for one drawer level:
+    plate_1.3mf    Base plate (7 mm thick, bottom plate: only with closed pockets for the tenons
+                    of the lowest walls)
+    plate_2.3mf    Back wall + left side wall of the drawer box
+    plate_3.3mf    Right side wall of the drawer box (mirrored) + drawer front panel
+    plate_4.3mf    Bottom + left side wall of the drawer
+    plate_5.3mf    Back wall + right side wall of the drawer (mirrored) + 4 rollers
+    plate_6.3mf    Plate (power-supply compartment)
+    plate_7.3mf    4 walls of the power-supply box (front with USB slot holes, back with
+                    C7 power cable hole on the right, 2x the same side wall)
+    plate_8.3mf    Rack plate (honeycomb layer + groove layer with 15 continuous grooves,
+                    two honeycomb rows between the groove columns, with tenons on the
+                    underside, flipped for printing)
+    plate_9.3mf    4 fins
+    plate_10.3mf   3 fins (including the tall tablet fin)
+    plate_11.3mf   3 watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), upright,
+                    slim round Ø10 mm stem on the right under the Ø50 mm round platform,
+                    platform offset 18 mm and floating, tilted 45°, display facing the front,
+                    adapter pocket + cable slot
 
-  Aufruf (im Projektordner):   pwsh -File .\make_3mf.ps1
-  Optional:                    pwsh -File .\make_3mf.ps1 -Open   (öffnet Bambu Studio direkt)
+  Usage (in the project folder):   pwsh -File .\make_3mf.ps1
+  Optional:                        pwsh -File .\make_3mf.ps1 -Open   (opens Bambu Studio directly)
 
-  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.5.3mf erzeugt (alle
-  Platten in einer Bambu-Studio-Projektdatei): in Bambu Studio oeffnen, Drucker,
-  Filament und Prozess waehlen, alle Platten slicen und das Projekt speichern -
-  die gespeicherte Datei ist das Druckprofil (3mf) fuer den MakerWorld-Upload.
-  Jede Datei enthaelt die Druckereinstellungen als Profil-IDs (Bambu Lab P1S 0.4,
-  0.20mm Standard, Bambu PLA Basic); andere Profile mit -PrinterId/-ProcessId/-FilamentId.
-  Platten-Namen duerfen keins der Zeichen <>:/\|?* enthalten (Bambu Studio lehnt sie sonst ab).
+  In addition, the combined project plates/smartphone-organizer_v6.6.3mf is created (all
+  plates in one Bambu Studio project file): open in Bambu Studio, select the printer,
+  filament and process, slice all plates and save the project -
+  the saved file is the print profile (3mf) for the MakerWorld upload.
+  Each file contains the printer settings as profile IDs (Bambu Lab P1S 0.4,
+  0.20mm Standard, Bambu PLA Basic); other profiles via -PrinterId/-ProcessId/-FilamentId.
+  Plate names must not contain any of the characters <>:/\|?* (Bambu Studio rejects them otherwise).
 
-  Weitere Schubladen-Ebene(n) unten anstacken (jede Ebene = 5 Platten):
+  Stack additional drawer level(s) below (each level = 5 plates):
                                 pwsh -File .\make_3mf.ps1 -DrawerLevels 2
 #>
 param(
   [string]$StlDir        = (Join-Path $PSScriptRoot 'stl'),
   [string]$PlateDir      = (Join-Path $PSScriptRoot 'plates'),
   [string]$BambuExe      = 'd:\app\bambu\bambu-studio.exe',
-  [int]$DrawerLevels     = 1,      # Anzahl Schubladen-Ebenen (Kasten + Schublade je Ebene)
-  [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Drucker-Profil (Bambu Studio Systemprofil),
-  [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Prozess-Profil (P1S nutzt die X1C-Profile),
-  [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament-Profil
-  [string]$Version       = '6.5',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
+  [int]$DrawerLevels     = 1,      # Number of drawer levels (box + drawer per level)
+  [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Printer profile (Bambu Studio system profile),
+  [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Process profile (P1S uses the X1C profiles),
+  [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament profile
+  [string]$Version       = '6.6',  # Version in the file name of the combined project (smartphone-organizer_v<Version>.3mf)
   [switch]$Open
 )
 $ErrorActionPreference = 'Stop'
 
-# Druckbett Bambu Lab P1S / X1C: 256 x 256 mm. Bambu Studio rechnet mit
-# Koordinaten ab der Bett-Ecke (0..256), die Bettmitte liegt bei (128, 128).
+# Print bed Bambu Lab P1S / X1C: 256 x 256 mm. Bambu Studio uses
+# coordinates from the bed corner (0..256), the bed center is at (128, 128).
 $bedSize = 256.0
-$gap     = 6.0      # Abstand zwischen den Teilen auf der Platte
+$gap     = 6.0      # Spacing between the parts on the plate
 
-# Druckplan: jede Platte = Liste von Teilen (STL-Name ohne Endung, Anzeigename).
-# Alle Teile liegen flach (Drucklage), die Platten sind in Y gestapelt.
-# Grundbestand: 1 Schubladen-Ebene (5 Platten), Netzteil-Kasten (2), Rack (3);
-# jede zusaetzliche Schubladen-Ebene (-DrawerLevels) haengt 5 Platten an.
+# Print plan: each plate = list of parts (STL name without extension, display name).
+# All parts lie flat (print orientation), the plates are stacked along Y.
+# Base set: 1 drawer level (5 plates), power-supply box (2), rack (3);
+# each additional drawer level (-DrawerLevels) adds 5 plates.
 $plates = [System.Collections.Generic.List[object]]::new()
 for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
-  $plates.Add(@{ name = ("Platte: Bodenplatte - Schubladen-Ebene {0}" -f $lvl); items = @(
-      @{ stl = 'base_plate'; label = ("Bodenplatte {0}" -f $lvl) } ) })
-  $plates.Add(@{ name = ("Platte: Waende Schubladen-Kasten {0} (Teil 1)" -f $lvl); items = @(
-      @{ stl = 'wall_back'; label = ("Rueckwand Kasten {0}" -f $lvl) },
-      @{ stl = 'wall_side'; label = ("Seitenwand Kasten {0} links" -f $lvl) } ) })
-  $plates.Add(@{ name = ("Platte: Waende Schubladen-Kasten {0} (Teil 2) + Blende" -f $lvl); items = @(
-      @{ stl = 'wall_side_r'; label = ("Seitenwand Kasten {0} rechts (Spiegelbild)" -f $lvl) },
-      @{ stl = 'drawer_front'; label = ("Blende Schublade {0}" -f $lvl) } ) })
-  $plates.Add(@{ name = ("Platte: Schublade {0} - Boden + Seitenwand" -f $lvl); items = @(
-      @{ stl = 'drawer_bottom'; label = ("Boden Schublade {0}" -f $lvl) },
-      @{ stl = 'drawer_side'; label = ("Seitenwand Schublade {0} links" -f $lvl) } ) })
-  $plates.Add(@{ name = ("Platte: Schublade {0} - Rueckwand + Seitenwand + Rollen" -f $lvl); items = @(
-      @{ stl = 'drawer_back'; label = ("Rueckwand Schublade {0}" -f $lvl) },
-      @{ stl = 'drawer_side_r'; label = ("Seitenwand Schublade {0} rechts (Spiegelbild)" -f $lvl) },
-      @{ stl = 'roller'; label = ("Rolle {0} 1" -f $lvl) },
-      @{ stl = 'roller'; label = ("Rolle {0} 2" -f $lvl) },
-      @{ stl = 'roller'; label = ("Rolle {0} 3" -f $lvl) },
-      @{ stl = 'roller'; label = ("Rolle {0} 4" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Base plate - Drawer level {0}" -f $lvl); items = @(
+      @{ stl = 'base_plate'; label = ("Base plate {0}" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Drawer box walls {0} (Part 1)" -f $lvl); items = @(
+      @{ stl = 'wall_back'; label = ("Box back wall {0}" -f $lvl) },
+      @{ stl = 'wall_side'; label = ("Box side wall {0} left" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Drawer box walls {0} (Part 2) + Front panel" -f $lvl); items = @(
+      @{ stl = 'wall_side_r'; label = ("Box side wall {0} right (mirrored)" -f $lvl) },
+      @{ stl = 'drawer_front'; label = ("Drawer front panel {0}" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Drawer {0} - Bottom + Side wall" -f $lvl); items = @(
+      @{ stl = 'drawer_bottom'; label = ("Drawer bottom {0}" -f $lvl) },
+      @{ stl = 'drawer_side'; label = ("Drawer side wall {0} left" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Drawer {0} - Back wall + Side wall + Rollers" -f $lvl); items = @(
+      @{ stl = 'drawer_back'; label = ("Drawer back wall {0}" -f $lvl) },
+      @{ stl = 'drawer_side_r'; label = ("Drawer side wall {0} right (mirrored)" -f $lvl) },
+      @{ stl = 'roller'; label = ("Roller {0} 1" -f $lvl) },
+      @{ stl = 'roller'; label = ("Roller {0} 2" -f $lvl) },
+      @{ stl = 'roller'; label = ("Roller {0} 3" -f $lvl) },
+      @{ stl = 'roller'; label = ("Roller {0} 4" -f $lvl) } ) })
 }
-$plates.Add(@{ name = 'Platte: Platte - Netzteil-Fach'; items = @(
-    @{ stl = 'plate'; label = 'Platte Netzteil-Fach' } ) })
-$plates.Add(@{ name = 'Platte: Waende Netzteil-Kasten'; items = @(
-    @{ stl = 'psu_wall_fb'; label = 'Netzteil-Wand vorn' },
-    @{ stl = 'psu_wall_fb'; label = 'Netzteil-Wand hinten' },
-    @{ stl = 'psu_wall_side'; label = 'Netzteil-Wand links' },
-    @{ stl = 'psu_wall_cable'; label = 'Netzteil-Wand rechts (Kabel)' } ) })
-$plates.Add(@{ name = 'Platte: Rack - Platte'; items = @(
-    @{ stl = 'rack_plate'; label = 'Rack-Platte' } ) })
-$plates.Add(@{ name = 'Platte: Rack - Fins (Teil 1)'; items = @(
+$plates.Add(@{ name = 'Plate: Plate - Power-supply compartment'; items = @(
+    @{ stl = 'plate'; label = 'Plate power-supply compartment' } ) })
+$plates.Add(@{ name = 'Plate: Power-supply box walls'; items = @(
+    @{ stl = 'psu_wall_front'; label = 'Power-supply wall front (USB)' },
+    @{ stl = 'psu_wall_back'; label = 'Power-supply wall back (C7 right)' },
+    @{ stl = 'psu_wall_side'; label = 'Power-supply wall left' },
+    @{ stl = 'psu_wall_side'; label = 'Power-supply wall right' } ) })
+$plates.Add(@{ name = 'Plate: Rack - Plate'; items = @(
+    @{ stl = 'rack_plate'; label = 'Rack plate' } ) })
+$plates.Add(@{ name = 'Plate: Rack - Fins (Part 1)'; items = @(
     @{ stl = 'fin'; label = 'Fin 1' }, @{ stl = 'fin'; label = 'Fin 2' },
     @{ stl = 'fin'; label = 'Fin 3' }, @{ stl = 'fin'; label = 'Fin 4' } ) })
-$plates.Add(@{ name = 'Platte: Rack - Fins (Teil 2)'; items = @(
+$plates.Add(@{ name = 'Plate: Rack - Fins (Part 2)'; items = @(
     @{ stl = 'fin'; label = 'Fin 5' }, @{ stl = 'fin'; label = 'Fin 6' },
-    @{ stl = 'fin_rear'; label = 'Fin 7 (Tablet, hoch)' } ) })
-$plates.Add(@{ name = 'Platte: Rack - Uhrenhalter'; items = @(
-    @{ stl = 'watch_galaxy'; label = 'Uhrenhalter Galaxy Watch 7' },
-    @{ stl = 'watch_withings'; label = 'Uhrenhalter Withings ScanWatch' },
-    @{ stl = 'watch_xplora'; label = 'Uhrenhalter Xplora Kidzi' } ) })
+    @{ stl = 'fin_rear'; label = 'Fin 7 (tablet, tall)' } ) })
+$plates.Add(@{ name = 'Plate: Rack - Watch holders'; items = @(
+    @{ stl = 'watch_galaxy'; label = 'Watch holder Galaxy Watch 7' },
+    @{ stl = 'watch_withings'; label = 'Watch holder Withings ScanWatch' },
+    @{ stl = 'watch_xplora'; label = 'Watch holder Xplora Kidzi' } ) })
 
-# ---------- ASCII-STL einlesen, Vertices zusammenfassen ----------
+# ---------- Read ASCII STL, merge vertices ----------
 function Read-Stl([string]$path) {
   $verts = [System.Collections.Generic.List[string]]::new()
   $tris  = [System.Collections.Generic.List[int]]::new()
@@ -133,18 +136,18 @@ function Get-Mesh([string]$name) {
   return $meshCache[$name]
 }
 
-# ---------- Layout: Teile einer Platte in Y-Stapeln, mittig aufs Bett ----------
-# Gibt pro Teil die Mitte relativ zur Plattenmitte (Cx, Cy) zurück.
+# ---------- Layout: stack the parts of a plate along Y, centered on the bed ----------
+# Returns the center of each part relative to the plate center (Cx, Cy).
 function Get-PlateLayout($items) {
   $sizes = foreach ($it in $items) { $m = Get-Mesh $it.stl; ($m.Hi[1] - $m.Lo[1]) }
   $total = ($sizes | Measure-Object -Sum).Sum
   $free  = $bedSize - $total
-  if ($free -lt 0) { throw "Platte zu voll: $total mm > $bedSize mm" }
+  if ($free -lt 0) { throw "Plate too full: $total mm > $bedSize mm" }
   $n     = $sizes.Count
-  $g     = [Math]::Min($gap, $free / ($n + 1))          # gleicher Abstand überall
-  $edge  = ($free - ($n - 1) * $g) / 2                  # Rand oben/unten
-  $y     = -$bedSize/2 + $edge                          # Unterkante des ersten Teils
-  # Teil-Mitte relativ zur Plattenmitte (Bett-Mitte kommt in Write-3mf dazu)
+  $g     = [Math]::Min($gap, $free / ($n + 1))          # same spacing everywhere
+  $edge  = ($free - ($n - 1) * $g) / 2                  # margin at top/bottom
+  $y     = -$bedSize/2 + $edge                          # bottom edge of the first part
+  # Part center relative to the plate center (bed center is added in Write-3mf)
   $res = [System.Collections.Generic.List[object]]::new()
   for ($i = 0; $i -lt $n; $i++) {
     $cy = $y + $sizes[$i]/2
@@ -154,26 +157,26 @@ function Get-PlateLayout($items) {
   return $res
 }
 
-# ---------- 3MF schreiben ----------
-# Bambu Studio rechnet mit Koordinaten ab Bett-Ecke (0..256); die Bettmitte
-# liegt bei (128, 128). Die Teile werden deshalb um die halbe Bettgroesse
-# verschoben, damit sie mittig liegen.
+# ---------- Write 3MF ----------
+# Bambu Studio uses coordinates from the bed corner (0..256); the bed center
+# is at (128, 128). The parts are therefore shifted by half the bed size
+# so that they are centered.
 function Write-3mf([string]$path, $plateList) {
   $inv   = [System.Globalization.CultureInfo]::InvariantCulture
   $model = [System.Text.StringBuilder]::new()
-  $cfg   = [System.Text.StringBuilder]::new()      # model_settings.config (Objekte + Platten)
+  $cfg   = [System.Text.StringBuilder]::new()      # model_settings.config (objects + plates)
   $c     = $bedSize / 2
 
-  # Aufbau wie eine von Bambu Studio gespeicherte Projektdatei (3mf-Version 1, alle Netze in 3D/3dmodel.model).
-  # Jedes Teil besteht aus zwei 3MF-Objekten: das Netz (ungerade ID) und ein Huellen-Objekt mit
-  # <components> (gerade ID). <item> in <build>, model_settings.config und die Platten-Zuordnung
-  # (object_id in <model_instance>) verweisen auf die Huellen-ID.
+  # Structure like a project file saved by Bambu Studio (3mf version 1, all meshes in 3D/3dmodel.model).
+  # Each part consists of two 3MF objects: the mesh (odd ID) and a wrapper object with
+  # <components> (even ID). <item> in <build>, model_settings.config and the plate assignment
+  # (object_id in <model_instance>) refer to the wrapper ID.
   #
-  # Mehrere Platten: Bambu Studio speichert die Teile in WELT-Koordinaten und legt die Platten
-  # nach PartPlateList::compute_origin nebeneinander (cols = ceil(sqrt(n)); Platte i (0-basiert)
-  # bei x = (i mod cols) * Bett * 1,2, y = -(i div cols) * Bett * 1,2, Luecke 1/5 der Bettgroesse).
-  # Die Platten-Zugehoerigkeit wird beim Laden rein geometrisch aus der Position bestimmt
-  # (PartPlateList::reload_all_objects) - ohne diesen Versatz landen alle Teile auf Platte 1.
+  # Multiple plates: Bambu Studio stores the parts in WORLD coordinates and places the plates
+  # side by side according to PartPlateList::compute_origin (cols = ceil(sqrt(n)); plate i (0-based)
+  # at x = (i mod cols) * bed * 1.2, y = -(i div cols) * bed * 1.2, gap 1/5 of the bed size).
+  # The plate membership is determined purely geometrically from the position on load
+  # (PartPlateList::reload_all_objects) - without this offset all parts end up on plate 1.
   $plateCount = @($plateList).Count
   $plateCols  = [int][math]::Ceiling([math]::Sqrt($plateCount))
   $plateGap   = $bedSize * 1.2
@@ -186,10 +189,10 @@ function Write-3mf([string]$path, $plateList) {
   [void]$cfg.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
   [void]$cfg.AppendLine('<config>')
 
-  $placed = [System.Collections.Generic.List[object]]::new()   # alle Instanzen
+  $placed = [System.Collections.Generic.List[object]]::new()   # all instances
   $id = 0
   foreach ($pl in $plateList) {
-    $inst = [System.Collections.Generic.List[object]]::new()   # Objekte dieser Platte
+    $inst = [System.Collections.Generic.List[object]]::new()   # objects of this plate
     foreach ($it in (Get-PlateLayout $pl.items)) {
       $id++
       $meshId = 2 * $id - 1
@@ -198,7 +201,7 @@ function Write-3mf([string]$path, $plateList) {
       $label  = ConvertTo-XmlText $it.Label
       $faces  = [int]($mesh.Tris.Count / 3)
 
-      # Netz-Objekt
+      # Mesh object
       [void]$model.AppendLine(('  <object id="{0}" type="model">' -f $meshId))
       [void]$model.AppendLine('   <mesh>')
       [void]$model.AppendLine('    <vertices>')
@@ -214,14 +217,14 @@ function Write-3mf([string]$path, $plateList) {
       [void]$model.AppendLine('    </triangles>')
       [void]$model.AppendLine('   </mesh>')
       [void]$model.AppendLine('  </object>')
-      # Huellen-Objekt (Verweis auf das Netz, Einheitsmatrix)
+      # Wrapper object (reference to the mesh, identity matrix)
       [void]$model.AppendLine(('  <object id="{0}" type="model">' -f $objId))
       [void]$model.AppendLine('   <components>')
       [void]$model.AppendLine(('    <component objectid="{0}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' -f $meshId))
       [void]$model.AppendLine('   </components>')
       [void]$model.AppendLine('  </object>')
 
-      # Objekt-Metadaten (wie von Bambu Studio geschrieben)
+      # Object metadata (as written by Bambu Studio)
       [void]$cfg.AppendLine(('  <object id="{0}">' -f $objId))
       [void]$cfg.AppendLine(('   <metadata key="name" value="{0}"/>' -f $label))
       [void]$cfg.AppendLine('   <metadata key="extruder" value="1"/>')
@@ -238,8 +241,8 @@ function Write-3mf([string]$path, $plateList) {
       [void]$cfg.AppendLine('   </part>')
       [void]$cfg.AppendLine('  </object>')
 
-      # Verschiebung: Fußabdruck-Mitte auf (x, y) der Platte, Unterseite auf z = 0;
-      # bei mehreren Platten kommt der Platten-Ursprung dazu (Welt-Koordinaten).
+      # Translation: footprint center to (x, y) of the plate, bottom face to z = 0;
+      # with multiple plates the plate origin is added (world coordinates).
       $pi = $pl.plateIndex - 1
       $ox = ($pi % $plateCols) * $plateGap
       $oy = -[math]::Floor($pi / $plateCols) * $plateGap
@@ -252,8 +255,8 @@ function Write-3mf([string]$path, $plateList) {
       })
       $inst.Add($placed[$placed.Count - 1])
     }
-    # Platte: Name (ohne Vorspann "Platte:"), Sperr-Flagge, Filament-Zuordnung und Liste ihrer Objekte
-    $pname = ($pl.name -replace '^Platte:\s*', '')
+    # Plate: name (without the "Plate:" prefix), lock flag, filament mapping and list of its objects
+    $pname = ($pl.name -replace '^Plate:\s*', '')
     [void]$cfg.AppendLine('  <plate>')
     [void]$cfg.AppendLine(('   <metadata key="plater_id" value="{0}"/>' -f $pl.plateIndex))
     [void]$cfg.AppendLine(('   <metadata key="plater_name" value="{0}"/>' -f (ConvertTo-XmlText $pname)))
@@ -299,8 +302,8 @@ function Write-3mf([string]$path, $plateList) {
 </Relationships>
 '@
 
-  # Druckereinstellungen: nur die Profil-IDs. Bambu Studio laedt die Systemprofile dazu;
-  # ohne diese Datei wuerde die Datei nur als Geometrie (eine Platte) geladen.
+  # Printer settings: only the profile IDs. Bambu Studio loads the system profiles on top;
+  # without this file the file would be loaded as geometry only (one plate).
   $pcfg = [ordered]@{
     printer_settings_id  = $PrinterId
     print_settings_id    = $ProcessId
@@ -341,11 +344,11 @@ function ConvertTo-XmlText([string]$s) {
   return $s.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;').Replace('"','&quot;')
 }
 
-# ---------- Platten-Nummern vergeben ----------
+# ---------- Assign plate numbers ----------
 for ($i = 0; $i -lt $plates.Count; $i++) { $plates[$i].plateIndex = $i + 1 }
 
-# ---------- Einzelne Platten (Standard-3MF, je eine Platte pro Datei) ----------
-# Alte Ausgaben entfernen, damit keine Platten einer frueheren Konfiguration uebrig bleiben
+# ---------- Individual plates (standard 3MF, one plate per file) ----------
+# Remove old outputs so that no plates from an earlier configuration remain
 if (Test-Path $PlateDir) {
   Get-ChildItem $PlateDir -Filter 'plate_*.3mf' | Remove-Item
 }
@@ -353,25 +356,26 @@ foreach ($pl in $plates) {
   $file = Join-Path $PlateDir ('plate_{0}.3mf' -f $pl.plateIndex)
   $single = @(@{ name = $pl.name; items = $pl.items; plateIndex = 1 })
   $placed = Write-3mf $file $single
-  Write-Host ("Platte {0} erzeugt: {1}  ({2})" -f $pl.plateIndex, $file, $pl.name)
+  Write-Host ("Plate {0} created: {1}  ({2})" -f $pl.plateIndex, $file, $pl.name)
   foreach ($o in $placed) {
-    Write-Host ("   {0,-20} Mitte ({1,6:0.0}, {2,6:0.0}) mm" -f $o.Label, $o.Cx, $o.Cy)
+    Write-Host ("   {0,-20} Center ({1,6:0.0}, {2,6:0.0}) mm" -f $o.Label, $o.Cx, $o.Cy)
   }
 }
 
-# ---------- Gesamtprojekt: alle Platten in einer Bambu-Studio-Projektdatei ----------
-# Zum Oeffnen in Bambu Studio (Drucker, Filament und Prozess waehlen, alle Platten slicen,
-# Projekt speichern): die gespeicherte Datei ist das Druckprofil fuer MakerWorld.
+# ---------- Combined project: all plates in one Bambu Studio project file ----------
+# To open in Bambu Studio (select printer, filament and process, slice all plates,
+# save project): the saved file is the print profile for MakerWorld.
+Get-ChildItem $PlateDir -Filter 'smartphone-organizer_v*.3mf' -ErrorAction SilentlyContinue | Remove-Item
 $project = Join-Path $PlateDir ('smartphone-organizer_v{0}.3mf' -f $Version)
 Write-3mf $project $plates | Out-Null
-Write-Host ("Projekt erzeugt: {0}  ({1} Platten)" -f $project, $plates.Count)
+Write-Host ("Project created: {0}  ({1} plates)" -f $project, $plates.Count)
 
 if ($Open) {
   $first = Join-Path $PlateDir 'plate_1.3mf'
   if (Test-Path $BambuExe) {
     Start-Process -FilePath $BambuExe -ArgumentList ('"{0}"' -f $first)
-    Write-Host "Bambu Studio wird geöffnet ..."
+    Write-Host "Opening Bambu Studio ..."
   } else {
-    Write-Warning "Bambu Studio nicht gefunden: $BambuExe"
+    Write-Warning "Bambu Studio not found: $BambuExe"
   }
 }
