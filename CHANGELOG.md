@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.9](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.8...v6.6.9) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep the front upper corner of clamp fins sharp for full saddle contact ([#30](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/30)) ([3652806](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/36528067e346b0361b290d7580f8a6c77caf42bf))
+
 ## [6.6.8](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.7...v6.6.8) (2026-12-27)
 
 
