@@ -609,14 +609,17 @@ watch_head_az = 5;
 // carrier underside (the same 45-degree face as the fused design), so the pin seats the
 // disc at the 45-degree tilt; the barbs hold it axially and it is removed by lifting it
 // about watch_stem_pin_h = 1.4 mm. The pin axis is the stem axis (watch_joint_xy).
+// Three tapered detent nubs on the stem top face (0/90/180 degrees, asymmetric) engage
+// matching conical dimples in the carrier underside, so the disc seats in one azimuth only
+// and cannot be rotated on the stem.
 watch_stem_pin_h       = 1.4;    // height of the stem snap pin above the stem top face
-watch_stem_pivot_d     = 5.2;    // diameter of the socket opening in the carrier underside
+watch_stem_pivot_d     = 4.8;    // diameter of the socket opening in the carrier underside
 watch_stem_pivot_r     = watch_stem_pivot_d / 2;
 watch_stem_fit         = 0.15;   // radial clearance of pin/socket and barbs/chamber, and axial ceiling clearance of the pin
 watch_stem_snap_engage = 0.15;   // radial undercut of the snap barbs behind the narrow socket lip
-watch_stem_pin_stem_r  = watch_stem_pivot_r - watch_stem_fit;       // outer radius of the four flexible pin fingers (Ø 4.9 mm)
-watch_stem_pin_barb_r  = watch_stem_pivot_r + watch_stem_snap_engage; // outer radius of the snap barbs (Ø 5.5 mm)
-watch_stem_snap_chamber_r = watch_stem_pin_barb_r + watch_stem_fit;   // socket chamber radius (Ø 5.8 mm)
+watch_stem_pin_stem_r  = watch_stem_pivot_r - watch_stem_fit;       // outer radius of the four flexible pin fingers (Ø 4.5 mm)
+watch_stem_pin_barb_r  = watch_stem_pivot_r + watch_stem_snap_engage; // outer radius of the snap barbs (Ø 5.1 mm)
+watch_stem_snap_chamber_r = watch_stem_pin_barb_r + watch_stem_fit;   // socket chamber radius (Ø 5.4 mm)
 watch_stem_snap_lip    = 0.3;    // height of the narrow socket opening lip before the 45-degree widening
 watch_stem_snap_depth  = watch_stem_pin_h + watch_stem_fit;           // depth of the carrier socket (leaves 0.45 mm ceiling in the 2.0 mm disc)
 watch_stem_pin_fingers = 4;      // number of flexible fingers on the stem snap pin
@@ -624,6 +627,16 @@ watch_stem_pin_wall    = 0.4;    // radial wall thickness of the stem pin finger
 watch_stem_pin_arc     = 30;     // angular width of each stem pin finger (degrees)
 watch_stem_pin_barb_h  = 0.25;   // height of the barb flange at the top of each stem pin finger
 watch_stem_pin_tip_h   = watch_stem_pin_barb_r - watch_stem_pin_stem_r; // height of the 45-degree top chamfer (0.3 mm) that guides the barbs into the socket
+watch_stem_detent_n    = 3;      // detent nubs on the stem top face (0/90/180 degrees: one seatable azimuth)
+watch_stem_detent_ring_r = 3.9;  // distance of the stem detent nubs from the stem axis
+watch_stem_detent_d    = 1.8;    // base diameter of the tapered stem detent nubs
+watch_stem_detent_top_d = 1.0;   // top diameter of the tapered stem detent nubs
+watch_stem_detent_r    = watch_stem_detent_d / 2;
+watch_stem_detent_top_r = watch_stem_detent_top_d / 2;
+watch_stem_detent_h    = 0.4;    // height of the nubs above the stem top face
+watch_stem_detent_slope = (watch_stem_detent_r - watch_stem_detent_top_r) / watch_stem_detent_h; // flanks (1 = 45 degrees)
+watch_stem_detent_fit  = 0.1;    // radial and top clearance of a nub in its dimple
+watch_stem_detent_depth = watch_stem_detent_h + watch_stem_detent_fit; // depth of the dimples in the carrier underside
 watch_stem_honeycomb = true;    // sealed honeycomb inside the stem (1 centre + 6 hex cells; saves ~0.8 cm3 per stem)
 watch_hc_apothem = 1.0;         // hex cell apothem; keeps the walls between the cells at watch_hc_ring - 2 * watch_hc_apothem
 watch_hc_ring  = 2.9;           // distance of the six ring cells from the stem axis
@@ -813,6 +826,15 @@ module watch_base_head(i) {
     translate(watch_joint_xy(i))
       watch_snap_socket_cut(-watch_plat_t(i), watch_stem_pivot_r, watch_stem_snap_chamber_r,
                             watch_stem_snap_lip, watch_stem_snap_depth);
+    // stem detent dimples (0/90/180 degrees, matching the nubs on the stem top face): lock
+    // the disc's azimuth so it cannot rotate on the stem
+    for (k = [0 : watch_stem_detent_n - 1])
+      translate([watch_joint_xy(i)[0] + watch_stem_detent_ring_r * cos(90 * k),
+                 watch_joint_xy(i)[1] + watch_stem_detent_ring_r * sin(90 * k),
+                 -watch_plat_t(i) - 1])
+        cylinder(r1 = watch_stem_detent_r + watch_stem_detent_fit + watch_stem_detent_slope,
+                 r2 = watch_stem_detent_r + watch_stem_detent_fit - watch_stem_detent_slope * watch_stem_detent_depth,
+                 h = watch_stem_detent_depth + 1, $fn = 24);
   }
 }
 // Rotating adapter tray: pocket and cable slot; central snap socket for the pin and four matching
@@ -887,12 +909,24 @@ module watch_post(i) {
           watch_snap_pin(watch_stem_pin_h, watch_stem_pin_stem_r, watch_stem_pin_barb_r,
                          watch_stem_pin_wall, watch_stem_pin_arc, watch_stem_pin_barb_h,
                          watch_stem_pin_tip_h, watch_stem_pin_fingers);
+      // detent nubs on the stem top face (0/90/180 degrees, asymmetric): they engage the
+      // dimples in the carrier underside and lock the disc's azimuth, so it cannot rotate
+      // on the stem; base sunk 0.2 mm into the top face
+      watch_head_frame(i)
+        for (k = [0 : watch_stem_detent_n - 1])
+          translate([watch_joint_xy(i)[0] + watch_stem_detent_ring_r * cos(90 * k),
+                     watch_joint_xy(i)[1] + watch_stem_detent_ring_r * sin(90 * k),
+                     -watch_plat_t(i) - 0.2])
+            cylinder(r1 = watch_stem_detent_r + watch_stem_detent_slope * 0.2,
+                     r2 = watch_stem_detent_top_r,
+                     h = watch_stem_detent_h + 0.2, $fn = 24);
     }
     if (watch_stem_honeycomb) watch_stem_honeycomb();
   }
 }
-// Assembled watch holder base (stem + carrier disc seated on the peg): used for previews and the
-// joint tests; the print parts are watch_post (stem) and watch_plate_p (carrier disc)
+// Assembled watch holder base (stem + carrier disc snapped on, azimuth locked by the detent
+// nubs): used for previews and the joint tests; the print parts are watch_post (stem) and
+// watch_plate_p (carrier disc)
 module watch_base(i) {
   union() {
     watch_post(i);
@@ -1016,6 +1050,11 @@ assert(watch_stem_pin_barb_r + 1 <= watch_stem_r && watch_stem_off + watch_stem_
         "Stem snap pin too wide for the stem top face, or the socket too close to the carrier edge");
 assert(watch_stem_snap_engage > 0 && watch_stem_snap_lip > 0,
         "Stem snap barrier and lip must be positive");
+assert(watch_stem_detent_ring_r + watch_stem_detent_r <= watch_stem_r,
+        "Stem detent nubs do not fit on the stem top face (decrease watch_stem_detent_ring_r or watch_stem_detent_d)");
+assert(watch_stem_detent_ring_r - (watch_stem_detent_r + watch_stem_detent_fit) >
+       watch_stem_pivot_r + (watch_stem_detent_depth - watch_stem_snap_lip) + 0.1,
+        "Stem detent dimples break into the snap socket cone (increase watch_stem_detent_ring_r)");
 assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable must be between 2.5 and 5 mm");
 assert(watch_snap_depth <= watch_tray_floor - 0.4,
         "watch_tray_floor is too thin above the snap socket (increase watch_deck)");

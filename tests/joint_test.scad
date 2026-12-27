@@ -52,6 +52,7 @@
 //   watch_stem_fit carrier discs lifted 0.05 mm on the stem snap pins: the pins fit the sockets, no clash (empty)
 //   watch_stem_snap carrier discs lifted 0.8 mm: the barbs of the stem snap-pin fingers sit behind the narrow socket lip (expected approx. 0.24 mm^3 for all three holders)
 //   watch_stem_release carrier discs lifted by the pin height watch_stem_pin_h = 1.4 mm: the socket lip clears the stem snap pin, so the disc can be removed intentionally (empty)
+//   watch_stem_turn    carrier discs rotated 45 and 90 degrees around the stem snap-pin axis: the asymmetric detent nubs (0/90/180 degrees) block the rotation (expected solid)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -277,6 +278,19 @@ else if (which == "watch_stem_release") union() {
     intersection() {
       watch_post(i);
       watch_head_frame(i) translate([0, 0, watch_stem_pin_h]) watch_base_head(i);
+    }
+}
+// Rotation lock: carrier discs rotated 45 and 90 degrees around the stem snap-pin axis
+// (lifted 0.05 mm): the three detent nubs (0/90/180 degrees, asymmetric) hit the carrier
+// underside wherever no dimple is, so the disc cannot be rotated on the stem (solid; the
+// pin alone would let it spin, and at 90 degrees a symmetric 4-nub set would still fit)
+else if (which == "watch_stem_turn") union() {
+  for (i = [1 : 3], a = [45, 90])
+    intersection() {
+      watch_post(i);
+      watch_head_frame(i) translate([0, 0, 0.05])
+        translate([watch_joint_xy(i)[0], watch_joint_xy(i)[1], 0]) rotate([0, 0, a])
+        translate([-watch_joint_xy(i)[0], -watch_joint_xy(i)[1], 0]) watch_base_head(i);
     }
 }
 else echo(str("Unknown test: ", which));
