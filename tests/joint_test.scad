@@ -40,9 +40,9 @@
 //                  material in the pocket area of every wall (expected approx. 0.10 cm^3; empty would be an open slot)
 //   watch_fit      charging adapter (Galaxy EP-OR900, Withings puck, Xplora Pogo) lifted 0.05 mm in the rotating trays (empty)
 //   watch_cases    watch cases on the adapters against the rotating trays (empty)
-//   watch_rack     three watch holders (base + rotating tray) in one fin row against the rack plate (display facing forward, slim round Ø10 mm stem on the right, platform floating above the deck; empty)
+//   watch_rack     three watch holders (base + rotating tray) in one fin row against the rack plate (display facing forward, slim round Ø10 mm stem under the platform, platform floating above the deck; empty)
 //   watch_foot     foot ribs of the three watch holder bases in the groove layer of the rack plate (expected approx. 0.6 cm^3)
-//   watch_fins     the three watch holders (foot with 3 ribs, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm carrier/tray platform offset 18 mm, platform floating above the deck, round platform tilted 45 degrees, display facing forward, rotating adapter tray with pocket + cable slot) against all other fins (also the tall one behind a tablet compartment; empty)
+//   watch_fins     the three watch holders (foot with 3 ribs, slim round Ø10 mm stem centred under the Ø50 mm carrier/tray platform, platform floating above the deck, round platform tilted 45 degrees, display facing forward, rotating adapter tray with pocket + cable slot) against all other fins (also the tall one behind a tablet compartment; empty)
 //   watch_side_by_side  three watch holders side by side in columns 0, 2, 4 (depth direction): no overlap (empty)
 //   watch_turn     rotating adapter trays on their carrier pins at the four detent positions 0/90/180/270 degrees (lifted 0.05 mm): no overlap (empty)
 //   watch_detent   detent nubs between the 90-degree positions (trays rotated 45 degrees, not lifted): nubs sit in the tray underside (expected approx. 21 mm^3, about 7 mm^3 per holder)
@@ -171,7 +171,7 @@ else if (which == "holder_pad") intersection() { fin(fin_h, ring = false); fin_r
 // Devices (incl. case, leaning) against the fins incl. cable holder (empty)
 else if (which == "devices") intersection() { devices(rack_top(rack_z()) + fin_flange_t + fin_overlap); rack_fins(rack_z()); }
 // Watch holders: adapter and watch case sit in/on the rotating tray, feet in the plate, three holders side by side
-// v6.6: display facing forward, slim round Ø10 mm stem on the right under the cantilevered Ø50 mm platform (18 mm offset), platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot
+// v6.6: display facing forward, slim round Ø10 mm stem centred under the Ø50 mm platform, platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot
 else if (which == "watch_fit") union() {
   for (i = [1 : 3]) intersection() { watch(i); translate([0, 0, 0.05]) watch_adapter_demo(i); }
 }
