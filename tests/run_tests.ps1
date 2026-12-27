@@ -23,7 +23,10 @@
   watch_detent_h = 0.5 mm the trays clear the nubs (watch_ride, empty); the snap pin of each base
   holds the tray axially: lifted 1.2 mm the barbs intersect the socket lip/cone (watch_snap, about
   2.0 mm^3 for the three holders, about 0.7 mm^3 each), and lifted by watch_pin_h = 2.0 mm the trays
-  clear the pins for intentional removal (watch_release, empty).
+  clear the pins for intentional removal (watch_release, empty). The stem snaps into the carrier
+  disc the same way (watch_stem_fit: pin fits the socket, empty; watch_stem_snap: lifted 0.8 mm the
+  barbs sit behind the socket lip, about 0.24 mm^3; watch_stem_release: lifted by
+  watch_stem_pin_h = 1.4 mm the pin clears for removal, empty).
 
   Every test has a declared expectation (empty or solid); the run fails if any test misses its
   expectation. A 100% coverage means all tests ran and passed.
@@ -44,7 +47,7 @@ param(
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','rack_hex','fins','fin_free','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
-                        'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release'),
+                        'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release','watch_stem_fit','watch_stem_snap','watch_stem_release'),
   # Variant: additional -D assignments (comma separated), e.g. 'n_slots=4,slot_4="tablet",n_usb=4'
   [string]$Variant = '',
   [string]$Tag = ''
@@ -61,9 +64,9 @@ New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 # Declared expectation per test: empty = no overlap, solid = positive engagement volume
 $expectEmpty = @('level1','corners','corners_open','stack','rack','rack_hex','fins','fin_free',
                  'drawer','roller_parts','drawer_pulled','drawer_parts','two_levels',
-                 'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release')
+                 'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release','watch_stem_fit','watch_stem_release')
 $expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop',
-                 'holder_pad','pocket_closed','watch_foot','watch_detent','watch_snap')
+                 'holder_pad','pocket_closed','watch_foot','watch_detent','watch_snap','watch_stem_snap')
 $expectations = @{}
 foreach ($t in $expectEmpty) { $expectations[$t] = 'empty' }
 foreach ($t in $expectSolid) { $expectations[$t] = 'solid' }
@@ -91,7 +94,10 @@ $jobs = foreach ($t in $Tests) {
         if ($m.Success -and -not $isEmpty) {
           $v = [double]::Parse($m.Groups[1].Value.Replace(',', '.'), [System.Globalization.CultureInfo]::InvariantCulture)
           if ($m.Groups[2].Value -eq 'mm^3') { $v = $v / 1000.0 }
-          $ok = $v -gt 0.001
+          # 0.1 mm^3: the small stem snap pin (watch_stem_snap) only overlaps the socket lip by
+          # about 0.24 mm^3 in total; all other solid tests are >= 1.5 mm^3, so this still
+          # distinguishes a genuine engagement from an empty intersection
+          $ok = $v -gt 0.0001
         }
       }
     }
