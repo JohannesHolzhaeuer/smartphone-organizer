@@ -1558,27 +1558,33 @@ module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c); }          
 //  fin_r. Its top edge and end edges get the edge fillet fin_er (full rounding =
 //  half the fin thickness) only when no cable clamp is fitted; with the cable
 //  clamp (default) the top edge where the clamp sits stays sharp across the blade
-//  thickness, and the end edges are sharp as well. The bottom edge remains sharp.
+//  thickness, the end edges are sharp as well, and the front upper corner (under
+//  the clamp) is sharp in the side profile too, so the clamp's saddle has full
+//  contact with the blade top edge. The bottom edge remains sharp.
 // ======================================================================
 // Points of the side profile reduced by re (centreline of the edge rounding),
-// bottom edge remains at y = 0 (support)
-function fin_profile(L, h, rr0, re, n = 8) =
-  let (rr = max(rr0, re), R = rr - re, m = R > 0.01 ? n : 0, q = 90 / max(m, 1), cy = h - rr)
+// bottom edge remains at y = 0 (support). With sharp_front (cable clamp fitted) the front
+// upper corner is a sharp 90-degree corner instead of the rounded arc, so the clamp's
+// saddle has full contact with the blade top edge; only the back upper corner stays rounded.
+function fin_profile(L, h, rr0, re, sharp_front = false, n = 8) =
+  let (rr = max(rr0, re), R = rr - re, m = R > 0.01 ? n : 0, q = 90 / max(m, 1), cy = h - rr,
+       sharp = sharp_front && re <= 0.01)
     concat([[re, 0], [L - re, 0]],
            m > 0 ? [for (k = [0 : m]) [L - rr + R * cos(k * q), cy + R * sin(k * q)]] : [[L - re, cy]],
-           m > 0 ? [for (k = [0 : m]) [rr - R * sin(k * q),     cy + R * cos(k * q)]] : [[re, cy]]);
+           sharp ? [[0, h]] :
+                   m > 0 ? [for (k = [0 : m]) [rr - R * sin(k * q),     cy + R * cos(k * q)]] : [[re, cy]]);
 
 // Fin blade with rounded edges (simple primitives only): core, tubes at the
 // end edges and the top edge, quarter rings at the rounded upper corners.
 // The bottom edge remains sharp and full thickness - the fin stands on the plate with it.
 // An optional 2D child (hex_2d) is cut out of the core before extruding.
 // skin_top: side of the honeycomb skin (see core) - true = z = fin_t (back side in the rack).
-module fin_blade(L, h, t, rr, re, skin_top = true) {
+module fin_blade(L, h, t, rr, re, skin_top = true, sharp_front = false) {
   if (re > 0.01) {
     rr = max(rr, re);                                            // corner centres = corners of the reduced footprint
     R  = rr - re;
     cy = h - rr;
-    core(fin_profile(L, h, rr, re), t, skin_top) {
+    core(fin_profile(L, h, rr, re, sharp_front), t, skin_top) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
     tube_y(re, 0, cy, re, t / 2);                                   // end edges
@@ -1587,7 +1593,7 @@ module fin_blade(L, h, t, rr, re, skin_top = true) {
     if (R > 0.01) { torus_seg(R, re, rr, cy, t / 2, 90); torus_seg(R, re, L - rr, cy, t / 2, 0); }
     else { translate([rr, cy, t / 2]) sphere(d = t, $fn = 12); translate([L - rr, cy, t / 2]) sphere(d = t, $fn = 12); }
   } else
-    core(fin_profile(L, h, rr, 0), t, skin_top) {
+    core(fin_profile(L, h, rr, 0, sharp_front), t, skin_top) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
 }
@@ -1626,7 +1632,9 @@ module fin_ring_body(h, shift = 0) { translate([fin_holder_xc0(), fin_holder_yc(
 module fin(h, ring = true, shift = 0) {
   ro  = fin_holder_ro();
   // Edge fillet of the blade across its thickness. With the cable clamp fitted the top edge
-  // under the clamp (and the end edges) stay sharp; the fin_r corners in the blade plane remain.
+  // under the clamp (and the end edges) stay sharp, and the front upper corner in the blade
+  // plane is sharp too, so the clamp's saddle has full contact with the blade top edge;
+  // only the back upper corner keeps the fin_r rounding.
   re  = round_edges && !with_holder ? min(fin_er, fin_t / 2) : 0;
   xc0 = fin_holder_xc0();
   yc  = fin_holder_yc(h);
@@ -1634,7 +1642,7 @@ module fin(h, ring = true, shift = 0) {
   difference() {
     union() {
       // honeycomb cells in the blade (2D in the core), area fin_foot..h - fin_cap above the blade bottom edge
-      translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re) {
+      translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re, sharp_front = with_holder) {
         if (hex_cut && h - fin_foot - fin_cap > hex_c + 2 * hex_t)
           hex_2d(hex_border, fin_len - hex_border, fin_foot, h - fin_cap);
       }
