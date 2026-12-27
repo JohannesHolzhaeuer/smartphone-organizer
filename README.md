@@ -2,9 +2,9 @@
 
 Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **210 × 145 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
 
-Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row: round Ø 50 mm platform tilted 45° upward, slim Ø 10 mm stem, adapter pocket with cable slot, and a rotating adapter tray that snaps onto a central snap pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. Intentional removal: lift the tray by about 2 mm.
+Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row: round Ø 50 mm platform tilted 45° upward, slim Ø 10 mm stem with a sealed honeycomb interior, adapter pocket with cable slot, and a rotating adapter tray that snaps onto a central snap pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. Intentional removal: lift the tray by about 2 mm.
 
-**Standard volume:** 834.6 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 895.8 cm³ (32 parts, 23 different printed parts; watch holders 61.2 cm³).
+**Standard volume:** 834.6 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 892.9 cm³ (32 parts, 23 different printed parts; watch holders 58.3 cm³).
 
 ## Print Plan (11 Plates)
 
