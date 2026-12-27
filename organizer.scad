@@ -138,7 +138,7 @@
    Withings ScanWatch (round charging puck) and Xplora Kidzi (magnetic pogo
    charging cable). Each holder consists of three printed parts, all printable
    without supports: a stem with the groove foot, the slim round Ø10 mm honeycomb
-   stem and a locating peg, a flat carrier disc (peg recess, snap pin, detent nubs),
+   stem and a snap pin, a flat carrier disc (snap socket, snap pin, detent nubs),
    and a round adapter tray that snaps onto and rotates on the carrier around the
    platform normal (central snap pin with four flexible spring fingers + matching socket with lip
    and chamber, so the tray is held axially and cannot simply fall off). Four small
@@ -176,7 +176,7 @@
 
 /* [Output] */
 // Part to print. "Assembly" shows everything (preview only); to print, choose a part and download it as STL.
-part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with locating peg), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, 45-degree peg recess, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with locating peg), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, 45-degree peg recess, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with locating peg), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, 45-degree peg recess, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
+part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with snap pin), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, snap socket, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with snap pin), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, snap socket, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with snap pin), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, snap socket, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
 // Show devices in assembly
 show_devices = true;
 
@@ -234,7 +234,10 @@ holder_d = 4.4; // [3:0.2:8]
 
 /* [Watch holders] */
 // Height of the watch platform above the rack plate in mm (fins are 40 or 80 mm high; the platform must reach above the 40-mm fins of neighbouring rows)
-watch_h = 70; // [70:5:90]
+// Platform height above the deck top: high enough that the tilted Ø50 mm platform rim
+// clears the cable-holder rings of neighbouring fins (the rim dips 25*sin(45°) below the
+// platform centre; at 70 mm it grazed the ring of the fin next to a watch row)
+watch_h = 75; // [70:5:90]
 // Clearance in the charging-adapter pocket in mm (0.4 = 0.2 per side)
 watch_fit = 0.4; // [0.2:0.1:1]
 // Width of the cable in the open cable slot of the watch platform in mm
@@ -581,12 +584,12 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // Shape of the holders: each holder is three printed parts, all printable without supports:
 // a stem (upright on the foot: three ribs 2 x 2.9 mm, 12 mm long in x, in the grooves, above
 // them a foot plate 10 x 12 x 1.2 mm on the deck; a slim round Ø10 mm stem with a sealed
-// 7-cell honeycomb interior, 45-degree top face with a Ø 4.4 locating peg), a flat carrier disc Ø50 mm
-// (printed face down: snap pin, four detent nubs up, 45-degree peg recess in the underside -
-// the peg is pushed in and seats the disc tilted 45 degrees, platform centre offset toward
+// 7-cell honeycomb interior, 45-degree top face with a snap pin), a flat carrier disc Ø50 mm
+// (printed face down: snap pin, four detent nubs up, snap socket in the underside -
+// the pin snaps into the socket and seats the disc tilted 45 degrees, platform centre offset toward
 // the front by watch_stem_off = 12 mm), and the rotating adapter tray (printed flat).
-// The carrier floats almost freely above the deck: it is a 1.5 mm disc in a 45-degree plane,
-// held only by the stem peg in the recess.
+// The carrier floats almost freely above the deck: it is a 2.0 mm disc in a 45-degree plane,
+// held only by the stem snap pin in the socket.
 watch_plat_d  = 50;             // diameter of the round watch platform (Ø 35 Withings puck + 7.5 mm rim)
 watch_plat_r  = watch_plat_d / 2;
 watch_col_w   = 10;             // diameter of the round stem (print orientation x/y): slim so that the platform appears to float freely
@@ -600,24 +603,35 @@ watch_tilt    = 45;             // tilt of the platform (degrees; display faces 
 // "reversed faces" check, cf. bambulab/BambuStudio#13526) cannot graze a wall edge exactly
 watch_head_az = 5;
 // The stem and the carrier disc are two separate, plug-together parts (both print without
-// supports). The stem top is cut flat in a plane parallel to the carrier underside (0.4 mm
-// below it, the same 45-degree face as the fused design) and carries a Ø 4.4 locating peg
-// perpendicular to that face; the carrier has a matching blind recess in its underside
-// (0.1 mm radial interference). A light press seats the peg in the recess and holds the
-// carrier at the 45-degree tilt (the tray and its load are carried by the snap pin, not the peg).
-watch_peg_gap   = 0.4;          // gap between the stem top and the carrier underside (perpendicular to the carrier face)
-watch_peg_r     = 2.2;          // locating peg radius (Ø 4.4)
-watch_peg_h     = 0.7;          // peg length into the carrier recess
-watch_recess_r  = 2.1;          // recess radius in the carrier underside (0.1 mm radial interference with the peg)
-watch_recess_d  = 0.75;         // recess depth in the 1.5 mm carrier (leaves 0.75 mm to the tray interface)
+// supports), joined like the carrier and the tray: a snap pin on the stem top (four flexible
+// fingers with barbs, perpendicular to the 45-degree top face) snaps through a narrow lip
+// into a socket in the carrier underside. The stem top is cut flat in the plane of the
+// carrier underside (the same 45-degree face as the fused design), so the pin seats the
+// disc at the 45-degree tilt; the barbs hold it axially and it is removed by lifting it
+// about watch_stem_pin_h = 1.4 mm. The pin axis is the stem axis (watch_joint_xy).
+watch_stem_pin_h       = 1.4;    // height of the stem snap pin above the stem top face
+watch_stem_pivot_d     = 5.2;    // diameter of the socket opening in the carrier underside
+watch_stem_pivot_r     = watch_stem_pivot_d / 2;
+watch_stem_fit         = 0.15;   // radial clearance of pin/socket and barbs/chamber, and axial ceiling clearance of the pin
+watch_stem_snap_engage = 0.15;   // radial undercut of the snap barbs behind the narrow socket lip
+watch_stem_pin_stem_r  = watch_stem_pivot_r - watch_stem_fit;       // outer radius of the four flexible pin fingers (Ø 4.9 mm)
+watch_stem_pin_barb_r  = watch_stem_pivot_r + watch_stem_snap_engage; // outer radius of the snap barbs (Ø 5.5 mm)
+watch_stem_snap_chamber_r = watch_stem_pin_barb_r + watch_stem_fit;   // socket chamber radius (Ø 5.8 mm)
+watch_stem_snap_lip    = 0.3;    // height of the narrow socket opening lip before the 45-degree widening
+watch_stem_snap_depth  = watch_stem_pin_h + watch_stem_fit;           // depth of the carrier socket (leaves 0.45 mm ceiling in the 2.0 mm disc)
+watch_stem_pin_fingers = 4;      // number of flexible fingers on the stem snap pin
+watch_stem_pin_wall    = 0.4;    // radial wall thickness of the stem pin fingers
+watch_stem_pin_arc     = 30;     // angular width of each stem pin finger (degrees)
+watch_stem_pin_barb_h  = 0.25;   // height of the barb flange at the top of each stem pin finger
+watch_stem_pin_tip_h   = watch_stem_pin_barb_r - watch_stem_pin_stem_r; // height of the 45-degree top chamfer (0.3 mm) that guides the barbs into the socket
 watch_stem_honeycomb = true;    // sealed honeycomb inside the stem (1 centre + 6 hex cells; saves ~0.8 cm3 per stem)
 watch_hc_apothem = 1.0;         // hex cell apothem; keeps the walls between the cells at watch_hc_ring - 2 * watch_hc_apothem
 watch_hc_ring  = 2.9;           // distance of the six ring cells from the stem axis
 watch_hc_z0    = 12;            // cells start this high (solid below: foot junction)
-watch_hc_z1    = 48;            // cells end this high (solid above the 45-degree top face; the +x cell is the tightest)
+watch_hc_z1    = 45;            // cells end this high (solid above the 45-degree top face; the +x cell is the tightest)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
-watch_deck    = 4.2;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
-watch_turn_base = 1.5;          // thickness of the fixed carrier disc fused to the stem (lower part of the platform)
+watch_deck    = 4.7;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
+watch_turn_base = 2.0;          // thickness of the fixed carrier disc (lower part of the platform; the stem snap socket needs the depth)
 watch_tray_floor = watch_deck - watch_turn_base;   // material under the adapter pocket in the rotating tray (2.7 mm)
 watch_pivot_d = 6.0;            // diameter of the snap socket opening in the tray underside
 watch_pivot_r = watch_pivot_d / 2;
@@ -655,14 +669,15 @@ watch_slots   = [0, 2, 4];      // columns of the fin row (depth direction y): 1
 // Standard charging adapter: [shape (0 = round, 1 = rounded rectangle), width x, depth y, height, corner radius]
 // 1 = Galaxy Watch 7 BT: Samsung EP-OR900, round puck Ø 29.3 x 6.8 mm (watch Ø 44.4 x 9.7 or Ø 40.4 x 9.7 mm)
 // 2 = Withings ScanWatch: round charging puck Ø 35 x 9.5 mm (watch Ø 42 x 13.7 or Ø 38.4 x 13.2 mm)
-// 3 = Xplora Kidzi: magnetic pogo connector, approx. 10 x 20 x 4.5 mm, cable +y; watch bands are
-//     perpendicular to the cable direction (watch 48 x 41 x 14 mm, bands along tray x).
-//     The connector dimensions are not public; the pocket is generous (10.4 x 20.4 mm) and
-//     the cable is clamped in the slot. Larger connectors: adjust the values in watch_adapter.
+// 3 = Xplora Kidzi: magnetic pogo charging head, approx. 11 x 27 x 11 mm (flat, cable exits
+//     from the long +y end); watch bands are perpendicular to the cable direction
+//     (watch 48 x 41 x 14 mm, bands along tray x). The pocket is 11.4 x 27.4 mm and
+//     10.6 mm deep, so the head stands watch_proud above the platform; the cable is
+//     clamped in the slot. Larger connectors: adjust the values in watch_adapter.
 function watch_adapter(i) =
   i == 1 ? [0, 29.3, 29.3, 6.8, 14.65] :
   i == 2 ? [0, 35.0, 35.0, 9.5, 17.5] :
-  i == 3 ? [1, 10.0, 20.0, 4.5, 3.5] :
+  i == 3 ? [1, 11.0, 27.0, 11.0, 4.5] :
            [0, 0, 0, 0, 0];
 function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
 function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
@@ -691,6 +706,13 @@ function watch_tray_angle(i) = i == 1 ? 0 : -90;
 // Angle of detent nub k (degrees, head/tray coordinates); the four nubs are 90 degrees apart,
 // so a 90-degree tray rotation maps the dimple set onto the nub set.
 function watch_detent_angle(k) = watch_detent_ang0 + k * 360 / watch_detent_n;
+// Joint axis of the stem snap pin / carrier socket in head coordinates: the point where the
+// stem axis (global x = 0, y = 0) pierces the carrier underside plane (head z = -watch_plat_t(i)).
+// Both the pin (watch_post) and the socket (watch_base_head) are placed at this point, so
+// they are coaxial by construction.
+function watch_joint_xy(i) =
+  [watch_stem_off * cos(watch_head_az),
+   -watch_plat_t(i) - sqrt(2) * watch_stem_off * sin(watch_head_az)];
 
 // 2D outline of an adapter/pocket (centre at origin): round or rounded rectangle
 module watch_shape_2d(w, d, r, round_shape) {
@@ -730,49 +752,46 @@ function watch_profile(R, z0, z1, er, n = 6) =
   concat([[0, z0], [R, z0]],
          m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
          [[0, z1]]);
-// One flexible snap-pin finger (head coordinates, carrier face z = 0): an annular-sector cantilever
-// with a barb flange near its top and a 45-degree insertion chamfer; four of them snap into the tray
-// socket and hold the tray axially, while still allowing the 0.5 mm lift needed to ride over the detent nubs.
-module watch_snap_pin_finger() {
+// One flexible snap-pin finger (local coordinates, base plane z = 0, axis +z): an annular-sector
+// cantilever with a barb flange near its top and a 45-degree insertion chamfer. Used for the
+// carrier pin (four of them snap into the tray socket and hold the tray axially, while still
+// allowing the 0.5 mm lift needed to ride over the detent nubs) and for the stem pin (four of
+// them snap into the carrier socket and hold the disc axially).
+module watch_snap_pin_finger(p_h, r_stem, r_barb, wall, arc, barb_h, tip_h) {
   anch = 0.4;
-  r_in = watch_pin_stem_r - watch_pin_wall;
-  z_tip  = watch_pin_h - watch_pin_tip_h;
-  z_barb = z_tip - watch_pin_barb_h;
+  r_in = r_stem - wall;
+  z_tip  = p_h - tip_h;
+  z_barb = z_tip - barb_h;
   intersection() {
-    rotate_extrude($fn = 64)
-      polygon([[0, -anch], [watch_pin_stem_r, -anch], [watch_pin_stem_r, z_barb],
-               [watch_pin_barb_r, z_barb], [watch_pin_barb_r, z_tip],
-               [watch_pin_stem_r, watch_pin_h], [0, watch_pin_h]]);
-    rotate([0, 0, -watch_pin_arc / 2])
-      rotate_extrude(angle = watch_pin_arc, $fn = 64)
-        polygon([[r_in, -anch], [watch_pin_barb_r + 0.5, -anch],
-                 [watch_pin_barb_r + 0.5, watch_pin_h], [r_in, watch_pin_h]]);
+    rotate_extrude($fn = 63)
+      polygon([[0, -anch], [r_stem, -anch], [r_stem, z_barb],
+               [r_barb, z_barb], [r_barb, z_tip],
+               [r_stem, p_h], [0, p_h]]);
+    rotate([0, 0, -arc / 2])
+      rotate_extrude(angle = arc, $fn = 63)
+        polygon([[r_in, -anch], [r_barb + 0.5, -anch],
+                 [r_barb + 0.5, p_h], [r_in, p_h]]);
   }
 }
-module watch_snap_pin() {
-  for (k = [0 : watch_pin_fingers - 1])
-    rotate([0, 0, 360 * k / watch_pin_fingers]) watch_snap_pin_finger();
+module watch_snap_pin(p_h, r_stem, r_barb, wall, arc, barb_h, tip_h, n) {
+  for (k = [0 : n - 1])
+    rotate([0, 0, 360 * k / n]) watch_snap_pin_finger(p_h, r_stem, r_barb, wall, arc, barb_h, tip_h);
 }
-// Tray socket cut (head coordinates, underside at z = -tt): narrow opening lip, 45-degree widening
-// to the chamber, chamber up to watch_snap_depth. The barbs of the flexible pin fingers snap through
-// the narrow lip into the chamber and hold the tray axially: when the tray is pulled off, the barbs
-// cam inward again after about 0.65 mm and pass the lip after about 1.6 mm. The 0.5 mm detent lift
-// stays clear of the barbs.
-module watch_snap_socket_cut(tt) {
-  r0 = watch_pivot_r;
-  r1 = watch_snap_chamber_r;
-  lip = watch_snap_lip;
-  cone = r1 - r0;
-  d = watch_snap_depth;
-  rotate_extrude($fn = 64)
-    polygon([[0, -tt - 1], [r0, -tt - 1], [r0, -tt + lip],
-             [r1, -tt + lip + cone], [r1, -tt + d], [0, -tt + d]]);
+// Snap socket cut (local coordinates, underside plane at z = z_under): narrow opening lip,
+// 45-degree widening to the chamber, chamber up to depth d above the underside. The barbs of
+// the flexible pin fingers snap through the narrow lip into the chamber and hold the mating
+// part axially; lifting the part by about p_h lets the barbs cam back in and pass the lip.
+module watch_snap_socket_cut(z_under, r_open, r_chamber, lip, d) {
+  cone = r_chamber - r_open;
+  rotate_extrude($fn = 63)
+    polygon([[0, z_under - 1], [r_open, z_under - 1], [r_open, z_under + lip],
+             [r_chamber, z_under + lip + cone], [r_chamber, z_under + d], [0, z_under + d]]);
 }
 // Fixed carrier disc (separate print part) with the central snap pin, the four detent nubs
 // (the tray snaps onto the pin, turns on it, and clicks into the nubs every 90 degrees) and the
-// locating recess in the underside: a blind hole at the stem axis (watch_stem_off from the disc
-// centre), perpendicular to the underside, for the stem peg (0.1 mm radial interference).
-// Print orientation: underside on the bed (recess is a vertical hole, pin and nubs up) -
+// stem snap socket in the underside: at the stem axis (watch_joint_xy), perpendicular to the
+// underside, for the stem pin (the barbs snap through the narrow lip into the chamber).
+// Print orientation: underside on the bed (socket is a vertical hole, pin and nubs up) -
 // no overhangs.
 module watch_base_head(i) {
   tt = watch_tray_t(i);
@@ -780,17 +799,20 @@ module watch_base_head(i) {
     union() {
       rotate_extrude($fn = 64) polygon([[0, -watch_plat_t(i)], [watch_plat_r, -watch_plat_t(i)],
                                        [watch_plat_r, -tt], [0, -tt]]);
-      translate([0, 0, -tt]) watch_snap_pin();
+      translate([0, 0, -tt])
+        watch_snap_pin(watch_pin_h, watch_pin_stem_r, watch_pin_barb_r, watch_pin_wall,
+                       watch_pin_arc, watch_pin_barb_h, watch_pin_tip_h, watch_pin_fingers);
       for (k = [0 : watch_detent_n - 1])
         rotate([0, 0, watch_detent_angle(k)])
           translate([watch_detent_ring_r, 0, -tt - 0.2])
             cylinder(r1 = watch_detent_r + watch_detent_slope * 0.2, r2 = watch_detent_top_r,
                      h = watch_detent_h + 0.2, $fn = 24);
     }
-    // locating recess: blind hole perpendicular to the underside (the carrier normal) at the stem
-    // axis; extended below the underside so the mouth cut is not coplanar with the underside face
-    translate([watch_stem_off, -watch_plat_t(i), -watch_plat_t(i) - 0.3])
-      cylinder(r = watch_recess_r, h = watch_recess_d + 0.3, $fn = 32);
+    // stem snap socket: at the stem axis (watch_joint_xy), perpendicular to the underside;
+    // extended below the underside so the mouth cut is not coplanar with the underside face
+    translate(watch_joint_xy(i))
+      watch_snap_socket_cut(-watch_plat_t(i), watch_stem_pivot_r, watch_stem_snap_chamber_r,
+                            watch_stem_snap_lip, watch_stem_snap_depth);
   }
 }
 // Rotating adapter tray: pocket and cable slot; central snap socket for the pin and four matching
@@ -803,7 +825,7 @@ module watch_tray_head(i) {
     rotate_extrude($fn = 63) polygon(watch_profile(watch_plat_r, -tt, 0, er));
     watch_pocket_cut(i);
     watch_chan_cut(i);
-    watch_snap_socket_cut(tt);
+    watch_snap_socket_cut(-tt, watch_pivot_r, watch_snap_chamber_r, watch_snap_lip, watch_snap_depth);
     for (k = [0 : watch_detent_n - 1])
       rotate([0, 0, watch_detent_angle(k)])
         translate([watch_detent_ring_r, 0, -tt - 1])
@@ -812,14 +834,14 @@ module watch_tray_head(i) {
                    h = watch_detent_depth + 1, $fn = 24);
   }
 }
-// Foot (ribs + foot plate), 45-degree flare and stem. The stem top is cut in a plane parallel to
-// the carrier underside (watch_peg_gap below it) and carries a Ø 4.4 locating peg perpendicular
-// to that face. The stem is a separate part from the carrier disc: it prints upright (vertical
-// cylinder + 45-degree top face and peg, the same overhang class as the fused design) and the
-// peg is pushed into the matching carrier recess (0.1 mm radial interference).
+// Foot (ribs + foot plate), 45-degree flare and stem. The stem top is cut in the plane of the
+// carrier underside and carries a snap pin perpendicular to that face (four flexible fingers
+// with barbs). The stem is a separate part from the carrier disc: it prints upright (vertical
+// cylinder + 45-degree top face and pin, the same overhang class as the fused design) and the
+// pin snaps into the matching carrier socket, holding the disc at the 45-degree tilt.
 // Honeycomb cells inside the stem (sealed voids): one hex cell on the axis plus a ring of six,
 // vertical, from watch_hc_z0 to watch_hc_z1. The stem stays solid below (foot junction) and
-// above (peg at the top), so the joints are unaffected; the slicer simply leaves the voids
+// above (snap pin at the top), so the joints are unaffected; the slicer simply leaves the voids
 // empty (saves ~0.8 cm3 material per stem).
 module watch_stem_hc_cell() {
   R = watch_hc_apothem / cos(30);   // circumscribed radius of the hexagon
@@ -848,21 +870,23 @@ module watch_post(i) {
           translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
           translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
         }
-      // slim round Ø10 stem, top cut in a plane parallel to the carrier underside (watch_peg_gap below it)
+      // slim round Ø10 stem, top cut in the plane of the carrier underside
       difference() {
         // $fn not divisible by 4: no tessellation vertex lands on the y=0 plane, so ray-based
         // slicer diagnostics (Bambu Studio reversed-faces check) cannot graze a wall edge exactly
         translate([0, 0, max(fin_base_h, zfl - 0.02)])
           cylinder(r = watch_stem_r, h = zhi - max(fin_base_h, zfl - 0.02) + 0.04, $fn = 63);
-        watch_head_frame(i) translate([-400, -400, -(watch_plat_t(i) + watch_peg_gap)])
+        watch_head_frame(i) translate([-400, -400, -watch_plat_t(i)])
           cube([800, 800, 800]);
       }
-      // locating peg: perpendicular to the stem top face (the carrier normal), watch_peg_gap in the
-      // gap + watch_peg_h in the carrier recess (a 45-degree feature in print orientation, like the
-      // carrier rim of the fused design); the base is sunk 0.05 mm into the stem (no coplanar faces)
+      // snap pin: perpendicular to the stem top face (the carrier normal), on the stem axis
+      // (watch_joint_xy), base plane at the top face (the finger anchor extends into the stem);
+      // a 45-degree feature in print orientation, like the carrier rim of the fused design
       watch_head_frame(i)
-        translate([watch_stem_off, -(watch_plat_t(i) + watch_peg_gap + 0.05), -(watch_plat_t(i) + watch_peg_gap + 0.05)])
-          cylinder(r = watch_peg_r, h = watch_peg_gap + watch_peg_h + 0.05, $fn = 48);
+        translate(concat(watch_joint_xy(i), [-watch_plat_t(i)]))
+          watch_snap_pin(watch_stem_pin_h, watch_stem_pin_stem_r, watch_stem_pin_barb_r,
+                         watch_stem_pin_wall, watch_stem_pin_arc, watch_stem_pin_barb_h,
+                         watch_stem_pin_tip_h, watch_stem_pin_fingers);
     }
     if (watch_stem_honeycomb) watch_stem_honeycomb();
   }
@@ -883,7 +907,7 @@ module watch_tray(i, rot = 0) {
 module watch_tray_p(i) {
   translate([0, 0, watch_tray_t(i)]) watch_tray_head(i);
 }
-// Carrier disc in print orientation: underside on the print bed (recess mouth opening toward the
+// Carrier disc in print orientation: underside on the print bed (socket mouth opening toward the
 // bed, snap pin and detent nubs up) - no overhangs, no supports
 module watch_plate_p(i) {
   translate([0, 0, watch_plat_t(i)]) watch_base_head(i);
@@ -976,8 +1000,8 @@ assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_plat_d + 2,
        "Three watch holders side by side need more space between the fin columns (increase base_d)");
 assert(watch_h >= 70 && watch_h <= 90,
        "watch_h must be between 70 and 90 mm (the watch platform must reach above the 40-mm fins of neighbouring rows)");
-assert(watch_recess_d + 0.5 <= watch_turn_base,
-        "Peg recess too deep for the carrier disc (the recess floor must stay below the tray interface, decrease watch_recess_d)");
+assert(watch_stem_snap_depth + 0.4 <= watch_turn_base,
+        "Stem snap socket too deep for the carrier disc (the socket ceiling must stay below the tray interface, decrease watch_stem_snap_depth)");
 assert(abs(watch_stem_off) + watch_col_w / 2 <= watch_plat_r,
        "The stem must sit under the watch platform (decrease the absolute value of watch_stem_off)");
 assert(watch_hc_ring + watch_hc_apothem / cos(30) + 0.8 <= watch_stem_r,
@@ -985,13 +1009,13 @@ assert(watch_hc_ring + watch_hc_apothem / cos(30) + 0.8 <= watch_stem_r,
 assert(watch_hc_ring - 2 * watch_hc_apothem >= 0.8,
        "Honeycomb wall between the cells too thin (increase the gap between watch_hc_ring and watch_hc_apothem)");
 assert(watch_hc_z0 >= fin_foot_h + fin_flange_t + 2 &&
-       watch_hc_z1 + 1 <= watch_top_z() - (watch_plat_t(1) + watch_peg_gap) * sqrt(2)
+       watch_hc_z1 + 1 <= watch_top_z() - watch_plat_t(1) * sqrt(2)
                           - (watch_hc_ring + watch_hc_apothem / cos(30)),
-        "Honeycomb cell zone must stay inside the stem (foot junction and peg need solid stem; the 45-degree top face slopes down toward +x, so the outer cell is the tightest)");
-assert(watch_peg_r + 1.5 <= watch_stem_r && watch_stem_off + watch_recess_r <= watch_plat_r - 1,
-        "Peg/recess too wide for the stem, or too close to the carrier edge");
-assert(watch_peg_r > watch_recess_r,
-        "Peg must press against the recess (increase watch_peg_r or decrease watch_recess_r)");
+        "Honeycomb cell zone must stay inside the stem (foot junction and snap pin need solid stem; the 45-degree top face slopes down toward +x, so the outer cell is the tightest)");
+assert(watch_stem_pin_barb_r + 1 <= watch_stem_r && watch_stem_off + watch_stem_snap_chamber_r <= watch_plat_r - 1,
+        "Stem snap pin too wide for the stem top face, or the socket too close to the carrier edge");
+assert(watch_stem_snap_engage > 0 && watch_stem_snap_lip > 0,
+        "Stem snap barrier and lip must be positive");
 assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable must be between 2.5 and 5 mm");
 assert(watch_snap_depth <= watch_tray_floor - 0.4,
         "watch_tray_floor is too thin above the snap socket (increase watch_deck)");
@@ -2019,7 +2043,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
          ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a locating peg), a flat carrier disc Ø", watch_plat_d, " mm (peg recess, snap pin, 4 detent nubs) that plugs onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
+echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a snap pin), a flat carrier disc Ø", watch_plat_d, " mm (snap socket, snap pin, 4 detent nubs) that snaps onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));

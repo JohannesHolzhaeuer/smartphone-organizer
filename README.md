@@ -2,9 +2,9 @@
 
 Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **210 × 145 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
 
-Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a locating peg), a flat Ø 50 mm carrier disc (printed face down; its recess receives the peg and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm.
+Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
 
-**Standard volume:** 834.9 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 907.2 cm³ (35 parts, 26 different printed parts; watch holders 72.3 cm³).
+**Standard volume:** 834.9 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 917.5 cm³ (35 parts, 26 different printed parts; watch holders 82.6 cm³).
 
 ## Print Plan (11 Plates)
 
@@ -26,7 +26,7 @@ Each plate is a separate Bambu Studio file in `plates/`. Printer settings (P1S 0
 
 Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 
-**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports**. Use a brim (approx. 5 mm) for the three upright watch stems. All other parts print flat without brim – the carrier discs print face down (recess mouth toward the bed) and the trays lie flat with the pocket opening up. Remove dust from pockets, sockets, and joints before assembly.
+**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports**. Use a brim (approx. 5 mm) for the three upright watch stems. All other parts print flat without brim – the carrier discs print face down (socket mouth toward the bed) and the trays lie flat with the pocket opening up. Remove dust from pockets, sockets, and joints before assembly.
 
 ## Assembly and Use
 
@@ -34,7 +34,7 @@ Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 2. **Drawer:** plug `drawer_front`, `drawer_bottom`, `drawer_side`, `drawer_side_r`, and `drawer_back` together; insert `roller` ×4 into the forks. The drawer runs on rails and is limited to 45 mm travel (`with_stop = true`).
 3. **Rack:** plug the fins (`fin`, `fin_rear`) and optional watch holder bases into the 15 continuous grooves (5 columns × 3 ribs); spacing along the grooves is freely selectable. The rack plate has 188 open honeycomb cells between the groove columns.
 4. **Cables:** USB-C slots are in `psu_wall_front`; the C7 mains hole is on the right in `psu_wall_back`. Route cables through the fin cable holders (`with_holder = true`) to the devices.
-5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Push each carrier disc onto its stem: the recess slides over the peg and the disc seats at 45° (the platform floats on the peg, the tray and its load rest on the snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot into the clamped neck, then press the tray onto the carrier snap pin until the barbs click into the socket. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; the carrier disc comes off the stem with a firm tug.
+5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Press each carrier disc onto its stem until the snap pin clicks into the socket; the disc seats at 45° (the platform floats on the snap pin, the tray and its load rest on the carrier snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot into the clamped neck, then press the tray onto the carrier snap pin until the barbs click into the socket. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; lift the carrier disc by about 1.4 mm to release it from the stem pin.
 
 ## Parameters (short)
 

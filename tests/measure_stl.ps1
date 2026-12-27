@@ -25,7 +25,10 @@ foreach ($line in [System.IO.File]::ReadLines($Path)) {
   }
 }
 if ($n -eq 0) { "EMPTY (no volume): $Path"; exit 0 }
-# Only planar contact (e.g. fin underside on the plate): no volume, therefore no collision
-if ([math]::Abs($vol) -lt 1) { "EMPTY (ok, contact only, {0:N2} mm^3): {1}" -f $vol, [System.IO.Path]::GetFileName($Path); exit 0 }
+# Only planar contact (e.g. fin underside on the plate): no volume, therefore no collision.
+# Threshold 0.1 mm^3: tessellation noise of a planar contact is < 0.01 mm^3, while the
+# smallest genuine engagement (stem snap pin barbs behind the socket lip, watch_stem_snap)
+# is about 0.24 mm^3
+if ([math]::Abs($vol) -lt 0.1) { "EMPTY (ok, contact only, {0:N2} mm^3): {1}" -f $vol, [System.IO.Path]::GetFileName($Path); exit 0 }
 if ($vol -lt 100) { "{0}: {1:N1} mm^3, X {2:N1}..{3:N1}  Y {4:N1}..{5:N1}  Z {6:N1}..{7:N1}" -f [System.IO.Path]::GetFileName($Path), $vol, $lo[0], $hi[0], $lo[1], $hi[1], $lo[2], $hi[2] }
 else { "{0}: {1:N1} cm^3, X {2:N1}..{3:N1}  Y {4:N1}..{5:N1}  Z {6:N1}..{7:N1}" -f [System.IO.Path]::GetFileName($Path), ($vol / 1000), $lo[0], $hi[0], $lo[1], $hi[1], $lo[2], $hi[2] }

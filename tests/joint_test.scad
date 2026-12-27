@@ -49,6 +49,9 @@
 //   watch_ride     detent nubs between the 90-degree positions (trays rotated 45 degrees, lifted by watch_detent_h = 0.5 mm): nubs are clear of the tray underside (empty; tray slides over the nub tops)
 //   watch_snap     snap retention: trays lifted 1.2 mm (above the 0.5 mm detent lift, below the 2.0 mm release lift): the barbs of the four flexible snap-pin fingers sit behind the narrow socket lip in the tray and hold the tray axially (expected approx. 2.0 mm^3, about 0.7 mm^3 per holder)
 //   watch_release  trays lifted by the pin height watch_pin_h = 2.0 mm: the socket lip clears the snap pin, so the tray can be removed intentionally (empty)
+//   watch_stem_fit carrier discs lifted 0.05 mm on the stem snap pins: the pins fit the sockets, no clash (empty)
+//   watch_stem_snap carrier discs lifted 0.8 mm: the barbs of the stem snap-pin fingers sit behind the narrow socket lip (expected approx. 0.24 mm^3 for all three holders)
+//   watch_stem_release carrier discs lifted by the pin height watch_stem_pin_h = 1.4 mm: the socket lip clears the stem snap pin, so the disc can be removed intentionally (empty)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -245,6 +248,35 @@ else if (which == "watch_release") union() {
     intersection() {
       watch_base(i);
       watch_head_frame(i) translate([0, 0, watch_pin_h]) watch_tray_head(i);
+    }
+}
+// Stem snap joint (stem pin in the carrier socket, like the tray joint but without detents;
+// the pin axis is the stem axis, watch_joint_xy, so pin and socket are coaxial):
+//   watch_stem_fit     carrier disc lifted 0.05 mm: the pin fits the socket, no clash (empty)
+//   watch_stem_snap    disc lifted 0.8 mm (barb fully behind the narrow socket lip): the barbs
+//                      of the four flexible stem pin fingers hold the disc axially (solid, about
+//                      0.6 mm^3 for all three holders, about 0.2 mm^3 each)
+//   watch_stem_release disc lifted by the pin height watch_stem_pin_h = 1.4 mm: the socket lip
+//                      clears the stem pin, so the disc can be removed intentionally (empty)
+else if (which == "watch_stem_fit") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_post(i);
+      watch_head_frame(i) translate([0, 0, 0.05]) watch_base_head(i);
+    }
+}
+else if (which == "watch_stem_snap") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_post(i);
+      watch_head_frame(i) translate([0, 0, 0.8]) watch_base_head(i);
+    }
+}
+else if (which == "watch_stem_release") union() {
+  for (i = [1 : 3])
+    intersection() {
+      watch_post(i);
+      watch_head_frame(i) translate([0, 0, watch_stem_pin_h]) watch_base_head(i);
     }
 }
 else echo(str("Unknown test: ", which));
