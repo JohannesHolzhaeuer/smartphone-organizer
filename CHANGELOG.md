@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.7](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.6...v6.6.7) (2026-12-27)
+
+
+### Bug Fixes
+
+* snap the watch carrier disc onto the stem and size the Kidzi pocket for the 11x27x11 mm charging head ([#26](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/26)) ([d82af2a](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/d82af2ae4863d055d4cc238410142b5d1845a454))
+
 ## [6.6.6](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.5...v6.6.6) (2026-12-27)
 
 
