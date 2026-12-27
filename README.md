@@ -2,9 +2,9 @@
 
 Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **210 × 145 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
 
-Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row: round Ø 50 mm platform tilted 45° upward, slim Ø 10 mm stem with a sealed honeycomb interior, adapter pocket with cable slot, and a rotating adapter tray that snaps onto a central snap pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. Intentional removal: lift the tray by about 2 mm.
+Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a locating peg), a flat Ø 50 mm carrier disc (printed face down; its recess receives the peg and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm.
 
-**Standard volume:** 834.6 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 892.9 cm³ (32 parts, 23 different printed parts; watch holders 58.3 cm³).
+**Standard volume:** 834.9 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 907.2 cm³ (35 parts, 26 different printed parts; watch holders 72.3 cm³).
 
 ## Print Plan (11 Plates)
 
@@ -22,11 +22,11 @@ Each plate is a separate Bambu Studio file in `plates/`. Printer settings (P1S 0
 | `plates/plate_8.3mf` | `rack_plate` | Rack plate, 6 mm, 15 continuous grooves, honeycomb layer, tenons; flipped for printing |
 | `plates/plate_9.3mf` | `fin` ×4 | 4 standard fins with cable holders |
 | `plates/plate_10.3mf` | `fin` ×2, `fin_rear` | 2 standard fins + tall fin behind the tablet slot |
-| `plates/plate_11.3mf` | `watch_galaxy_base`, `watch_withings_base`, `watch_xplora_base`, `watch_galaxy_tray`, `watch_withings_tray`, `watch_xplora_tray` | Optional watch holders: 3 identical bases (upright) + 3 adapter trays (flat, 11.8 mm high) |
+| `plates/plate_11.3mf` | `watch_galaxy_stem`, `watch_galaxy_plate`, `watch_withings_stem`, `watch_withings_plate`, `watch_xplora_stem`, `watch_xplora_plate`, `watch_galaxy_tray`, `watch_withings_tray`, `watch_xplora_tray` | Optional watch holders: 3 stems (upright, honeycomb) + 3 carrier discs (flat, face down) + 3 adapter trays (flat, 11.8 mm high) |
 
 Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 
-**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports**. Use a brim (approx. 5 mm) for the upright watch holder bases. All other parts print flat without brim. Remove dust from pockets, sockets, and joints before assembly.
+**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports**. Use a brim (approx. 5 mm) for the three upright watch stems. All other parts print flat without brim – the carrier discs print face down (recess mouth toward the bed) and the trays lie flat with the pocket opening up. Remove dust from pockets, sockets, and joints before assembly.
 
 ## Assembly and Use
 
@@ -34,7 +34,7 @@ Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 2. **Drawer:** plug `drawer_front`, `drawer_bottom`, `drawer_side`, `drawer_side_r`, and `drawer_back` together; insert `roller` ×4 into the forks. The drawer runs on rails and is limited to 45 mm travel (`with_stop = true`).
 3. **Rack:** plug the fins (`fin`, `fin_rear`) and optional watch holder bases into the 15 continuous grooves (5 columns × 3 ribs); spacing along the grooves is freely selectable. The rack plate has 188 open honeycomb cells between the groove columns.
 4. **Cables:** USB-C slots are in `psu_wall_front`; the C7 mains hole is on the right in `psu_wall_back`. Route cables through the fin cable holders (`with_holder = true`) to the devices.
-5. **Watch holders (optional):** install the three bases in one fin row instead of the fin, leaving two slots empty on each side. Insert the charging adapter into the tray pocket, route the cable through the open slot into the clamped neck, then press the tray onto the base snap pin until the barbs click into the socket. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray.
+5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Push each carrier disc onto its stem: the recess slides over the peg and the disc seats at 45° (the platform floats on the peg, the tray and its load rest on the snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot into the clamped neck, then press the tray onto the carrier snap pin until the barbs click into the socket. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; the carrier disc comes off the stem with a firm tug.
 
 ## Parameters (short)
 
@@ -90,7 +90,7 @@ Watch snap-pin, detent, and platform geometry is derived from fixed values at th
 OpenSCAD 2026.11 is required for the scripts. Generated `stl/`, `plates/`, `img/`, and `tests/out/` are ignored by git; the release workflow builds them from the tag, uploads the ZIPs to a draft release, and then publishes it.
 
 ```powershell
-pwsh -File .\export_stl.ps1 -OpenScad '<path-to>\openscad.com'   # 23 STL files
+pwsh -File .\export_stl.ps1 -OpenScad '<path-to>\openscad.com'   # 26 STL files
 pwsh -File .\make_3mf.ps1                                        # 11 plates + combined 3MF
 pwsh -File .\render_images.ps1 -OpenScad '<path-to>\openscad.com' # 30 README images
 pwsh -File .\tests\run_tests.ps1 -OpenScad '<path-to>\openscad.com' # 35 collision tests
@@ -101,7 +101,7 @@ pwsh -File .\tests\doccheck.ps1                                  # README/doc/ve
 | File | Purpose |
 |---|---|
 | `organizer.scad` | Parametric model (all parts and preview scenes) |
-| `export_stl.ps1`, `make_3mf.ps1`, `render_images.ps1` | Export STLs (23 parts), build plates/combined 3MF (12 files), render images (30) |
+| `export_stl.ps1`, `make_3mf.ps1`, `render_images.ps1` | Export STLs (26 parts), build plates/combined 3MF (12 files), render images (30) |
 | `joint_detail.scad` | Detail scenes used for joint and section images |
 | `tests/` | Test runner (`run_tests.ps1`, `joint_test.scad`), mesh checks (`stlcheck.ps1`, `bbscheck.ps1`), `coverage.ps1`, `doccheck.ps1`; 35/35 tests, 100 % coverage |
 | `.github/workflows/ci.yml`, `release.yml` | CI tests/assets build; release-please release with draft-first asset upload |
