@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.5](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.4...v6.6.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* centre the watch platform over the holder stem ([#21](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/21)) ([23aa784](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/23aa784ef640f9a3d4e100c3339d7516a7949e63))
+
 ## [6.6.4](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.3...v6.6.4) (2026-12-26)
 
 
