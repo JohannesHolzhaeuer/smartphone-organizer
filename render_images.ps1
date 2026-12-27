@@ -76,10 +76,11 @@ Shot 'v6_holder'        @('--imgsize=1200,900', '--viewall', '--autocenter', '--
                          '-D', 'which="holder"') $Detail
 Shot 'v6_holder_detail' @('--imgsize=1200,900', '--projection=perspective', '--camera=54,52,214,31,10,197',
                          '-D', 'which="holder_close"') $Detail
-# Watch holders (v6.6): three holders side by side with charging adapters and watches on the rack plate;
-# each base stands upright on its groove foot (3 ribs + foot plate 10 x 12 mm), with a slim round Ø10 mm stem and the
-# platform centre offset 12 mm toward the front on the Ø50 mm round carrier disc, platform tilted 45° with the display facing the front;
-# rotating adapter tray (lighter) with adapter pocket + cable slot; ScanWatch and Kidzi rotated 90°
+# Watch holders (v6.6.6): three holders side by side with charging adapters and watches on the rack plate;
+# each holder is a stem (upright on its groove foot, slim round Ø10 mm honeycomb stem, 45° top face
+# with locating peg) + a flat Ø50 mm carrier disc (plug recess, snap pin, detents; platform centre offset
+# 12 mm toward the front, tilted 45° with the display facing the front) + a rotating adapter tray (lighter)
+# with adapter pocket + cable slot; ScanWatch and Kidzi rotated 90°
 Shot 'v6_watches'     @('--imgsize=1400,900', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,60,0,35,0',
                          '-D', 'which="watches"') $Detail
 Shot 'v6_watch_rack'  @('--imgsize=1600,1100', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,62,0,40,0',

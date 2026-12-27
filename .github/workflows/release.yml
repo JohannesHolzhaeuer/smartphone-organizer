@@ -63,7 +63,7 @@ jobs:
           & ./export_stl.ps1 -OpenScad $env:OPENSCAD
           if ($LASTEXITCODE -ne 0) { throw 'STL export failed' }
           $n = @(Get-ChildItem ./stl/*.stl).Count
-          if ($n -ne 23) { throw "Expected 23 STL files, found: $n" }
+          if ($n -ne 26) { throw "Expected 26 STL files, found: $n" }
 
       - name: Check STL meshes
         shell: pwsh
@@ -91,13 +91,22 @@ jobs:
       - name: Check 3MF plates (Bambu Studio diagnostics)
         shell: pwsh
         run: |
-          $fail = $false
-          Get-ChildItem ./plates/*.3mf | ForEach-Object {
-            $res = & ./tests/bbscheck.ps1 -F32 $_.FullName
-            $res | ForEach-Object { Write-Host $_ }
-            if ($res | Select-String 'RESULT: FLAG') { $fail = $true }
+          # Two modes: strict (current Bambu 2.9.x ray test, exact bounds) and lenient
+          # (barycentric epsilon; the behavior after the Bambu #13526 fix). A part is only
+          # released if it is clean under both, so float-bit knife-edge crossings (a ray
+          # running exactly along a mesh edge) never reach the user's slicer as a false
+          # "reversed faces" warning.
+          foreach ($strict in @($true, $false)) {
+            $label = if ($strict) { 'strict' } else { 'lenient' }
+            $fail = $false
+            Get-ChildItem ./plates/*.3mf | ForEach-Object {
+              if ($strict) { $res = & ./tests/bbscheck.ps1 -F32 -Strict $_.FullName }
+              else { $res = & ./tests/bbscheck.ps1 -F32 $_.FullName }
+              $res | ForEach-Object { Write-Host $_ }
+              if ($res | Select-String 'RESULT: FLAG') { $fail = $true }
+            }
+            if ($fail) { throw "3MF check failed ($label)" }
           }
-          if ($fail) { throw '3MF check failed' }
 
       - name: Render README images
         shell: pwsh

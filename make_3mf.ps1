@@ -19,10 +19,10 @@
                     underside, flipped for printing)
     plate_9.3mf    4 fins
     plate_10.3mf   3 fins (including the tall tablet fin)
-    plate_11.3mf   3 watch holder bases (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi),
-                    upright, slim round Ø10 mm stem with the platform centre offset 12 mm
-                    toward the front on the Ø50 mm carrier disc (floating), tilted 45°, central snap pin; plus
-                    3 rotating adapter trays, flat, with adapter pocket + cable slot
+    plate_11.3mf   3 watch holder stems (upright, groove foot, honeycomb stem with a 45-degree
+                    top face and a locating peg), 3 flat carrier discs (face down, peg recess,
+                    snap pin, detent nubs), all for Galaxy Watch 7 / Withings ScanWatch /
+                    Xplora Kidzi; plus 3 rotating adapter trays, flat, with adapter pocket + cable slot
 
   Usage (in the project folder):   pwsh -File .\make_3mf.ps1
   Optional:                        pwsh -File .\make_3mf.ps1 -Open   (opens Bambu Studio directly)
@@ -97,9 +97,12 @@ $plates.Add(@{ name = 'Plate: Rack - Fins (Part 2)'; items = @(
     @{ stl = 'fin'; label = 'Fin 5' }, @{ stl = 'fin'; label = 'Fin 6' },
     @{ stl = 'fin_rear'; label = 'Fin 7 (tablet, tall)' } ) })
 $plates.Add(@{ name = 'Plate: Rack - Watch holders'; grid = $true; items = @(
-    @{ stl = 'watch_galaxy_base'; label = 'Watch holder Galaxy Watch 7 base' },
-    @{ stl = 'watch_withings_base'; label = 'Watch holder Withings ScanWatch base' },
-    @{ stl = 'watch_xplora_base'; label = 'Watch holder Xplora Kidzi base' },
+     @{ stl = 'watch_galaxy_stem'; label = 'Watch holder Galaxy Watch 7 stem' },
+     @{ stl = 'watch_withings_stem'; label = 'Watch holder Withings ScanWatch stem' },
+     @{ stl = 'watch_xplora_stem'; label = 'Watch holder Xplora Kidzi stem' },
+     @{ stl = 'watch_galaxy_plate'; label = 'Watch carrier disc Galaxy Watch 7' },
+     @{ stl = 'watch_withings_plate'; label = 'Watch carrier disc Withings ScanWatch' },
+     @{ stl = 'watch_xplora_plate'; label = 'Watch carrier disc Xplora Kidzi' },
     @{ stl = 'watch_galaxy_tray'; label = 'Adapter tray Galaxy Watch 7' },
     @{ stl = 'watch_withings_tray'; label = 'Adapter tray Withings ScanWatch' },
     @{ stl = 'watch_xplora_tray'; label = 'Adapter tray Xplora Kidzi' } ) })

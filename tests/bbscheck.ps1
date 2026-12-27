@@ -3,7 +3,13 @@
 # ray test (46 rays from outside; the outermost hit must not be a back face).
 # -F32: round vertices to float32 as Bambu Studio does when loading (this is how it is tested).
 # Checks every <object> mesh in the file individually.
-param([switch]$F32, [Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Paths)
+# -Strict: exact Moller-Trumbore bounds, as in current Bambu releases (2.9.2.65 and earlier;
+#          a ray crossing an edge exactly is accepted or rejected by float rounding - the
+#          false-positive class of bambulab/BambuStudio#13526, fix pending in Bambu).
+# Without -Strict a barycentric epsilon accepts such ambiguous hits and the ray is skipped
+# (boundary/coincident), the behavior a fixed check is expected to have.
+# CI runs both: a part is only released if it is clean under current and future Bambu.
+param([switch]$F32, [switch]$Strict, [Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Paths)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -TypeDefinition @"
 using System;
@@ -27,7 +33,7 @@ public static class BbsCheck {
   static string F(V a) => string.Format(CultureInfo.InvariantCulture, "({0:0.###}, {1:0.###}, {2:0.###})", a.x, a.y, a.z);
 
   // Check one object mesh (edges + rays), return text
-  static string Check(List<V> verts, List<int[]> tris, string name) {
+  static string Check(List<V> verts, List<int[]> tris, string name, bool strict) {
     var sb = new StringBuilder();
     sb.AppendFormat("{0}: {1} vertices, {2} triangles\n", name, verts.Count, tris.Count);
 
@@ -83,24 +89,32 @@ public static class BbsCheck {
       for (int f = 0; f < tris.Count; f++) {
         var t = tris[f];
         V v0 = verts[t[0]], v1 = verts[t[1]], v2 = verts[t[2]];
-        // Moller-Trumbore as in intersect_triangle(): u/v bounds against det, eps relative to extent
+        // Moller-Trumbore as in intersect_triangle(): u/v bounds against det, eps relative to extent.
+        // strict: exact bounds (current Bambu behavior; a ray crossing an edge or vertex exactly is
+        //          accepted or rejected by float rounding - the false-positive class of #13526).
+        // lenient: barycentric epsilon accepts such ambiguous hits; the boundary/coincident rules
+        //          below then skip the ray instead of judging a wrong first hit.
         V e1 = Sub(v1, v0), e2 = Sub(v2, v0);
         V pvec = Cross(ray, e2);
         double det = Dot(e1, pvec);
         double eps = 1e-6 / (maxExt * maxExt);
         if (Math.Abs(det) < eps) { nCoplanar++; continue; }
         V s = Sub(origin, v0);
-        double u, v, tt;
-        V q;
-        if (det > 0) {
-          u = Dot(s, pvec); if (u < 0.0 || u > det) continue;
-          q = Cross(s, e1); v = Dot(ray, q); if (v < 0.0 || u + v > det) continue;
+        V q = Cross(s, e1);
+        double u = Dot(s, pvec);
+        double v = Dot(ray, q);
+        double tt;
+        if (strict) {
+          if (det > 0) { if (u < 0.0 || u > det) continue; if (v < 0.0 || u + v > det) continue; }
+          else { if (u > 0.0 || u < det) continue; if (v > 0.0 || u + v < det) continue; }
+          tt = Dot(e2, q) / det; u /= det; v /= det;
         } else {
-          u = Dot(s, pvec); if (u > 0.0 || u < det) continue;
-          q = Cross(s, e1); v = Dot(ray, q); if (v > 0.0 || u + v < det) continue;
+          u /= det; v /= det;
+          double wc = 1 - u - v;
+          if (Math.Min(u, Math.Min(v, wc)) < -1e-6 || Math.Max(u, Math.Max(v, wc)) > 1 + 1e-6) continue;
+          u = Math.Max(0, Math.Min(1, u)); v = Math.Max(0, Math.Min(1, v));
+          tt = Dot(e2, q) / det;
         }
-        double inv = 1.0 / det;
-        tt = Dot(e2, q) * inv; u *= inv; v *= inv;
         if (tt < 1e-6) continue;
         hits.Add(new Hit { t = tt, u = u, v = v, face = f });
       }
@@ -139,12 +153,12 @@ public static class BbsCheck {
     return f32 ? (double)(float)d : d;
   }
 
-  public static string Run(string path, bool f32) {
+  public static string Run(string path, bool f32, bool strict) {
     var sb = new StringBuilder();
     var verts = new List<V>(); var tris = new List<int[]>();
     int obj = 0;
     Action flush = () => {
-      if (tris.Count > 0) { obj++; sb.Append(Check(verts, tris, Path.GetFileName(path) + " object " + obj)); }
+      if (tris.Count > 0) { obj++; sb.Append(Check(verts, tris, Path.GetFileName(path) + " object " + obj, strict)); }
       verts = new List<V>(); tris = new List<int[]>();
     };
     using (var zip = System.IO.Compression.ZipFile.OpenRead(path)) {
@@ -168,4 +182,4 @@ public static class BbsCheck {
   }
 }
 "@
-foreach ($p in $Paths) { [BbsCheck]::Run((Resolve-Path $p).Path, $F32.IsPresent) }
+foreach ($p in $Paths) { [BbsCheck]::Run((Resolve-Path $p).Path, $F32.IsPresent, $Strict.IsPresent) }
