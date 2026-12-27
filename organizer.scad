@@ -154,9 +154,10 @@
    the depth direction y in columns 0, 2 and 4 (spacing
    52.5 mm at base_d = 145) instead of the fin. The grooves run continuously
    from left to right, so fin and watch-holder rows can be freely plugged
-   along the grooves. Each holder has a slim round Ø10 mm stem centred under
-   the platform (watch_stem_off = 0); there is no flare because the stem
-   diameter equals the foot width. The Ø50 mm
+   along the grooves. Each holder has a slim round Ø10 mm stem with a sealed
+   honeycomb interior (7 hex cells) and the platform centre offset toward the
+   front (watch_stem_off = 12 mm); there is no flare because the stem diameter
+   equals the foot width. The Ø50 mm
    platform floats almost freely above the deck and is tilted by watch_tilt =
    45 degrees so the display faces the front (tilted 45° up); the watch rests with its back
    on the charging adapter in a pocket of the rotating tray (adapter stands watch_proud mm
@@ -577,23 +578,30 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // ScanWatch and Kidzi rotated 90 degrees so the watch bands lie top and bottom.
 // Shape of the holders: base printed upright on the foot, tray printed flat. Foot: three ribs
 // (2 x 2.9 mm, 12 mm long in x) in the grooves, above them a foot plate 10 x 12 x 1.2 mm on the deck;
-// a slim round Ø10 mm stem sits centred under the platform (watch_stem_off = 0),
-// with no flare because the stem diameter equals the foot width (watch_flare_h = 0 at a 10-mm stem).
-// The platform (Ø 50 mm) floats almost freely above the deck: the platform is a 45-degree
-// inclined disc whose underside lies in a 45-degree plane (printable without supports), and the
-// stem reaches watch_overlap into the carrier inside the round platform, so it never protrudes
-// beyond the platform edge.
+// a slim round Ø10 mm stem (with a sealed 7-cell honeycomb interior inside it) sits with the
+// platform centre offset toward the front (watch_stem_off = 12 mm, well inside the platform
+// rim), with no flare because the stem diameter equals the foot width
+// (watch_flare_h = 0 at a 10-mm stem). The platform (Ø 50 mm)
+// floats almost freely
+// above the deck: the platform is a 45-degree inclined disc whose underside lies in a 45-degree
+// plane (printable without supports), and the stem reaches watch_overlap into the carrier, so it
+// never protrudes beyond the platform edge.
 watch_plat_d  = 50;             // diameter of the round watch platform (Ø 35 Withings puck + 7.5 mm rim)
 watch_plat_r  = watch_plat_d / 2;
 watch_col_w   = 10;             // diameter of the round stem (print orientation x/y): slim so that the platform appears to float freely
 watch_stem_r  = watch_col_w / 2; // stem radius (full rounding, like the outer edges of plates and fins)
-watch_stem_off = 0;             // offset of the platform centre from the stem axis (0 = centred; > 0 cantilevers the platform to the left)
+watch_stem_off = 12;            // offset of the platform centre from the stem axis, toward the front (12 = platform 12 mm in front of the stem; 0 = centred)
 watch_foot_w  = fin_tab_l;      // width of the foot plate: 10
 watch_flare_h = max(0, (watch_col_w - watch_foot_w) / 2);   // 45-degree flare from foot to stem (0 with 10-mm stem)
 watch_tilt    = 45;             // tilt of the platform (degrees; display faces front/up)
 watch_overlap = 0.4;            // how deep the stem reaches into the inclined disc inside its outline (along the platform normal)
 watch_stem_inset = 0.2;         // stem overlap stays this far inside the platform outline (avoids coincident faces)
 watch_stem_clear = 0.05;        // stem ends this far below the inclined underside outside the overlap (no coplanar contact)
+watch_stem_honeycomb = true;    // sealed honeycomb inside the stem (1 centre + 6 hex cells; saves ~0.8 cm3 per base)
+watch_hc_apothem = 1.0;         // hex cell apothem; keeps the walls between the cells at watch_hc_ring - 2 * watch_hc_apothem
+watch_hc_ring  = 2.9;           // distance of the six ring cells from the stem axis
+watch_hc_z0    = 12;            // cells start this high (solid below: foot junction)
+watch_hc_z1    = 52;            // cells end this high (solid above: plug into the carrier disc + margin)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
 watch_deck    = 4.2;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
 watch_turn_base = 1.5;          // thickness of the fixed carrier disc fused to the stem (lower part of the platform)
@@ -646,8 +654,9 @@ function watch_adapter(i) =
 function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
 function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
 function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;            // depth of the adapter pocket from the platform top (adapter stands watch_proud proud)
-function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // thickness of the platform (tray + fixed carrier disc)
-function watch_tray_t(i)       = watch_plat_t(i) - watch_turn_base;            // thickness of the rotating adapter tray
+function watch_plat_t_req(i)   = watch_depth(i) + watch_deck;                  // platform thickness required by adapter i
+function watch_plat_t(i)       = max(8, watch_plat_t_req(1), watch_plat_t_req(2), watch_plat_t_req(3));   // one common thickness for all three platforms (set by the thickest adapter, Withings)
+function watch_tray_t(i)       = watch_plat_t(i) - watch_turn_base;            // thickness of the rotating adapter tray (same for all three)
 // Platform centre (pivot of the tilt) in part coordinates; foot bottom edge = 0, deck top = fin_foot_h.
 // watch_h is the height of the platform centre above the deck top (installed position).
 function watch_top_z()         = fin_foot_h + watch_h;                         // platform top (centre) in the rotated head = pivot
@@ -677,7 +686,7 @@ module watch_shape_2d(w, d, r, round_shape) {
 }
 // Head coordinates: platform top = z 0, +z = display normal (in the installed position forward/up),
 // +y = direction of the cable slot in tray coordinates. The head modules are tilted with watch_head_frame(i):
-// display faces the front (installed position), the stem sits under the platform centre.
+// display faces the front (installed position), the platform centre is offset from the stem axis (watch_stem_off).
 module watch_head_frame(i) {
   translate([0, -watch_stem_off, watch_top_z()]) rotate([0, 0, 90]) rotate([watch_tilt, 0, 0]) children();
 }
@@ -779,36 +788,54 @@ module watch_tray_head(i) {
                    h = watch_detent_depth + 1, $fn = 24);
   }
 }
-// Foot (ribs + foot plate), 45-degree flare and stem. The stem ends just below the inclined
-// platform underside outside the platform outline and reaches only inside the round disc
-// watch_overlap into the platform, so it never protrudes beyond the platform edge.
+// Foot (ribs + foot plate), 45-degree flare and stem. The stem top ends just below the inclined
+// platform underside where the plug does not reach, and reaches watch_overlap into the carrier
+// elsewhere, so it never protrudes beyond the platform edge.
+// Honeycomb cells inside the stem (sealed voids): one hex cell on the axis plus a ring of six,
+// vertical, from watch_hc_z0 to watch_hc_z1. The stem stays solid below (foot junction) and
+// above (plug into the carrier disc), so the joints are unaffected; the slicer simply leaves
+// the voids empty (saves ~0.8 cm3 material per base).
+module watch_stem_hc_cell() {
+  R = watch_hc_apothem / cos(30);   // circumscribed radius of the hexagon
+  translate([0, 0, watch_hc_z0]) linear_extrude(watch_hc_z1 - watch_hc_z0)
+    polygon(points = [for (a = [0 : 5]) [R * cos(60 * a + 30), R * sin(60 * a + 30)]]);
+}
+module watch_stem_honeycomb() {
+  union() {
+    watch_stem_hc_cell();
+    for (k = [0 : 5]) rotate([0, 0, 60 * k]) translate([watch_hc_ring, 0, 0]) watch_stem_hc_cell();
+  }
+}
 module watch_post(i) {
   zfl = fin_base_h + watch_flare_h;
   zhi = watch_top_z() + watch_col_w + 2;
-  intersection() {
-    union() {
-      for (j = [0 : fin_ribs - 1])                                                        // three narrow ribs in the grooves
-        translate([-fin_tab_l / 2 + fin_rib_x(j), -fin_foot_d / 2 + fin_rib_inset, 0])
-          cube([fin_rib_w, fin_foot_d - 2 * fin_rib_inset, fin_foot_h + fin_rib_embed]);
-      // foot plate 10 x 12 on the deck; extends fin_overlap above fin_base_h so that it overlaps the flare
-      translate([-fin_tab_l / 2, -fin_foot_d / 2, fin_foot_h])
-        cube([fin_tab_l, fin_foot_d, fin_flange_t + fin_overlap]);
-      if (watch_col_w > watch_foot_w + 0.01)
-        hull() {                                                                          // 45-degree flare foot -> stem
-          translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
-          translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
-        }
-      translate([0, 0, max(fin_base_h, zfl - 0.02)])
-        cylinder(r = watch_stem_r, h = zhi - max(fin_base_h, zfl - 0.02) + 0.04, $fn = 64);   // slim round Ø10 stem
+  difference() {
+    intersection() {
+      union() {
+        for (j = [0 : fin_ribs - 1])                                                // three narrow ribs in the grooves
+          translate([-fin_tab_l / 2 + fin_rib_x(j), -fin_foot_d / 2 + fin_rib_inset, 0])
+            cube([fin_rib_w, fin_foot_d - 2 * fin_rib_inset, fin_foot_h + fin_rib_embed]);
+        // foot plate 10 x 12 on the deck; extends fin_overlap above fin_base_h so that it overlaps the flare
+        translate([-fin_tab_l / 2, -fin_foot_d / 2, fin_foot_h])
+          cube([fin_tab_l, fin_foot_d, fin_flange_t + fin_overlap]);
+        if (watch_col_w > watch_foot_w + 0.01)
+          hull() {                                                                  // 45-degree flare foot -> stem
+            translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
+            translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
+          }
+        translate([0, 0, max(fin_base_h, zfl - 0.02)])
+          cylinder(r = watch_stem_r, h = zhi - max(fin_base_h, zfl - 0.02) + 0.04, $fn = 64);   // slim round Ø10 stem
+      }
+      watch_head_frame(i) union() {
+        // half-space slightly below the inclined platform underside (head coordinates z <= -watch_plat_t - watch_stem_clear)
+        translate([-400, -400, -800])
+          cube([800, 800, 800 - watch_plat_t(i) - watch_stem_clear]);
+        // overlap into the platform only well inside its round outline (hidden inside the disc)
+        translate([0, 0, -watch_plat_t(i) - watch_stem_clear - 0.02])
+          cylinder(r = watch_plat_r - watch_stem_inset, h = watch_overlap + watch_stem_clear + 0.02, $fn = 64);
+      }
     }
-    watch_head_frame(i) union() {
-      // half-space slightly below the inclined platform underside (head coordinates z <= -watch_plat_t - watch_stem_clear)
-      translate([-400, -400, -800])
-        cube([800, 800, 800 - watch_plat_t(i) - watch_stem_clear]);
-      // overlap into the platform only well inside its round outline (hidden inside the disc)
-      translate([0, 0, -watch_plat_t(i) - watch_stem_clear - 0.02])
-        cylinder(r = watch_plat_r - watch_stem_inset, h = watch_overlap + watch_stem_clear + 0.02, $fn = 64);
-    }
+    if (watch_stem_honeycomb) watch_stem_honeycomb();
   }
 }
 // Watch holder base in print orientation = installed position (foot ribs at the bottom on the print bed,
@@ -917,8 +944,14 @@ assert(watch_h >= 70 && watch_h <= 90,
        "watch_h must be between 70 and 90 mm (the watch platform must reach above the 40-mm fins of neighbouring rows)");
 assert(watch_top_z() - watch_col_w / 2 - (watch_plat_t(2) - watch_overlap) * sqrt(2) >= fin_base_h + watch_flare_h + 1,
        "watch_h too small for the inclined watch platform (the stem ends before the flare)");
-assert(watch_stem_off >= 0 && watch_stem_off + watch_col_w / 2 <= watch_plat_r,
-       "The stem must sit under the watch platform (decrease watch_stem_off)");
+assert(abs(watch_stem_off) + watch_col_w / 2 <= watch_plat_r,
+       "The stem must sit under the watch platform (decrease the absolute value of watch_stem_off)");
+assert(watch_hc_ring + watch_hc_apothem / cos(30) + 0.8 <= watch_stem_r,
+       "Honeycomb cells too large for the stem (decrease watch_hc_ring or watch_hc_apothem)");
+assert(watch_hc_ring - 2 * watch_hc_apothem >= 0.8,
+       "Honeycomb wall between the cells too thin (increase the gap between watch_hc_ring and watch_hc_apothem)");
+assert(watch_hc_z0 >= fin_foot_h + fin_flange_t + 2 && watch_hc_z1 + 10 <= watch_top_z() - watch_plat_t(1) * sqrt(2) / 2,
+       "Honeycomb cell zone must stay inside the stem (foot junction and carrier plug need solid stem)");
 assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable must be between 2.5 and 5 mm");
 assert(watch_snap_depth <= watch_tray_floor - 0.4,
        "watch_tray_floor is too thin above the snap socket (increase watch_deck)");
@@ -1947,7 +1980,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
          ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Watch holders (optional, 1 each): watch_galaxy_base + watch_galaxy_tray, watch_withings_base + watch_withings_tray, watch_xplora_base + watch_xplora_tray - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem under the round platform Ø", watch_plat_d, " mm (centred, no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
+echo(str("Watch holders (optional, 1 each): watch_galaxy_base + watch_galaxy_tray, watch_withings_base + watch_withings_tray, watch_xplora_base + watch_xplora_tray - each with one groove foot (10 x 12 mm, 3 continuous ribs), slim round Ø", watch_col_w, " mm stem with a sealed honeycomb interior, platform centre offset ", watch_stem_off, " mm toward the front, on the round platform Ø", watch_plat_d, " mm (no flare because stem diameter = foot width), tilted by ", watch_tilt, " degrees, snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));

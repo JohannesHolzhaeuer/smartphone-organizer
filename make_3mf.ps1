@@ -20,8 +20,8 @@
     plate_9.3mf    4 fins
     plate_10.3mf   3 fins (including the tall tablet fin)
     plate_11.3mf   3 watch holder bases (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi),
-                    upright, slim round Ø10 mm stem under the Ø50 mm carrier disc
-                    (centred, floating), tilted 45°, central snap pin; plus
+                    upright, slim round Ø10 mm stem with the platform centre offset 12 mm
+                    toward the front on the Ø50 mm carrier disc (floating), tilted 45°, central snap pin; plus
                     3 rotating adapter trays, flat, with adapter pocket + cable slot
 
   Usage (in the project folder):   pwsh -File .\make_3mf.ps1
