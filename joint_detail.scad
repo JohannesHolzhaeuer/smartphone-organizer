@@ -11,8 +11,8 @@
 //   which = "stop"        : pull-out stop - catch tab on the bottom in front of the stop block of the box wall
 //   which = "holder"      : cable holder at the front on the fin top edges (opening facing up) with demo cables, overview
 //   which = "holder_close": cable holder at the front fin end with demo cable (close-up)
-//   which = "watches"     : the three watch holders side by side in depth direction (columns 0, 2, 4; v6.6 geometry: base with foot of 3 ribs, slim round Ø10 mm stem centred under the Ø50 mm carrier disc and the platform floating above the deck, display facing forward, central snap pin with four spring fingers; separate rotating adapter tray, lighter colour, with snap socket, adapter pocket + cable slot; round platform tilted 45 degrees; Galaxy at 0°, ScanWatch and Kidzi at -90°) with charging adapters and watches
-//   which = "watch_rack"  : the three watch holders (bases + rotating trays) in the rightmost fin row of the rack plate (v6.6 geometry: display facing forward, slim round Ø10 mm stem centred under the Ø50 mm carrier disc, platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot), with adapters and watches
+//   which = "watches"     : the three watch holders side by side in depth direction (columns 0, 2, 4; v6.6 geometry: base with foot of 3 ribs, slim round Ø10 mm stem with the platform centre offset toward the front on the Ø50 mm carrier disc and the platform floating above the deck, display facing forward, central snap pin with four spring fingers; separate rotating adapter tray, lighter colour, with snap socket, adapter pocket + cable slot; round platform tilted 45 degrees; Galaxy at 0°, ScanWatch and Kidzi at -90°) with charging adapters and watches
+//   which = "watch_rack"  : the three watch holders (bases + rotating trays) in the rightmost fin row of the rack plate (v6.6 geometry: display facing forward, slim round Ø10 mm stem with the platform centre offset toward the front on the Ø50 mm carrier disc, platform floating above the deck, foot with 3 ribs, rotating adapter tray with pocket + cable slot), with adapters and watches
 // Note: the cross-section images (intersection with a thin cut cube per part) are rendered in
 // preview mode (without --render): only there does OpenSCAD colour each part in its colour,
 // also inside cuts (in render mode the colour is lost).
@@ -276,7 +276,7 @@ else if (which == "section_drawer") {
   }
 }
 // Watch holders: three holders side by side (columns 0, 2, 4) with charging adapters and watches (preview)
-// v6.6: display facing forward, slim round Ø10 mm stem centred under the Ø50 mm platform, platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
+// v6.6: display facing forward, slim round Ø10 mm stem with the platform centre offset toward the front on the Ø50 mm platform, platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
 else if (which == "watches") {
   for (m = [0 : len(watch_slots) - 1])
     translate([watch_row_x(n_slots), watch_col_y(watch_slots[m]), 0]) rotate([0, 0, -90]) {
@@ -287,7 +287,7 @@ else if (which == "watches") {
     }
 }
 // Watch holders in the rearmost fin row of the rack plate (preview)
-// v6.6: display facing forward, slim round Ø10 mm stem centred under the Ø50 mm platform, platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
+// v6.6: display facing forward, slim round Ø10 mm stem with the platform centre offset toward the front on the Ø50 mm platform, platform floating above the deck, foot with 3 ribs; rotating adapter tray (lighter) with pocket + cable slot; ScanWatch and Kidzi rotated 90°
 else if (which == "watch_rack") {
   color("#d3d9de") translate([0, 0, rack_z()]) rack_plate();
   for (m = [0 : len(watch_slots) - 1])

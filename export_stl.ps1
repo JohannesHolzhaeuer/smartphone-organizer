@@ -9,7 +9,7 @@
   15 continuous grooves.
   Each watch holder consists of two parts: a base (watch_*_base) and a rotating adapter tray
   (watch_*_tray). The bases stand upright on their groove foot (3 ribs + foot plate 10 x 12 mm;
-  slim round Ø10 mm stem under the Ø50 mm carrier disc (centred), tilted 45°
+  slim round Ø10 mm stem with the platform centre offset 12 mm toward the front on the Ø50 mm carrier disc, tilted 45°
   with the display facing the front, central snap pin with four spring fingers); the trays lie flat for printing and carry
   the adapter pocket + cable slot.
 
