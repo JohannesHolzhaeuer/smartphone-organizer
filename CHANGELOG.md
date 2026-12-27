@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.8](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.7...v6.6.8) (2026-12-27)
+
+
+### Bug Fixes
+
+* lock the watch carrier disc azimuth on the stem with asymmetric detent nubs ([#28](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/28)) ([fd697df](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/fd697df08466e4dc7fbe43fd18bed9a507ddf254))
+
 ## [6.6.7](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.6...v6.6.7) (2026-12-27)
 
 
