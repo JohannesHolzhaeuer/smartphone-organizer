@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.6](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.5...v6.6.6) (2026-12-27)
+
+
+### Bug Fixes
+
+* print the watch stem and carrier disc separately without supports ([#24](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/24)) ([116ea8b](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/116ea8b560026371b7be4f564e6c1eb31928ea32))
+
 ## [6.6.5](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.4...v6.6.5) (2026-12-27)
 
 
