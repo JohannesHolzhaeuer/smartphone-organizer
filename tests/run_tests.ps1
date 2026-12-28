@@ -29,8 +29,8 @@
   watch_stem_pin_h = 1.4 mm the pin clears for removal, empty); three asymmetric detent nubs
   on the stem top face lock the disc's azimuth (watch_stem_turn: rotated 45/90 degrees the
   nubs hit the underside, solid); a cable of Ø watch_cable clears the tray cable slot
-  (watch_tray_cable) and the stem cable channel bore + entry slot (watch_stem_cable), and
-  the three 6 x 6 mm holes in the rack plate lower layer are open (rack_cable).
+  (watch_tray_cable) and fits the open stem cable groove (watch_stem_cable), and the
+  three cable holes in the rack plate (13.5 x 9 mm, through both layers) are open (rack_cable).
 
   Every test has a declared expectation (empty or solid); the run fails if any test misses its
   expectation. A 100% coverage means all tests ran and passed.
