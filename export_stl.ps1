@@ -45,9 +45,10 @@ foreach ($p in $Parts) {
   # OpenSCAD 2026, backend per part (checked with stlcheck.ps1: closed, consistently wound):
   # CGAL: clean meshes for all parts except the front panel (Manifold leaves degenerate triangles on the
   #       tangentially touching filleted tubes of the fins, the rack plate and the right walls).
-  # Manifold: only the front panel (with CGAL from OpenSCAD 2026, zero-volume shells appear there;
-  #       with OpenSCAD 2021.01, CGAL was clean here too).
-  $backend = if ($p -eq 'drawer_front') { 'Manifold' } else { 'CGAL' }
+   # Manifold: the front panel (with CGAL from OpenSCAD 2026, zero-volume shells appear there;
+   #       with OpenSCAD 2021.01, CGAL was clean here too) and the drawer bottom (at the
+   #       current body_d, CGAL leaves 2 degenerate triangles in the honeycomb tessellation).
+   $backend = if ($p -eq 'drawer_front' -or $p -eq 'drawer_bottom') { 'Manifold' } else { 'CGAL' }
   $args = @('-o', $out, '--render', "--backend=$backend", '-D', ('part="{0}"' -f $p))
   if ($Solid) { $args += @('-D', 'wall_style="solid"') }
   $args += $Scad

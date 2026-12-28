@@ -1,10 +1,10 @@
 # Multi-Device Charging Station "Plug-In System" (v6.6.6, parametric)
 
-Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **210 × 145 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
+Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **230 × 165 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
 
 Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
 
-**Standard volume:** 834.9 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 917.5 cm³ (35 parts, 26 different printed parts; watch holders 82.6 cm³).
+**Standard volume:** 971.2 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 1051.9 cm³ (35 parts, 26 different printed parts; watch holders 80.7 cm³).
 
 ## Print Plan (11 Plates)
 
@@ -32,9 +32,9 @@ Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 
 1. **Stack:** `base_plate` → drawer box (`wall_back`, `wall_side`, `wall_side_r`) → `plate` → power-supply box (`psu_wall_front`, `psu_wall_back`, `psu_wall_side` ×2) → `rack_plate`. Walls carry tenons on the bottom and closed pockets on top; the rack plate is always printed flipped (tenons up).
 2. **Drawer:** plug `drawer_front`, `drawer_bottom`, `drawer_side`, `drawer_side_r`, and `drawer_back` together; insert `roller` ×4 into the forks. The drawer runs on rails and is limited to 45 mm travel (`with_stop = true`).
-3. **Rack:** plug the fins (`fin`, `fin_rear`) and optional watch holder bases into the 15 continuous grooves (5 columns × 3 ribs); spacing along the grooves is freely selectable. The rack plate has 188 open honeycomb cells between the groove columns.
+3. **Rack:** plug the fins (`fin`, `fin_rear`) and optional watch holder bases into the 15 continuous grooves (5 columns × 3 ribs); spacing along the grooves is freely selectable. The rack plate has 212 open honeycomb cells between the groove columns.
 4. **Cables:** USB-C slots are in `psu_wall_front`; the C7 mains hole is on the right in `psu_wall_back`. Route cables through the fin cable holders (`with_holder = true`) to the devices.
-5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Press each carrier disc onto its stem until the snap pin clicks into the socket; the detent nubs lock the disc's azimuth, so it seats at 45° and cannot rotate on the stem (the platform floats on the snap pin, the tray and its load rest on the carrier snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot into the clamped neck, then press the tray onto the carrier snap pin until the barbs click into the socket. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; lift the carrier disc by about 1.4 mm to release it from the stem pin.
+5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Press each carrier disc onto its stem until the snap pin clicks into the socket; the detent nubs lock the disc's azimuth, so it seats at 45° and cannot rotate on the stem (the platform floats on the snap pin, the tray and its load rest on the carrier snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot, then press the tray onto the carrier snap pin until the barbs click into the socket. Each stem has a cable channel (Ø 4.6 mm bore with a foldable flap over the entry slot) that runs down through the foot into a 6 × 6 mm hole in the rack plate lower layer at `x = base_w / 2` under the watch columns, so plug the holders with their foot centred at `base_w / 2` to route the cable directly into the power-supply compartment. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; lift the carrier disc by about 1.4 mm to release it from the stem pin.
 
 ## Parameters (short)
 
@@ -57,12 +57,12 @@ Set in `organizer.scad` (OpenSCAD Customizer or MakerWorld).
 | Walls | `hex_plate` | `true` | Honeycomb also in plates and rack lower layer; `false` = closed plates and solid rack plate |
 | Cable clamps | `with_holder` | `true` | Print cable holder on each fin |
 | Cable clamps | `holder_d` | `4.4` | Inner cable holder diameter in mm, 3–8 |
-| Watch holders | `watch_h` | `70` | Platform centre height above deck in mm, 70–90 |
+| Watch holders | `watch_h` | `75` | Platform centre height above deck in mm, 70–90 |
 | Watch holders | `watch_fit` | `0.4` | Charging-adapter pocket clearance in mm, 0.2–1 |
-| Watch holders | `watch_cable` | `3.5` | Cable slot/clamp width in mm, 2.5–5 |
+| Watch holders | `watch_cable` | `4.4` | Cable slot width in mm, 2.5–5 |
 | Watch holders | `watch_row` | `0` | Fin row for the three watch holders (1 … `n_slots`+1); 0 = not installed |
-| Box | `base_w` | `210` | Width in mm, 160–250 (fits the 256 mm print bed) |
-| Box | `base_d` | `145` | Depth in mm, 145–220 |
+| Box | `base_w` | `230` | Width in mm, 160–250 (fits the 256 mm print bed) |
+| Box | `base_d` | `165` | Depth in mm, 145–220 |
 
 **Advanced parameters** (all in `organizer.scad`):
 
