@@ -28,7 +28,9 @@
   barbs sit behind the socket lip, about 0.24 mm^3; watch_stem_release: lifted by
   watch_stem_pin_h = 1.4 mm the pin clears for removal, empty); three asymmetric detent nubs
   on the stem top face lock the disc's azimuth (watch_stem_turn: rotated 45/90 degrees the
-  nubs hit the underside, solid).
+  nubs hit the underside, solid); a cable of Ø watch_cable clears the tray cable slot
+  (watch_tray_cable) and the stem cable channel bore + entry slot (watch_stem_cable), and
+  the three 6 x 6 mm holes in the rack plate lower layer are open (rack_cable).
 
   Every test has a declared expectation (empty or solid); the run fails if any test misses its
   expectation. A 100% coverage means all tests ran and passed.
@@ -49,7 +51,7 @@ param(
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','rack_hex','fins','fin_free','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
-                        'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release','watch_stem_fit','watch_stem_snap','watch_stem_release','watch_stem_turn'),
+                        'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release','watch_stem_fit','watch_stem_snap','watch_stem_release','watch_stem_turn','watch_tray_cable','watch_stem_cable','rack_cable'),
   # Variant: additional -D assignments (comma separated), e.g. 'n_slots=4,slot_4="tablet",n_usb=4'
   [string]$Variant = '',
   [string]$Tag = ''
@@ -66,7 +68,7 @@ New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 # Declared expectation per test: empty = no overlap, solid = positive engagement volume
 $expectEmpty = @('level1','corners','corners_open','stack','rack','rack_hex','fins','fin_free',
                  'drawer','roller_parts','drawer_pulled','drawer_parts','two_levels',
-                 'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release','watch_stem_fit','watch_stem_release')
+                 'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release','watch_stem_fit','watch_stem_release','watch_tray_cable','watch_stem_cable','rack_cable')
 $expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop',
                  'holder_pad','pocket_closed','watch_foot','watch_detent','watch_snap','watch_stem_snap','watch_stem_turn')
 $expectations = @{}

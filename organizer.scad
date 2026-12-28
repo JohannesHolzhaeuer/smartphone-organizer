@@ -8,8 +8,8 @@
    long edge in the depth direction (y) and leans to the right against the fin
    next to it; longer devices protrude at the front/back. The fin blades
    run from front to back (y) and are shorter (fin_len = base_d -
-   2*fin_y0 = 131 mm). The box footprint remains base_w x base_d
-   (default 210 x 145 mm).
+   2*fin_y0 = 151 mm). The box footprint remains base_w x base_d
+   (default 230 x 165 mm).
 
    PARAMETRIC (MakerWorld "Parametric Model Maker" / OpenSCAD
    Customizer): all adjustment parameters are in Customizer sections
@@ -154,7 +154,7 @@
    column with three continuous narrow ribs, like a fin foot) and
    plugs into one of the five columns; the three holders stand side by side in
    the depth direction y in columns 0, 2 and 4 (spacing
-   52.5 mm at base_d = 145) instead of the fin. The grooves run continuously
+   62.5 mm at base_d = 165) instead of the fin. The grooves run continuously
    from left to right, so fin and watch-holder rows can be freely plugged
    along the grooves. Each holder has a slim round Ø10 mm stem with a sealed
    honeycomb interior (7 hex cells) and the platform centre offset toward the
@@ -241,15 +241,15 @@ watch_h = 75; // [70:5:90]
 // Clearance in the charging-adapter pocket in mm (0.4 = 0.2 per side)
 watch_fit = 0.4; // [0.2:0.1:1]
 // Width of the cable in the open cable slot of the watch platform in mm
-watch_cable = 3.5; // [2.5:0.05:5]
+watch_cable = 4.4; // [2.5:0.05:5]
 // Fin row in which the three watch holders sit instead of a fin (1 = left ... n_slots+1 = right; 0 = not mounted). Leave two slots empty on the left and right (slot = "none"); example: n_slots = 8, watch_row = 9 (slots 1-6 as default, 7-8 empty).
 watch_row = 0; // [0:1:9]
 
 /* [Box] */
 // Width of the box in mm (at most 250: the base plate must fit the 256-mm print bed of the P1S/X1C)
-base_w = 210; // [160:5:250]
+base_w = 230; // [160:5:250]
 // Depth of the box in mm (the fin blades get longer with depth; the devices stand side by side and protrude slightly at the front/back)
-base_d = 145; // [145:5:220]
+base_d = 165; // [145:5:220]
 
 /* [Advanced] */
 // Plug clearance for fin feet, drawer and rollers: slot/groove/pocket = part + clearance (0.1 = snug fit; increase for tight fit, decrease for loose fit)
@@ -398,7 +398,7 @@ fin_base_h = fin_foot_h + fin_flange_t;   // height of the foot plate top surfac
 fin_r      = 6;               // radius of the rounded upper corners of the fins (side profile)
 fin_er     = fin_t / 2;       // edge radius of fins without cable clamp (top edge, end edges), max. fin_t/2; 0 = sharp
 fin_y0     = 7;               // rim front/back: fin blade starts at y = 7 and ends at base_d - 7
-fin_len    = base_d - 2 * fin_y0;   // length of the fin blade in the depth direction (131 at base_d = 145)
+fin_len    = base_d - 2 * fin_y0;   // length of the fin blade in the depth direction (151 at base_d = 165)
 fin_foot_l = fin_len - 2 * fin_sh;                               // length of the foot area (centre of the foot): 115
 fin_tab_gap = (fin_foot_l - fin_tabs * fin_tab_l) / (fin_tabs - 1);   // spacing between the columns: 16.25
 function fin_tab_x(k) = fin_sh + k * (fin_tab_l + fin_tab_gap);       // start of the k-th column in print-orientation x
@@ -561,7 +561,7 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // Three watch holders, each with ONE foot in the groove grid of the rack plate: one column (10 mm wide)
 // with three narrow, continuous ribs side by side (like a fin foot, but only one
 // column). They plug into three of the five columns (instead of the fin), side by side in the
-// depth direction y in columns 0, 2 and 4 (spacing 52.5 mm at base_d = 145); their position in the
+// depth direction y in columns 0, 2 and 4 (spacing 62.5 mm at base_d = 165); their position in the
 // fin-row direction (x) is freely selectable along the continuous grooves, as with the fins.
 // At the top each holder carries a round platform (watch_plat_d) tilted by watch_tilt = 45 degrees;
 // because of the lid rotation its upper face points to the front (tilted 45° up): the display faces the front
@@ -578,8 +578,8 @@ function fin_holder_shift(i) = fin_is_tab(i) ? fin_holder_shift_tab() : fin_hold
 // for the standard charging adapter; it is inserted from above and stays in the tray, the watch is placed
 // flat on it (back on the adapter). The pocket is slightly shallower than the adapter (depth = adapter
 // height - watch_proud), so that its top edge stands watch_proud above the platform. The charging cable
-// exits through an open cable slot; in the outer ring the slot is narrowed to watch_cable - 0.1 mm
-// (press in the cable, it clamps the adapter firmly). Preview orientation: Galaxy 0 degrees,
+// exits through an open cable slot; in the outer ring the slot keeps a small clearance
+// (watch_cable + 0.3 mm) so the cable drops in easily. Preview orientation: Galaxy 0 degrees,
 // ScanWatch and Kidzi rotated 90 degrees so the watch bands lie top and bottom.
 // Shape of the holders: each holder is three printed parts, all printable without supports:
 // a stem (upright on the foot: three ribs 2 x 2.9 mm, 12 mm long in x, in the grooves, above
@@ -642,6 +642,17 @@ watch_hc_apothem = 1.0;         // hex cell apothem; keeps the walls between the
 watch_hc_ring  = 2.9;           // distance of the six ring cells from the stem axis
 watch_hc_z0    = 12;            // cells start this high (solid below: foot junction)
 watch_hc_z1    = 45;            // cells end this high (solid above the 45-degree top face; the +x cell is the tightest)
+// Cable channel in the stem: a vertical bore (Ø watch_stem_chan_d) offset toward the front
+// (+x in print orientation), open at the bottom through the foot plate into a hole in the
+// rack plate (lower layer, at x = base_w / 2 under the watch columns), so the cable runs
+// straight into the PSU compartment below. The bore is entered through a side slot covered
+// by a foldable flap (thin hinge web along one edge, folds open sideways).
+watch_stem_chan_d   = 4.6;      // bore diameter (cable Ø 4.4 mm)
+watch_stem_chan_x   = 1.5;      // bore offset from the stem axis toward the front (+x)
+watch_stem_chan_h   = 10;       // height of the entry slot and its flap
+watch_stem_chan_z1  = watch_top_z() - 31;   // top of bore/slot/flap: below the carrier underside plane even at the flap (x = 6.6)
+watch_stem_chan_z0  = watch_stem_chan_z1 - watch_stem_chan_h; // bottom of the entry slot and flap
+watch_stem_chan_flap_x = 6.6;   // outer face of the flap (flap plate 6.0..6.6, hinge web 4.0..6.0)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
 watch_deck    = 4.7;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
 watch_turn_base = 2.0;          // thickness of the fixed carrier disc (lower part of the platform; the stem snap socket needs the depth)
@@ -673,8 +684,8 @@ watch_detent_fit = 0.1;         // radial and top clearance of a nub in its dimp
 watch_detent_depth = watch_detent_h + watch_detent_fit;   // depth of the dimples in the tray underside
 watch_detent_ang0 = 45;         // first nub angle (diagonals keep all nubs clear of the cable slot and pockets)
 watch_edge_r  = 1.5;            // rounding of the upper outer edge of the platform (only with round_edges)
-watch_chan_w  = watch_cable + 2.0;           // wide cable slot from the adapter pocket
-watch_neck_w  = watch_cable - 0.1;           // clamp in the outer ring (cable snaps in from above)
+watch_chan_w  = watch_cable + 2.6;           // wide cable slot from the adapter pocket
+watch_neck_w  = watch_cable + 0.3;           // outer-ring section with clearance (cable drops in from above)
 watch_neck_y0 = watch_plat_r - 7;            // start of the clamp (distance from the centre)
 watch_neck_y1 = watch_plat_r - 4;            // end of the clamp, then flare to the edge
 watch_slots   = [0, 2, 4];      // columns of the fin row (depth direction y): 1st, 3rd and 5th column (spacing 2*(fin_tab_l+fin_tab_gap))
@@ -864,7 +875,8 @@ module watch_tray_head(i) {
 // Honeycomb cells inside the stem (sealed voids): one hex cell on the axis plus a ring of six,
 // vertical, from watch_hc_z0 to watch_hc_z1. The stem stays solid below (foot junction) and
 // above (snap pin at the top), so the joints are unaffected; the slicer simply leaves the voids
-// empty (saves ~0.8 cm3 material per stem).
+// empty (saves ~0.8 cm3 material per stem). The cable channel (bore + entry slot + foldable
+// flap, see watch_stem_chan_*) is cut through the stem and foot plate in the same difference.
 module watch_stem_hc_cell() {
   R = watch_hc_apothem / cos(30);   // circumscribed radius of the hexagon
   translate([0, 0, watch_hc_z0]) linear_extrude(watch_hc_z1 - watch_hc_z0)
@@ -920,8 +932,20 @@ module watch_post(i) {
             cylinder(r1 = watch_stem_detent_r + watch_stem_detent_slope * 0.2,
                      r2 = watch_stem_detent_top_r,
                      h = watch_stem_detent_h + 0.2, $fn = 24);
+      // foldable flap over the cable-channel entry slot: plate (x 6.0..6.6) joined to the
+      // stem by a thin hinge web (0.4 mm in y) along its -y edge; folds open sideways
+      translate([6.0, -2.7, watch_stem_chan_z0])
+        cube([0.6, 5.4, watch_stem_chan_h]);
+      translate([4.0, -2.7, watch_stem_chan_z0])
+        cube([2.0, 0.4, watch_stem_chan_h]);
     }
     if (watch_stem_honeycomb) watch_stem_honeycomb();
+    // cable channel: vertical bore through stem and foot plate (open at the bottom into
+    // the rack plate hole) plus the entry slot in the stem wall toward the front
+    translate([watch_stem_chan_x, 0, -1])
+      cylinder(d = watch_stem_chan_d, h = watch_stem_chan_z1 + 1, $fn = 32);
+    translate([3.6, -watch_stem_chan_d / 2, watch_stem_chan_z0])
+      cube([2.3, watch_stem_chan_d, watch_stem_chan_h]);
   }
 }
 // Assembled watch holder base (stem + carrier disc snapped on, azimuth locked by the detent
@@ -1050,6 +1074,10 @@ assert(watch_stem_pin_barb_r + 1 <= watch_stem_r && watch_stem_off + watch_stem_
         "Stem snap pin too wide for the stem top face, or the socket too close to the carrier edge");
 assert(watch_stem_snap_engage > 0 && watch_stem_snap_lip > 0,
         "Stem snap barrier and lip must be positive");
+assert(watch_stem_chan_z1 <= watch_top_z() - sqrt(2) * watch_plat_t(1) - watch_stem_chan_flap_x - 2,
+        "Stem cable channel too high (the flap would hit the carrier underside; lower watch_stem_chan_z1)");
+assert(watch_stem_chan_x + watch_stem_chan_d / 2 <= watch_stem_r - 0.5,
+        "Stem cable channel too close to the stem surface (decrease watch_stem_chan_x or watch_stem_chan_d)");
 assert(watch_stem_detent_ring_r + watch_stem_detent_r <= watch_stem_r,
         "Stem detent nubs do not fit on the stem top face (decrease watch_stem_detent_ring_r or watch_stem_detent_d)");
 assert(watch_stem_detent_ring_r - (watch_stem_detent_r + watch_stem_detent_fit) >
@@ -1329,7 +1357,9 @@ module base_plate_p() { base_plate(); }
 //  This allows fins and watch holders to be positioned freely along the grooves and
 //  the spacing between them to be chosen freely. The watch holders use one
 //  column each. The grooves are cut only into the upper layer, the groove bottom
-//  is the solid lower layer. Plus eight narrow tenons (deck_tenon_w x
+//  is the solid lower layer. Three 6 x 6 mm cable holes through the lower layer only
+//  (at x = base_w / 2 under the watch columns 0, 2, 4) let the watch stem cable
+//  channels through into the PSU compartment below. Plus eight narrow tenons (deck_tenon_w x
 //  tenon_l, grip mm) on the underside for the closed pockets on the
 //  top edge of the PSU walls.
 //  Installed position: tenons at the bottom; print orientation: flipped (rack_plate_p: tenons on top,
@@ -1411,6 +1441,12 @@ module rack_plate() {
     for (s = grooves)
       translate([s[0], s[1], plate_t - 0.01])
         cube([s[2] - s[0], s[3] - s[1], tab_h + 1.01]);
+    // cable holes for the watch stems: 6 x 6 mm through the lower layer only, at x = base_w / 2
+    // under the three watch columns (0, 2, 4); plug a watch holder with its foot centred at
+    // base_w / 2 and its cable exits the stem bore into the PSU compartment below
+    for (k = watch_slots)
+      translate([base_w / 2 - 3, watch_col_y(k) - watch_stem_chan_x - 3, -0.01])
+        cube([6, 6, plate_t + 0.02]);
   }
   plate_tenons(grip, deck_tenon_w);
 }
