@@ -321,7 +321,7 @@ else if (which == "rack_cable") union() {
   for (k = watch_slots)
     intersection() {
       rack_plate();
-      translate([base_w / 2 - (watch_cable_hole_x - 1) / 2,
+      translate([watch_row_x(n_slots) - (watch_cable_hole_x - 1) / 2,
                  watch_col_y(k) - watch_stem_chan_yc - (watch_cable_hole_y - 1) / 2, -0.01])
         cube([watch_cable_hole_x - 1, watch_cable_hole_y - 1, rack_t + 0.02]);
     }
