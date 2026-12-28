@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.12](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.11...v6.6.12) (2026-12-28)
+
+
+### Bug Fixes
+
+* deepen the stem cable groove to fin-holder room and move the rack plate cable holes to the right fin row ([#36](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/36)) ([7c5e2b9](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/7c5e2b93eebc427325d906b169bafb653b61dc12))
+
 ## [6.6.11](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.10...v6.6.11) (2026-12-28)
 
 
