@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.11](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.10...v6.6.11) (2026-12-28)
+
+
+### Bug Fixes
+
+* open the stem cable channel into a full-height groove and enlarge the rack plate hole for a USB-A plug ([#34](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/34)) ([ddbbaab](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/ddbbaaba7a47b81d23787870984e00e354799647))
+
 ## [6.6.10](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.9...v6.6.10) (2026-12-28)
 
 
