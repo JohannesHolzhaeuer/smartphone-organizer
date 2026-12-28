@@ -642,17 +642,21 @@ watch_hc_apothem = 1.0;         // hex cell apothem; keeps the walls between the
 watch_hc_ring  = 2.9;           // distance of the six ring cells from the stem axis
 watch_hc_z0    = 12;            // cells start this high (solid below: foot junction)
 watch_hc_z1    = 45;            // cells end this high (solid above the 45-degree top face; the +x cell is the tightest)
-// Cable channel in the stem: a vertical bore (Ø watch_stem_chan_d) offset toward the front
-// (+x in print orientation), open at the bottom through the foot plate into a hole in the
-// rack plate (lower layer, at x = base_w / 2 under the watch columns), so the cable runs
-// straight into the PSU compartment below. The bore is entered through a side slot covered
-// by a foldable flap (thin hinge web along one edge, folds open sideways).
-watch_stem_chan_d   = 4.6;      // bore diameter (cable Ø 4.4 mm)
-watch_stem_chan_x   = 1.5;      // bore offset from the stem axis toward the front (+x)
-watch_stem_chan_h   = 10;       // height of the entry slot and its flap
-watch_stem_chan_z1  = watch_top_z() - 31;   // top of bore/slot/flap: below the carrier underside plane even at the flap (x = 6.6)
-watch_stem_chan_z0  = watch_stem_chan_z1 - watch_stem_chan_h; // bottom of the entry slot and flap
+// Cable channel in the stem: an open vertical groove (trough) on the front side (+x in print
+// orientation) running the full stem height, so the cable can be laid in from the side (not
+// threaded through: the plug does not fit through a bore). The groove is covered by a foldable
+// flap (thin hinge web along one edge, folds open sideways) and opens at the bottom through
+// the foot plate into a hole in the rack plate (at x = base_w / 2 under the watch columns),
+// so the cable runs straight into the PSU compartment below.
+watch_stem_chan_d   = 4.8;      // groove width (cable Ø 4.4 mm)
+watch_stem_chan_x   = 1.5;      // back wall of the groove (flat at x = 1.5; cable centre at x = 3.7)
+watch_stem_chan_z1  = watch_top_z() - 31;   // top of groove and flap: below the carrier underside plane even at the flap (x = 6.6)
+watch_stem_chan_yc  = watch_stem_chan_x + (watch_stem_r - watch_stem_chan_x) / 2; // groove centre in print orientation x (3.25): rack hole centre offset
 watch_stem_chan_flap_x = 6.6;   // outer face of the flap (flap plate 6.0..6.6, hinge web 4.0..6.0)
+// Cable hole in the rack plate: big enough to push a USB-A plug (12 x 7.5 mm) through,
+// through both layers (the plug cannot pass the 2.1 mm grooves)
+watch_cable_hole_x  = 13.5;     // hole length along rack x (centred at base_w / 2)
+watch_cable_hole_y  = 9.0;      // hole width along rack y (centred on the groove opening)
 watch_proud   = 0.4;            // how far the charging adapter stands above the platform (watch rests on the adapter)
 watch_deck    = 4.7;            // total material under the adapter pocket (rotating tray floor + fixed carrier disc)
 watch_turn_base = 2.0;          // thickness of the fixed carrier disc (lower part of the platform; the stem snap socket needs the depth)
@@ -875,7 +879,7 @@ module watch_tray_head(i) {
 // Honeycomb cells inside the stem (sealed voids): one hex cell on the axis plus a ring of six,
 // vertical, from watch_hc_z0 to watch_hc_z1. The stem stays solid below (foot junction) and
 // above (snap pin at the top), so the joints are unaffected; the slicer simply leaves the voids
-// empty (saves ~0.8 cm3 material per stem). The cable channel (bore + entry slot + foldable
+// empty (saves ~0.8 cm3 material per stem). The cable channel (open groove + foldable
 // flap, see watch_stem_chan_*) is cut through the stem and foot plate in the same difference.
 module watch_stem_hc_cell() {
   R = watch_hc_apothem / cos(30);   // circumscribed radius of the hexagon
@@ -932,20 +936,21 @@ module watch_post(i) {
             cylinder(r1 = watch_stem_detent_r + watch_stem_detent_slope * 0.2,
                      r2 = watch_stem_detent_top_r,
                      h = watch_stem_detent_h + 0.2, $fn = 24);
-      // foldable flap over the cable-channel entry slot: plate (x 6.0..6.6) joined to the
+      // foldable flap over the cable-channel groove: plate (x 6.0..6.6) joined to the
       // stem by a thin hinge web (0.4 mm in y) along its -y edge; folds open sideways
-      translate([6.0, -2.7, watch_stem_chan_z0])
-        cube([0.6, 5.4, watch_stem_chan_h]);
-      translate([4.0, -2.7, watch_stem_chan_z0])
-        cube([2.0, 0.4, watch_stem_chan_h]);
+      // so the cable can be laid into the groove; from the deck top (fin_foot_h) up, so
+      // in the installed position it rests on the rack plate top and never dips into it
+      translate([6.0, -2.7, fin_foot_h])
+        cube([0.6, 5.4, watch_stem_chan_z1 - fin_foot_h]);
+      translate([4.0, -2.7, fin_foot_h])
+        cube([2.0, 0.4, watch_stem_chan_z1 - fin_foot_h]);
     }
     if (watch_stem_honeycomb) watch_stem_honeycomb();
-    // cable channel: vertical bore through stem and foot plate (open at the bottom into
-    // the rack plate hole) plus the entry slot in the stem wall toward the front
-    translate([watch_stem_chan_x, 0, -1])
-      cylinder(d = watch_stem_chan_d, h = watch_stem_chan_z1 + 1, $fn = 32);
-    translate([3.6, -watch_stem_chan_d / 2, watch_stem_chan_z0])
-      cube([2.3, watch_stem_chan_d, watch_stem_chan_h]);
+    // cable channel: open vertical groove on the front side of the stem, through the
+    // foot plate as well (open at the bottom into the rack plate hole); the cable is
+    // laid in from the side under the flap, not threaded through
+    translate([watch_stem_chan_x, -watch_stem_chan_d / 2, -1])
+      cube([4.4, watch_stem_chan_d, watch_stem_chan_z1 + 1]);
   }
 }
 // Assembled watch holder base (stem + carrier disc snapped on, azimuth locked by the detent
@@ -1078,6 +1083,8 @@ assert(watch_stem_chan_z1 <= watch_top_z() - sqrt(2) * watch_plat_t(1) - watch_s
         "Stem cable channel too high (the flap would hit the carrier underside; lower watch_stem_chan_z1)");
 assert(watch_stem_chan_x + watch_stem_chan_d / 2 <= watch_stem_r - 0.5,
         "Stem cable channel too close to the stem surface (decrease watch_stem_chan_x or watch_stem_chan_d)");
+assert(watch_cable_hole_y / 2 <= watch_stem_chan_yc + 1.5,
+        "Rack cable hole too wide (it would cut into the back rib groove of the watch foot)");
 assert(watch_stem_detent_ring_r + watch_stem_detent_r <= watch_stem_r,
         "Stem detent nubs do not fit on the stem top face (decrease watch_stem_detent_ring_r or watch_stem_detent_d)");
 assert(watch_stem_detent_ring_r - (watch_stem_detent_r + watch_stem_detent_fit) >
@@ -1357,9 +1364,10 @@ module base_plate_p() { base_plate(); }
 //  This allows fins and watch holders to be positioned freely along the grooves and
 //  the spacing between them to be chosen freely. The watch holders use one
 //  column each. The grooves are cut only into the upper layer, the groove bottom
-//  is the solid lower layer. Three 6 x 6 mm cable holes through the lower layer only
-//  (at x = base_w / 2 under the watch columns 0, 2, 4) let the watch stem cable
-//  channels through into the PSU compartment below. Plus eight narrow tenons (deck_tenon_w x
+//  is the solid lower layer. Three 13.5 x 9 mm cable holes through both layers
+//  (at x = base_w / 2 under the groove opening of the watch columns 0, 2, 4; big
+//  enough for a USB-A plug) let the watch stem cable channels through into the
+//  PSU compartment below. Plus eight narrow tenons (deck_tenon_w x
 //  tenon_l, grip mm) on the underside for the closed pockets on the
 //  top edge of the PSU walls.
 //  Installed position: tenons at the bottom; print orientation: flipped (rack_plate_p: tenons on top,
@@ -1441,12 +1449,14 @@ module rack_plate() {
     for (s = grooves)
       translate([s[0], s[1], plate_t - 0.01])
         cube([s[2] - s[0], s[3] - s[1], tab_h + 1.01]);
-    // cable holes for the watch stems: 6 x 6 mm through the lower layer only, at x = base_w / 2
-    // under the three watch columns (0, 2, 4); plug a watch holder with its foot centred at
-    // base_w / 2 and its cable exits the stem bore into the PSU compartment below
+    // cable holes for the watch stems: 13.5 x 9 mm through both layers, at x = base_w / 2
+    // under the groove opening of the three watch columns (0, 2, 4); big enough to push a
+    // USB-A plug through. Plug a watch holder with its foot centred at base_w / 2 and its
+    // cable (laid into the stem groove) exits into the PSU compartment below
     for (k = watch_slots)
-      translate([base_w / 2 - 3, watch_col_y(k) - watch_stem_chan_x - 3, -0.01])
-        cube([6, 6, plate_t + 0.02]);
+      translate([base_w / 2 - watch_cable_hole_x / 2,
+                 watch_col_y(k) - watch_stem_chan_yc - watch_cable_hole_y / 2, -0.01])
+        cube([watch_cable_hole_x, watch_cable_hole_y, rack_t + 0.02]);
   }
   plate_tenons(grip, deck_tenon_w);
 }

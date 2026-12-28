@@ -54,8 +54,8 @@
 //   watch_stem_release carrier discs lifted by the pin height watch_stem_pin_h = 1.4 mm: the socket lip clears the stem snap pin, so the disc can be removed intentionally (empty)
 //   watch_stem_turn    carrier discs rotated 45 and 90 degrees around the stem snap-pin axis: the asymmetric detent nubs (0/90/180 degrees) block the rotation (expected solid)
 //   watch_tray_cable   cable (Ø watch_cable) lying on the pocket bottom through the open cable slot of each rotating tray (empty)
-//   watch_stem_cable   cable (Ø watch_cable) through the stem cable channel: down the bore and sideways through the entry slot (empty)
-//   rack_cable         probe block inside each of the three 6 x 6 mm cable holes in the rack plate lower layer (empty)
+//   watch_stem_cable   cable (Ø watch_cable) laid into the open stem cable groove, full height (empty)
+//   rack_cable         probe block inside each of the three cable holes in the rack plate (13.5 x 9 mm, through both layers; empty)
 // organizer.scad is loaded via include: all variables and modules are available, and -D also overrides
 // model parameters (variant tests, e.g. -D drawer_h=140 -D n_slots=4). no_output suppresses the output.
 no_output = 1;
@@ -306,29 +306,24 @@ else if (which == "watch_tray_cable") union() {
         cylinder(d = watch_cable, h = watch_plat_r + 2, $fn = 32);
     }
 }
-// Cable (Ø watch_cable) through the stem cable channel: down the bore (from below the foot
-// plate to the slot top) and sideways through the entry slot (stem print orientation)
+// Cable (Ø watch_cable) laid into the open stem cable groove, full height (stem print
+// orientation; the cable rests on the groove back wall at x = watch_stem_chan_x + watch_cable / 2)
 else if (which == "watch_stem_cable") union() {
   for (i = [1 : 3])
     intersection() {
       watch_post(i);
-      union() {
-        translate([watch_stem_chan_x, 0, -1])
-          cylinder(d = watch_cable, h = watch_stem_chan_z1 + 1, $fn = 32);
-        // sideways through the entry slot only (x 3.6..5.9, from the slot back to just
-        // under the flap; the bore itself is covered by the vertical cable above)
-        translate([3.6, 0, watch_stem_chan_z0 + watch_stem_chan_h / 2]) rotate([0, 90, 0])
-          cylinder(d = watch_cable, h = 2.3, $fn = 32);
-      }
+      translate([watch_stem_chan_x + watch_cable / 2, 0, -1])
+        cylinder(d = watch_cable, h = watch_stem_chan_z1 + 1, $fn = 32);
     }
 }
-// Probe block inside each of the three cable holes in the rack plate lower layer
+// Probe block inside each of the three cable holes in the rack plate (through both layers)
 else if (which == "rack_cable") union() {
   for (k = watch_slots)
     intersection() {
       rack_plate();
-      translate([base_w / 2 - 2.5, watch_col_y(k) - watch_stem_chan_x - 2.5, -0.01])
-        cube([5, 5, plate_t + 0.02]);
+      translate([base_w / 2 - (watch_cable_hole_x - 1) / 2,
+                 watch_col_y(k) - watch_stem_chan_yc - (watch_cable_hole_y - 1) / 2, -0.01])
+        cube([watch_cable_hole_x - 1, watch_cable_hole_y - 1, rack_t + 0.02]);
     }
 }
 else echo(str("Unknown test: ", which));
