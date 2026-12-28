@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.10](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.9...v6.6.10) (2026-12-28)
+
+
+### Bug Fixes
+
+* enlarge watch tray cable slot, add stem cable channel with flap, enlarge PSU compartment ([#32](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/32)) ([850e37a](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/850e37afe47458b5f05daf5cd01fcb5a1fa7cae1))
+
 ## [6.6.9](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.8...v6.6.9) (2026-12-27)
 
 
