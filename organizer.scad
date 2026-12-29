@@ -93,6 +93,8 @@
    Default: "honeycomb_open" = open honeycomb (no skin; both sides
    show the open cells, nothing is printed over cells).
    Option "honeycomb_skin": skin (hex_skin mm) on one side.
+   The drawer always gets a 1-layer inner skin (drawer_skin, thickness hex_skin)
+   so its inside is sealed even with open honeycomb.
 
    Print orientation: every part lies with one face on the print bed. With
    "open honeycomb" the orientation does not matter (through openings). With
@@ -102,7 +104,8 @@
    three PSU walls (front, back, sides) are flipped for printing (modules *_p); the
    front panel already lies with the skin at the bottom. The rack plate is always flipped,
    because its tenons point downwards in the installed position. They cannot be flipped:
-   the base plate (pockets on top), back walls (blade rebate inside), fins
+   the base plate (pockets on top), back walls (blade rebate inside), the drawer back wall
+   (rebates inside - its skin is printed on top), fins
    (cable clamp) and box side walls with rail and stop block.
 
    Cables (v6.6): the USB-C slots (14 x 8 mm, one per slot, centred on the
@@ -285,6 +288,11 @@ hex_t = 1.7; // [0.8:0.1:3]
 hex_border = 10; // [4:1:15]
 // Thickness of the honeycomb skin on the inside (only with "honeycomb with skin"; one layer = 0.2)
 hex_skin = 0.2; // [0.2:0.2:0.8]
+// 1-layer inner skin for the drawer (side walls, back wall, bottom, front panel), independent of
+// wall_style: the inside is sealed even with open honeycomb elsewhere. Thickness = hex_skin
+// (0.2 = one layer); printed on the print bed where possible (drawer_bottom, drawer_side,
+// drawer_front - the back wall keeps its rebates on the bed, see print orientation).
+drawer_skin = true; // [true, false]
 // Smartphone incl. case: [length, height (standing upright), thickness]
 phone = [146, 70, 11];
 // Power bank incl. case: [length, height (standing upright), thickness]
@@ -307,6 +315,8 @@ $fn       = 48;
 // (`use` does not import variables, `include` does).
 hex_cut  = wall_style != "solid";                        // solid variant = no honeycomb
 skin_t   = wall_style == "honeycomb_skin" ? hex_skin : 0;   // honeycomb skin (0 = through openings)
+// Drawer skin: global skin if set, otherwise the drawer's own 1-layer inner skin
+drawer_skin_t = max(skin_t, drawer_skin ? hex_skin : 0);
 
 slot_types = [slot_1, slot_2, slot_3, slot_4, slot_5, slot_6, slot_7, slot_8];
 slot_dev   = [for (i = [0 : n_slots - 1]) slot_types[i]];                     // device per slot
@@ -1195,8 +1205,9 @@ module ext(pts, z0, z1, cut = true) {
 
 // Core with honeycomb skin: skin = "top" (skin at z1, the honeycomb openings at z0 - the surface
 // at z1 is closed), "bottom" (skin at z0), "none" (honeycomb through or none).
-module core_z(pts, z0, z1, skin = "top") {
-  s = skin_t > 0 && $children > 0 ? skin_t : 0;
+// sk = skin thickness (default: global skin_t; the drawer passes drawer_skin_t).
+module core_z(pts, z0, z1, skin = "top", sk = skin_t) {
+  s = sk > 0 && $children > 0 ? sk : 0;
   if (skin == "top" && s > 0) {
     if (z1 - z0 > s + 1e-6) ext(pts, z0, z1 - s) { if ($children > 0) for (i = [0 : $children - 1]) children(i); }
     ext(pts, z1 - s, z1, false);
@@ -1206,7 +1217,7 @@ module core_z(pts, z0, z1, skin = "top") {
   } else
     ext(pts, z0, z1) { if ($children > 0) for (i = [0 : $children - 1]) children(i); }
 }
-module core(pts, t, skin_top = true) { core_z(pts, 0, t, skin_top ? "top" : "bottom") { if ($children > 0) for (i = [0 : $children - 1]) children(i); } }
+module core(pts, t, skin_top = true, sk = skin_t) { core_z(pts, 0, t, skin_top ? "top" : "bottom", sk) { if ($children > 0) for (i = [0 : $children - 1]) children(i); } }
 
 // Rounded plate: an optional 2D child (e.g. hex_2d) is cut out of the core footprint
 // before extruding, in 2D (see ext).
@@ -1218,7 +1229,8 @@ module core(pts, t, skin_top = true) { core_z(pts, 0, t, skin_top ? "top" : "bot
 // flat = true: flat underside (edges sharp), only the top edges are rounded (
 // front panel - otherwise the rounding tubes would touch the plate top only tangentially).
 // skin_top: side of the honeycomb skin (see core) - true = top side (z = t).
-module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, true, true], er) {
+// sk: skin thickness (default: global skin_t; the drawer passes drawer_skin_t).
+module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, true, true], er, sk = skin_t) {
   re = is_undef(er) ? t / 2 : er;    // edge radius (default t/2: edges rounded across the full thickness)
   if (round_edges && !flat) {
     rrm = max(rr, re);                                           // corner centres = corners of the reduced footprint
@@ -1230,7 +1242,7 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
         if ($children > 0) for (i = [0 : $children - 1]) children(i);
       }
     core(rrect4(ex0 ? re : 0, ey0 ? re : 0, L - (ex1 ? re : 0), D - (ey1 ? re : 0),
-                ex0 && ey0 ? R : 0, ex1 && ey0 ? R : 0, ex1 && ey1 ? R : 0, ex0 && ey1 ? R : 0), t, skin_top) {
+                ex0 && ey0 ? R : 0, ex1 && ey0 ? R : 0, ex1 && ey1 ? R : 0, ex0 && ey1 ? R : 0), t, skin_top, sk) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
     tx0 = ex0 ? rrm : 0;  tx1 = L - (ex1 ? rrm : 0);              // tubes: at rounded corners up to the corner centre
@@ -1249,11 +1261,11 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
   } else if (round_edges) {
     rrm = max(rr, re);
     R  = rrm - re;
-    core_z(rrect(L, D, rrm, 0), 0, t - re, skin_top ? "none" : "bottom") {   // full footprint up to t/2, sharp underside
+    core_z(rrect(L, D, rrm, 0), 0, t - re, skin_top ? "none" : "bottom", sk) {   // full footprint up to t/2, sharp underside
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
     translate([0, 0, t - re]) {
-      core_z(rrect(L, D, rrm, re), 0, re, skin_top ? "top" : "none") {       // core top
+      core_z(rrect(L, D, rrm, re), 0, re, skin_top ? "top" : "none", sk) {       // core top
         if ($children > 0) for (i = [0 : $children - 1]) children(i);
       }
       tube_x(re, rrm, L - rrm, re, 0);                                 // edges
@@ -1265,7 +1277,7 @@ module rbox(L, D, t, rr, flat = false, skin_top = true, edges = [true, true, tru
         else translate([c[0], c[1], 0]) sphere(d = 2 * re, $fn = 12);
     }
   } else
-    core(rrect(L, D, rr, 0), t, skin_top) {
+    core(rrect(L, D, rr, 0), t, skin_top, sk) {
       if ($children > 0) for (i = [0 : $children - 1]) children(i);
     }
 }
@@ -1816,7 +1828,9 @@ module drawer_front() {
              [xr, d_front - fit / 2 + pk, xr + dwt + fit, body_h + fit / 2 + pk],      // side wall right
              [xl + dwt + fit, yb - fit / 2, xr, yb + dt + fit / 2]];                   // tongue of the bottom
   difference() {
-    rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false) {
+    // inner skin at z = 0 (back face = drawer inside, on the print bed), 1 layer,
+    // independent of wall_style
+    rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false, sk = drawer_skin_t) {
       if (hex_cut)
         hex_2d(hex_border, panel_w - hex_border, hex_border, panel_h - hex_border,
                concat(grow(pockets, 1.5), [handle_rect()]));
@@ -1834,7 +1848,8 @@ module drawer_front() {
 module drawer_bottom() {
   difference() {
     union() {
-      rbox(body_w, body_d, dt, 3, edges = no_round) {
+      // inner skin (top face = drawer inside), 1 layer, independent of wall_style
+      rbox(body_w, body_d, dt, 3, edges = no_round, sk = drawer_skin_t) {
         if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, body_d - hex_border);
       }
       // Tongue: in the plane of the bottom, reaches (pk_d - fit) in front of the front edge into the front panel pocket,
@@ -1870,7 +1885,8 @@ module drawer_side_dir(r = false) {
   hy1 = d_h - notch_h - hex_t + 0.5;
   difference() {
     union() {
-      rbox(dside_len, d_h, dwt, 3, edges = top_round) {
+      // inner skin (z = dwt = drawer inside), 1 layer, independent of wall_style
+      rbox(dside_len, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
         if (hex_cut) {
           if (r) mirror([1, 0, 0]) translate([-dside_len, 0, 0]) hex_2d(hex_border, dside_len - hex_border, hex_border, hy1);
           else hex_2d(hex_border, dside_len - hex_border, hex_border, hy1);
@@ -1897,7 +1913,9 @@ module drawer_side_r()    { drawer_side_dir(true); }                            
 module drawer_back() {
   hy1 = d_h - notch_h - hex_t + 0.5;   // honeycomb up to 5 mm below the top edge: one more row (see drawer_side_dir)
   difference() {
-    rbox(body_w, d_h, dwt, 3, edges = top_round) {
+    // inner skin (z = dwt = drawer inside), 1 layer, independent of wall_style;
+    // not flipped for printing (rebates at the ends inside, see print orientation)
+    rbox(body_w, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
       if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1);
     }
     for (sx = [0, 1])
@@ -2092,13 +2110,17 @@ function drawer_z() = plate_t;                       // drawer bottom edge in th
 //  whose skin would otherwise lie on top; without skin (open honeycomb, solid) they remain in
 //  installed position. Exception: rack plate: its tenons point downwards in the installed position
 //  and must point upwards when printing - it is always flipped.
+//  The drawer parts (drawer bottom, drawer side walls) flip with their own 1-layer inner skin
+//  (drawer_skin_t, drawer_skin) even with open honeycomb elsewhere, so the skin is printed
+//  directly on the bed; the drawer back wall is the exception (see below).
 //  Flipped: plates (honeycomb skin on top), rack plate (always), drawer bottom
 //  (groove = recess, catch tabs in the plate plane), side walls of the
 //  drawer (forks in the wall plane), PSU walls left and right
 //  (slots through), box side walls without rail and stop block
 //  (with_rails = false). The front panel already lies with the skin at the bottom.
 //  Not flipped: base plate (pockets on top, skin at the bottom), back walls (blade
-//  rebate at the ends inside: the ends would float above the bed),
+//  rebate at the ends inside: the ends would float above the bed), the drawer back wall
+//  (same reason: rebates at the ends inside - its inner skin is printed on top),
 //  fins (foot and cable clamp protrude above the blade plane), box side walls
 //  with rail and stop block.
 //  bed_flip(ymax, t): ymax = largest y coordinate of the part body, t = thickness; the flipped
@@ -2107,14 +2129,16 @@ function drawer_z() = plate_t;                       // drawer bottom edge in th
 //  (tenons y = 0 .. tenon_h, body above) and only then flipped if necessary.
 // ======================================================================
 module bed_flip(ymax, t) { if (skin_t > 0) translate([0, ymax, t]) rotate([180, 0, 0]) children(); else children(); }
+// Drawer parts flip with their own inner skin (drawer_skin_t), even with open honeycomb elsewhere
+module drawer_bed_flip(ymax, t) { if (drawer_skin_t > 0) translate([0, ymax, t]) rotate([180, 0, 0]) children(); else children(); }
 module plate_p()             { bed_flip(base_d, plate_t) plate(); }
 module base_plate_p()        { base_plate(); }                     // do not flip: pockets on top, skin at the bottom
-module drawer_bottom_p()     { bed_flip(body_d, dt) drawer_bottom(); }
+module drawer_bottom_p()     { drawer_bed_flip(body_d, dt) drawer_bottom(); }
 module psu_wall_side_p()     { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_side(); }
 module psu_wall_front_p()    { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_front(); }
 module psu_wall_back_p()     { bed_flip(pw_h + tenon_h, wall) translate([0, tenon_h, 0]) psu_wall_back(); }
-module drawer_side_p()       { bed_flip(d_h, dwt) drawer_side(); }
-module drawer_side_r_p()     { bed_flip(d_h, dwt) drawer_side_r(); }
+module drawer_side_p()       { drawer_bed_flip(d_h, dwt) drawer_side(); }
+module drawer_side_r_p()     { drawer_bed_flip(d_h, dwt) drawer_side_r(); }
 module wall_side_p()         { if (with_rails) translate([0, tenon_h, 0]) wall_side();     else bed_flip(dw_h + tenon_h, wall) translate([0, tenon_h, 0]) wall_side(); }
 module wall_side_r_p()       { if (with_rails) translate([0, tenon_h, 0]) wall_side_r(); else bed_flip(dw_h + tenon_h, wall) translate([0, tenon_h, 0]) wall_side_r(); }
 // remaining printed parts: print orientation = part coordinates (structure on the inner face or behind the blade)
