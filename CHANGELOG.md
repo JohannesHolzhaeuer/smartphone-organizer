@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.8.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.5...v6.8.0) (2026-12-29)
+
+
+### Features
+
+* seal the drawer inside with a 1-layer inner skin ([#54](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/54)) ([216b79c](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/216b79c7391e564c9fb92db08848835793a0f72c))
+
 ## [6.7.5](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.4...v6.7.5) (2026-12-29)
 
 
