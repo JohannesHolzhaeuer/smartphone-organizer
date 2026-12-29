@@ -1704,11 +1704,19 @@ module fin(h, ring = true, shift = 0) {
   zc  = fin_holder_zc(shift);
   difference() {
     union() {
-      // honeycomb cells in the blade (2D in the core), full height [0, h - hex_t]:
-      // cells stay hex_t clear of the bottom and top edges (one more row than before)
+      // honeycomb cells in the blade (2D in the core), rows centred in the blade
+      // height: the row pattern is offset so that the solid margins below the first
+      // row and above the last row are equal (bottom-anchored rows sat too low).
+      // hex_centers counts rows from the area bottom, so the start is shifted by
+      // half the leftover height after fitting the maximum number of rows.
       translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re, sharp_front = with_holder) {
-        if (hex_cut && h > hex_c + 3 * hex_t)
-          hex_2d(hex_border, fin_len - hex_border, 0, h - hex_t);
+        if (hex_cut && h > hex_c + 3 * hex_t) {
+          dy_ = (hex_c + hex_t) * sqrt(3) / 2;                    // row spacing
+          R_  = hex_c / sqrt(3);                                  // cell corner radius
+          n_  = floor((h - 2 * hex_t - 2 * R_) / dy_) + 1;        // rows that fit
+          v0_ = (h - 2 * R_ - (n_ - 1) * dy_) / 2 - hex_t;        // centred start
+          hex_2d(hex_border, fin_len - hex_border, v0_, h);
+        }
       }
       for (k = [0 : fin_tabs - 1]) {                                           // foot per column: foot plate + narrow ribs
         x0 = fin_tab_x(k);
