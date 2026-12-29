@@ -2,7 +2,7 @@
 
 Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 tablet (10")** in cases, standing side by side on their long edges and leaning to the right against the next fin. Footprint **230 × 165 mm**, built for **Bambu Lab P1S / X1C**, modeled in **OpenSCAD 2026.11**.
 
-Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
+Every part is printed individually and flat, then only plugged together – no screws or glue. Plates, walls, fins, and drawer use an open honeycomb structure; the drawer additionally has a 1-layer skin on its inside (printed on the bed). Only `drawer_back` needs supports: its inner skin lies on the bed, so the two rebate ends float 1.8 mm above it. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
 
 **Standard volume:** 960.8 cm³ (23 parts, 17 different printed parts). **With the three optional watch holders:** 1041.5 cm³ (32 parts, 26 different printed parts; watch holders 80.7 cm³).
 
@@ -27,7 +27,7 @@ Each plate is a separate Bambu Studio file in `plates/`. Printer settings (P1S 0
 
 Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 
-**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports**. Use a brim (approx. 5 mm) for the three upright watch stems. All other parts print flat without brim – the carrier discs print face down (socket mouth toward the bed) and the trays lie flat with the pocket opening up. Remove dust from pockets, sockets, and joints before assembly.
+**Print settings:** 0.2 mm layers, 2 wall loops, 15 % infill, **no supports** (except `drawer_back`: supports under the two floating rebate ends). Use a brim (approx. 5 mm) for the three upright watch stems. All other parts print flat without brim – the carrier discs print face down (socket mouth toward the bed) and the trays lie flat with the pocket opening up. Remove dust from pockets, sockets, and joints before assembly.
 
 ## Assembly and Use
 
