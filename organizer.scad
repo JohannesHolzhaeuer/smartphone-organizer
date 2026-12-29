@@ -205,8 +205,9 @@ slot_8 = "none"; // [none:empty, pbank:power bank, phone:smartphone, tablet:tabl
 drawer_levels = 1; // [1:1:4]
 // Height of one drawer level in mm (incl. base plate)
 drawer_h = 100; // [60:5:160]
-// Drawer on rollers (4 loose rollers in forks on the side walls)
-with_rollers = true;
+// Drawer on rollers (4 loose rollers in forks on the side walls); without rollers the
+// drawer runs directly on the plate, still guided by the side rails and the pull-out stop
+with_rollers = false;
 // Pull-out stop (catch tabs on the drawer bottom, stop blocks and rails on the box walls)
 with_stop = true;
 
@@ -1021,7 +1022,7 @@ dz0      = dt - chan_d;                      // wall bottom edge in the drawer b
 dchan_w  = dwt + chan_slack;     // groove in the drawer bottom
 body_w   = base_w - 2 * rim_w - 2 * wall - 6;   // 188 (3 mm clearance per side to the box walls)
 body_d   = base_d - 20;                      // insertion depth: 125
-body_h   = drawer_h - plate_t - 1 - lift - dz0;   // height of the drawer body: 82 (with rollers)
+body_h   = drawer_h - plate_t - 1 - lift - dz0;   // height of the drawer body: 94 (without rollers)
 dx0      = (base_w - body_w) / 2;            // 11
 panel_w  = base_w - 1;                       // 209 (0.5 mm clearance per side)
 panel_h  = drawer_h - plate_t - 1 - (with_rollers ? panel_gap : 0);   // 96 (with rollers 94: 1 mm clearance to the plate above, panel_gap below)
