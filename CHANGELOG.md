@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.0...v6.7.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* use one more honeycomb row in the PSU box walls ([#44](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/44)) ([38a6d92](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/38a6d92096509fe7ae0d61d630d5963aaaf309ba))
+
 ## [6.7.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.14...v6.7.0) (2026-12-29)
 
 
