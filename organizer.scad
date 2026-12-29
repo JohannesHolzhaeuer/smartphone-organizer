@@ -1493,7 +1493,7 @@ module rack_plate() {
 //         wall. The footprint is axis-symmetric; the rounding tubes are not
 //         mirrored (they touch the core only tangentially, mirroring would degenerate them).
 // ======================================================================
-module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = [], avoid_extra = [], mir = false, slot_gap = 1.5, slot_frame = 0, pocket_w = deck_pocket_w) {
+module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = [], avoid_extra = [], mir = false, slot_gap = 1.5, slot_frame = 0, pocket_w = deck_pocket_w, pocket_margin = 1.5) {
   c = 1;                                        // chamfer of the tenons
   ha = len(hex_area) ? hex_area : [hex_border, hex_border, L - hex_border, h - hex_border];
   tp3 = mir ? [for (tp = tpos) L - tp] : tpos;                 // tenons and pockets (3D)
@@ -1501,7 +1501,7 @@ module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = []
   // omit cells around the slots (except with frames) and the pockets on the top edge
   avoid = concat(avoid_extra,
     slot_frame > 0 ? [] : [for (s = slots) [s[0] - s[2] / 2 - slot_gap, s[1] - s[3] / 2 - slot_gap, s[0] + s[2] / 2 + slot_gap, s[1] + s[3] / 2 + slot_gap]],
-    [for (tp = tpos) [tp - tenon_l / 2 - fit_tenon / 2 - 1.5, h - notch_h - 1.5, tp + tenon_l / 2 + fit_tenon / 2 + 1.5, h + 1.5]]);
+    [for (tp = tpos) [tp - tenon_l / 2 - fit_tenon / 2 - pocket_margin, h - notch_h - pocket_margin, tp + tenon_l / 2 + fit_tenon / 2 + pocket_margin, h + pocket_margin]]);
   difference() {
     union() {
       difference() {
@@ -1590,16 +1590,22 @@ module wall_side_r()          { wall_side_dir(true); }                          
 // Front wall: USB-C slots (one per slot, centred on the wall); back wall:
 // mains cable hole (C7) on the right; left and right walls are the same smooth honeycomb part (psu_wall_side),
 // the right one is rotated by 180 degrees about the vertical axis in the assembly (stand_right).
+// Honeycomb area of the PSU walls: up to notch_h + hex_t below the top edge (like the
+// drawer box side walls), so the walls carry one more honeycomb row (4 instead of 3 at
+// pw_h = 45). The pockets on the top edge remain free (avoid in wall, pocket_margin
+// 1.0 mm instead of 1.5 mm so the top row fits); the cable slots keep their solid
+// frames (slot_frame).
+function psu_hex_area(L) = [hex_border, hex_border, L - hex_border, pw_h - notch_h - hex_t + 1.0];
 module psu_wall_front() {
   L = base_w - 2 * rim_w;
   // rebate at the ends (rebate = true) for the side walls; full honeycomb wall with solid frame around the holes
-  wall(L, pw_h, wall, tp_long_o, true, usb_slot_list(), true, [], [], false, 1.5, cable_frame);   // PSU box, front (USB)
+  wall(L, pw_h, wall, tp_long_o, true, usb_slot_list(), true, psu_hex_area(L), [], false, 1.5, cable_frame, deck_pocket_w, 1.0);   // PSU box, front (USB)
 }
 module psu_wall_back() {
   L = base_w - 2 * rim_w;
-  wall(L, pw_h, wall, tp_long_o, true, c7_slot_list(), true, [], [], false, 1.5, cable_frame);    // PSU box, back (C7 right)
+  wall(L, pw_h, wall, tp_long_o, true, c7_slot_list(), true, psu_hex_area(L), [], false, 1.5, cable_frame, deck_pocket_w, 1.0);    // PSU box, back (C7 right)
 }
-module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c); }                  // PSU box, left and right (same part)
+module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c, false, [], true, psu_hex_area(side_closed), [], false, 1.5, 0, deck_pocket_w, 1.0); }  // PSU box, left and right (same part)
 
 // ======================================================================
 //  Fin in print orientation: blade x = 0..fin_len, y = fin_base_h..fin_base_h+h, z = 0..fin_t;
