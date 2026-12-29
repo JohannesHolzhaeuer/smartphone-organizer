@@ -11,15 +11,16 @@
     plate_3.3mf    Right side wall of the drawer box (mirrored) + drawer front panel
     plate_4.3mf    Bottom + left side wall of the drawer
     plate_5.3mf    Back wall + right side wall of the drawer (mirrored)
-    plate_6.3mf    Plate (power-supply compartment)
-    plate_7.3mf    4 walls of the power-supply box (front with USB slot holes, back with
+    plate_6.3mf    Open lid: U-shaped channel frame, pushed onto the side and back wall tops
+    plate_7.3mf    Plate (power-supply compartment)
+    plate_8.3mf    4 walls of the power-supply box (front with USB slot holes, back with
                     C7 power cable hole on the right, 2x the same side wall)
-    plate_8.3mf    Rack plate (honeycomb layer + groove layer with 15 continuous grooves,
+    plate_9.3mf    Rack plate (honeycomb layer + groove layer with 15 continuous grooves,
                     two honeycomb rows between the groove columns, with tenons on the
                     underside, flipped for printing)
-    plate_9.3mf    4 fins
-    plate_10.3mf   3 fins (including the tall tablet fin)
-    plate_11.3mf   3 watch holder stems (upright, groove foot, honeycomb stem with a 45-degree
+    plate_10.3mf   4 fins
+    plate_11.3mf   3 fins (including the tall tablet fin)
+    plate_12.3mf   3 watch holder stems (upright, groove foot, honeycomb stem with a 45-degree
                     top face and a locating peg), 3 flat carrier discs (face down, peg recess,
                     snap pin, detent nubs), all for Galaxy Watch 7 / Withings ScanWatch /
                     Xplora Kidzi; plus 3 rotating adapter trays, flat, with adapter pocket + cable slot
@@ -35,7 +36,7 @@
   0.20mm Standard, Bambu PLA Basic); other profiles via -PrinterId/-ProcessId/-FilamentId.
   Plate names must not contain any of the characters <>:/\|?* (Bambu Studio rejects them otherwise).
 
-  Stack additional drawer level(s) below (each level = 5 plates):
+  Stack additional drawer level(s) below (each level = 6 plates):
                                 pwsh -File .\make_3mf.ps1 -DrawerLevels 2
 #>
 param(
@@ -64,8 +65,8 @@ $exclClear = 6.0
 
 # Print plan: each plate = list of parts (STL name without extension, display name).
 # All parts lie flat (print orientation), the plates are stacked along Y.
-# Base set: 1 drawer level (5 plates), power-supply box (2), rack (3);
-# each additional drawer level (-DrawerLevels) adds 5 plates.
+# Base set: 1 drawer level (6 plates), power-supply box (2), rack (3);
+# each additional drawer level (-DrawerLevels) adds 6 plates.
 $plates = [System.Collections.Generic.List[object]]::new()
 for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
   $plates.Add(@{ name = ("Plate: Base plate - Drawer level {0}" -f $lvl); items = @(
@@ -82,6 +83,8 @@ for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
   $plates.Add(@{ name = ("Plate: Drawer {0} - Back wall + Side wall" -f $lvl); items = @(
       @{ stl = 'drawer_back'; label = ("Drawer back wall {0}" -f $lvl) },
       @{ stl = 'drawer_side_r'; label = ("Drawer side wall {0} right (mirrored)" -f $lvl) } ) })
+  $plates.Add(@{ name = ("Plate: Drawer {0} - Lid (open frame)" -f $lvl); items = @(
+      @{ stl = 'drawer_lid'; label = ("Drawer lid {0} (open frame)" -f $lvl) } ) })
 }
 $plates.Add(@{ name = 'Plate: Plate - Power-supply compartment'; items = @(
     @{ stl = 'plate'; label = 'Plate power-supply compartment' } ) })

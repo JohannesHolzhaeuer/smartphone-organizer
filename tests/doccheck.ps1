@@ -84,8 +84,8 @@ foreach ($p in $parts) { if ($readme -notmatch [regex]::Escape($p)) { Fail "READ
 
 $mk = Read-Text 'make_3mf.ps1'
 $plateCount = ([regex]::Matches($mk, "\`$plates\.Add\(")).Count
-if ($plateCount -lt 11) { Fail "make_3mf.ps1: expected at least 11 plate definitions, found $plateCount" }
-for ($i = 1; $i -le 11; $i++) {
+if ($plateCount -lt 12) { Fail "make_3mf.ps1: expected at least 12 plate definitions, found $plateCount" }
+for ($i = 1; $i -le 12; $i++) {
   if ($readme -notmatch [regex]::Escape("plate_$i.3mf")) { Fail "README.md: plate file not documented: plate_$i.3mf" }
 }
 if ($readme -notmatch 'smartphone-organizer_v\d+\.\d+\.3mf') { Fail 'README.md: combined 3MF project file not documented' }
@@ -125,5 +125,5 @@ if ($errors.Count -gt 0) {
   Write-Host "DOCCHECK: FAILED ($($errors.Count) errors)"
   exit 1
 }
-Write-Host "DOCCHECK: OK (README, CHANGELOG, $($shotNames.Count) images, $($parts.Count) parts, 11 plates, version $verTxt)"
+Write-Host "DOCCHECK: OK (README, CHANGELOG, $($shotNames.Count) images, $($parts.Count) parts, 12 plates, version $verTxt)"
 exit 0

@@ -23,6 +23,7 @@
 //   drawer_stop    drawer 3 mm beyond the stop: only the catch tabs against the
 //                  stop blocks (expected > 0, otherwise the pull-out stop is missing)
 //   drawer_parts   drawer parts against each other (empty)
+//   drawer_lid     open lid channel over the side and back wall tops (empty)
 //   two_levels     second drawer level: tenons of the walls above in the pockets of the walls below (empty)
 //   engage_stack   tenon volume of the power-supply walls under the power-supply plate, in the pockets of the
 //                  drawer box walls below (expected approx. 0.7 cm^3, narrow tenons)
@@ -122,6 +123,10 @@ else if (which == "drawer") intersection() { drawer_at(-(panel_t - rim_w)); unio
 else if (which == "drawer_pushed") intersection() { drawer_at(4 - (panel_t - rim_w)); union() { lv_drawer_plate(); lv_drawer_walls(); } }
 else if (which == "drawer_parts") intersection() {
   union() { drawer_front_placed(); drawer_bottom_placed(); }
+  union() { drawer_left_placed(); drawer_right_placed(); drawer_back_placed(); }
+}
+else if (which == "drawer_lid") intersection() {
+  drawer_lid_placed();
   union() { drawer_left_placed(); drawer_right_placed(); drawer_back_placed(); }
 }
 // at the stop (pulled out stop_travel): free - the catch tabs only touch the stop blocks

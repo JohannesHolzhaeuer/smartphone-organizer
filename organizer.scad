@@ -176,7 +176,7 @@
 
 /* [Output] */
 // Part to print. "Assembly" shows everything (preview only); to print, choose a part and download it as STL.
-part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with snap pin), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, snap socket, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with snap pin), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, snap socket, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with snap pin), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, snap socket, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, roller:Roller]
+part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with snap pin), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, snap socket, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with snap pin), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, snap socket, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with snap pin), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, snap socket, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, drawer_lid:Drawer lid (open frame, pushed onto the wall tops), roller:Roller]
 // Show devices in assembly
 show_devices = true;
 
@@ -1036,6 +1036,14 @@ d_h      = body_h - dz0;                     // wall height of the drawer: 80
 d_front  = panel_t - pk_d + fit;             // side wall start (in the front panel pocket): 1.1
 d_back   = panel_t + body_d - dwt / 2 - fit; // side wall end (in the back wall rebate): 127.4
 dside_len = d_back - d_front;                // 125.3
+// Open lid: U-shaped channel frame pushed onto the side and back wall tops from above
+// (front open, so the drawer can still be pulled by the front panel). The channel
+// (hat section) wraps each wall top: slot = wall thickness + fit per side, two legs
+// and a web on top; the web bridges the slot when printing flat (no supports).
+lid_leg_h = 3;                               // leg height of the channel (down the wall tops)
+lid_web_t = 1.5;                             // web thickness on top of the legs
+lid_leg_w = 1.8;                             // leg width
+lid_y0    = 1;                               // front end of the side rails (1 mm behind the front panel back face)
 // Roller centre in station z: the roller stands roller_d / 2 above the plate top
 roller_cz = plate_t + roller_d / 2;                    // 9
 fork_cy   = roller_cz - plate_t - dz0 - lift;         // roller axis in side wall coordinates (height): -8
@@ -1852,6 +1860,28 @@ module drawer_back() {
   }
 }
 
+// Open lid in print orientation (drawer-bottom coordinates: x 0..body_w, y 0..body_d,
+// legs on the bed, web on top): U-shaped channel frame over the side and back wall
+// tops, front open. The slot (wall thickness + fit per side) slides over the 3 mm wall
+// tops; the legs grip the inner and outer faces, the web bridges the slot (3.2 mm)
+// when printing flat. In the assembly the lid sits on the wall tops (z = lift + body_h).
+module drawer_lid() {
+  slot = dwt + 2 * fit;                       // channel slot over the wall top
+  // Side rails: channel along y from lid_y0 to the back wall inner face
+  for (sx = [0, 1]) {
+    xo = sx ? body_w - dwt - fit : -fit;      // outer edge of the slot
+    translate([xo - lid_leg_w, lid_y0, 0]) cube([lid_leg_w, body_d - dwt - lid_y0, lid_leg_h]);
+    translate([xo + slot, lid_y0, 0]) cube([lid_leg_w, body_d - dwt - lid_y0, lid_leg_h]);
+    translate([xo - lid_leg_w, lid_y0, lid_leg_h]) cube([slot + 2 * lid_leg_w, body_d - dwt - lid_y0, lid_web_t]);
+  }
+  // Back rail: channel along x over the back wall top (full width, corners included)
+  yo = body_d - dwt - fit;                    // outer edge of the slot
+  xw = body_w + 2 * fit + 2 * lid_leg_w;      // from the left outer leg to the right outer leg
+  translate([-lid_leg_w - fit, yo - lid_leg_w, 0]) cube([xw, lid_leg_w, lid_leg_h]);
+  translate([-lid_leg_w - fit, yo + slot, 0]) cube([xw, lid_leg_w, lid_leg_h]);
+  translate([-lid_leg_w - fit, yo - lid_leg_w, lid_leg_h]) cube([xw, slot + 2 * lid_leg_w, lid_web_t]);
+}
+
 // ======================================================================
 //  Roller in print orientation: disc (roller_d x roller_t) on the print bed,
 //  hub (hub_d, bore hub_bore) upwards, at the end the mushroom head (cap_d) with
@@ -1981,6 +2011,7 @@ module drawer_bottom_placed(e = 0) { translate([dx0, panel_t, lift - e]) drawer_
 module drawer_left_placed(e = 0)   { translate([dx0 - e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) drawer_side(); }                // left
 module drawer_right_placed(e = 0)  { translate([dx0 + body_w + e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-dside_len, 0, 0]) drawer_side_r(); }   // right (mirror image, mounted rigidly)
 module drawer_back_placed(e = 0)   { translate([dx0, panel_t + body_d + e, dz0 + lift]) rotate([90, 0, 0]) drawer_back(); }  // back
+module drawer_lid_placed(e = 0)    { translate([dx0, panel_t, lift + body_h + e]) drawer_lid(); }                          // open lid on the wall tops
 // Roller in the fork (side = -1 left, +1 right): disc inside next to the fork, hub through the fork hole, mushroom head outside behind it
 module roller_placed(ry, side) {
   x0 = side < 0 ? dx0 + dwt + roller_gap + roller_t : dx0 + body_w - dwt - roller_gap - roller_t;
@@ -1999,6 +2030,7 @@ module drawer_assembly(e = 0) {
   drawer_left_placed(e);
   drawer_right_placed(e);
   drawer_back_placed(e);
+  drawer_lid_placed(e);
   rollers_placed();
 }
 function drawer_z() = plate_t;                       // drawer bottom edge in the box
@@ -2047,6 +2079,7 @@ module rack_plate_p()        { translate([0, rack_d, rack_t]) rotate([180, 0, 0]
 module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
 module drawer_front_p()      { drawer_front(); }
 module drawer_back_p()       { drawer_back(); }
+module drawer_lid_p()        { drawer_lid(); }      // print orientation = module coordinates (legs on the bed)
 module fin_p()               { fin_std(); }
 module fin_rear_p()          { fin_tab(); }
 module roller_p()            { roller(); }
@@ -2090,6 +2123,7 @@ module layout() {
     translate([xc, yd1, 0]) drawer_back_p();
     translate([xc, yd2, 0]) drawer_side_p();
     translate([xc, yd3, 0]) drawer_side_r_p();
+    translate([xc, yd3 + dside_ph + g, 0]) drawer_lid_p();
     if (with_rollers)
       for (i = [0 : 3])                                                     // rollers
         translate([xc + dside_len + g + 12 + i * 18, yd3 + dside_ph + g + 10, 0]) roller_p();
@@ -2137,7 +2171,7 @@ echo(str("Part: ", part, "   Rack depth: ", rack_d, " mm (box depth ", base_d, "
 echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, back wall of drawer box x", drawer_levels,
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
-         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
+         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", drawer lid (open frame) x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
 echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a snap pin), a flat carrier disc Ø", watch_plat_d, " mm (snap socket, snap pin, 4 detent nubs) that snaps onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
@@ -2169,6 +2203,7 @@ module output() {
   else if (part == "drawer_side")  color("#b9c0c7") drawer_side_p();
   else if (part == "drawer_side_r") color("#b9c0c7") drawer_side_r_p();
   else if (part == "drawer_back")  color("#b9c0c7") drawer_back_p();
+  else if (part == "drawer_lid")   color("#b9c0c7") drawer_lid_p();
   else if (part == "roller")       color("#b9c0c7") roller_p();
 
   else if (part == "layout")        layout();
