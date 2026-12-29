@@ -1286,18 +1286,40 @@ function any_hit(cu, cv, R, avoid, i = 0) =
 //  thickness d). Cells that touch one of the "avoid" areas [u0,v0,u1,v1]
 //  are omitted (cable holes, pockets, slots).
 // ======================================================================
-// Centres of all cells in the area u in [u0,u1], v in [v0,v1]; the rows start at the bottom edge v0.
-// Cells that touch one of the "avoid" areas [u0,v0,u1,v1] are omitted (cable holes, pockets, slots).
+// Centres of all cells in the area u in [u0,u1], v in [v0,v1]. The pattern is
+// centred in the area: half of the leftover space (area minus fitted pattern)
+// goes to each side, in u and in v, so the margins at the lower and upper edge
+// are equal. Cells that touch one of the "avoid" areas [u0,v0,u1,v1] are
+// omitted (cable holes, pockets, slots) - checked after the centring shift.
+// Centring is only kept per axis if it does not drop cells (near avoid areas
+// a shift can push a cell into a forbidden zone); among the four shift
+// combinations (both, u only, v only, none) the one with the most cells wins,
+// ties preferring more centring.
 function hex_centers(u0, u1, v0, v1, avoid = []) =
   let (R = hex_c / sqrt(3), p = hex_c + hex_t, dy = p * sqrt(3) / 2,
        nx = floor((u1 - u0 - 2 * hex_t) / p), ny = floor((v1 - v0 - 2 * hex_t - 2 * R) / dy),
-       eps = 1e-3)                              // tolerance against rounding errors at the boundaries
-    [for (j = [0 : ny], i = [0 : nx + 1])
-      let (cu = u0 + hex_t + hex_c / 2 + i * p + (j % 2 ? p / 2 : 0),
-           cv = v0 + hex_t + R + j * dy)
-      if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
-          cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps && !any_hit(cu, cv, R, avoid))
-      [cu, cv]];
+       eps = 1e-3,                              // tolerance against rounding errors at the boundaries
+       raw = [for (j = [0 : ny], i = [0 : nx + 1])
+         let (cu = u0 + hex_t + hex_c / 2 + i * p + (j % 2 ? p / 2 : 0),
+              cv = v0 + hex_t + R + j * dy)
+         if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
+             cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps)
+         [cu, cv]],
+       // shift by half the slack on the far side (the near side starts at the bound)
+       sx = len(raw) ? ((u1 - hex_t) - max([for (c = raw) c[0] + hex_c / 2])) / 2 : 0,
+       sy = len(raw) ? ((v1 - hex_t) - max([for (c = raw) c[1] + R])) / 2 : 0,
+       cells_at = function(offx, offy)
+         [for (c = raw)
+           let (cu = c[0] + offx, cv = c[1] + offy)
+           if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
+               cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps && !any_hit(cu, cv, R, avoid))
+           [cu, cv]],
+       lists = [cells_at(sx, sy), cells_at(sx, 0), cells_at(0, sy), cells_at(0, 0)],
+       counts = [for (l = lists) len(l)],
+       maxc = max(counts))
+    counts[0] == maxc ? lists[0] :
+    counts[1] == maxc ? lists[1] :
+    counts[2] == maxc ? lists[2] : lists[3];
 
 // Honeycomb as 2D area (points top/bottom). Subtracted from the
 // footprint before extruding - one node instead of hundreds of prism cuts.
@@ -1417,20 +1439,30 @@ function rack_hex_centers() =
               hi = i >= fin_tabs - 1 ? v1 : min(v1, blocks[i + 1][0]))
          if (hi - lo > 1e-6) [lo, hi]])
          b,
-       maxi = ceil((u1 - u0) / p) + 2)
-    [for (band = bands)
-      let (lo = band[0], hi = band[1], H = hi - lo,
-           n = (H >= 2 * R + 2 * clr) ? floor((H - 2 * clr - 2 * R) / dy) + 1 : 0,
-           mid = (lo + hi) / 2)
-      for (r = [0 : n - 1])
-        let (cv = mid + (r - (n - 1) / 2) * dy,
-             stag = (r % 2) * p / 2)
-        for (i = [0 : maxi])
-          let (cu = u0 + hex_t + hex_c / 2 + i * p + stag)
-          if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
-              cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps &&
-              !any_hit(cu, cv, R, av))
-          [cu, cv]];
+        maxi = ceil((u1 - u0) / p) + 2,
+        // rows are centred in each free band (cv around the band middle);
+        // columns are centred in u the same way (half the slack on each side)
+        raw = [for (band = bands)
+          let (lo = band[0], hi = band[1], H = hi - lo,
+               n = (H >= 2 * R + 2 * clr) ? floor((H - 2 * clr - 2 * R) / dy) + 1 : 0,
+               mid = (lo + hi) / 2)
+          for (r = [0 : n - 1])
+            let (cv = mid + (r - (n - 1) / 2) * dy,
+                 stag = (r % 2) * p / 2)
+            for (i = [0 : maxi])
+              let (cu = u0 + hex_t + hex_c / 2 + i * p + stag)
+              if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
+                  cv - R >= v0 + hex_t - eps && cv + R <= v1 - hex_t + eps)
+              [cu, cv]],
+        sx = len(raw) ? ((u1 - hex_t) - max([for (c = raw) c[0] + hex_c / 2])) / 2 : 0,
+        // keep the u-centring only if it drops no cells (avoid areas)
+        cells_at = function(offx)
+          [for (c = raw)
+            let (cu = c[0] + offx)
+            if (cu - hex_c / 2 >= u0 + hex_t - eps && cu + hex_c / 2 <= u1 - hex_t + eps &&
+                !any_hit(cu, c[1], R, av))
+            [cu, c[1]]])
+    len(cells_at(sx)) >= len(cells_at(0)) ? cells_at(sx) : cells_at(0);
 module rack_hex_2d() {
   for (c = rack_hex_centers())
     translate([c[0], c[1]]) rotate(30) circle(d = 2 * hex_c / sqrt(3), $fn = 6);
@@ -1704,19 +1736,12 @@ module fin(h, ring = true, shift = 0) {
   zc  = fin_holder_zc(shift);
   difference() {
     union() {
-      // honeycomb cells in the blade (2D in the core), rows centred in the blade
-      // height: the row pattern is offset so that the solid margins below the first
-      // row and above the last row are equal (bottom-anchored rows sat too low).
-      // hex_centers counts rows from the area bottom, so the start is shifted by
-      // half the leftover height after fitting the maximum number of rows.
+      // honeycomb cells in the blade (2D in the core), full height [0, h]:
+      // hex_centers centres the rows in the blade height (equal margins top and
+      // bottom), one more row than with the former foot/cap margins.
       translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re, sharp_front = with_holder) {
-        if (hex_cut && h > hex_c + 3 * hex_t) {
-          dy_ = (hex_c + hex_t) * sqrt(3) / 2;                    // row spacing
-          R_  = hex_c / sqrt(3);                                  // cell corner radius
-          n_  = floor((h - 2 * hex_t - 2 * R_) / dy_) + 1;        // rows that fit
-          v0_ = (h - 2 * R_ - (n_ - 1) * dy_) / 2 - hex_t;        // centred start
-          hex_2d(hex_border, fin_len - hex_border, v0_, h);
-        }
+        if (hex_cut && h > hex_c + 3 * hex_t)
+          hex_2d(hex_border, fin_len - hex_border, 0, h);
       }
       for (k = [0 : fin_tabs - 1]) {                                           // foot per column: foot plate + narrow ribs
         x0 = fin_tab_x(k);
