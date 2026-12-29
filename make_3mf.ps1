@@ -76,6 +76,7 @@ for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
   $plates.Add(@{ name = ("Plate: Drawer {0} - Back wall + Side wall" -f $lvl); items = @(
       @{ stl = 'drawer_back'; label = ("Drawer back wall {0}" -f $lvl) },
       @{ stl = 'drawer_side_r'; label = ("Drawer side wall {0} right (mirrored)" -f $lvl) } ) })
+}
 $plates.Add(@{ name = 'Plate: Plate - Power-supply compartment'; items = @(
     @{ stl = 'plate'; label = 'Plate power-supply compartment' } ) })
 $plates.Add(@{ name = 'Plate: Power-supply box walls'; items = @(
