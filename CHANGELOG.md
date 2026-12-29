@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.14...v6.7.0) (2026-12-29)
+
+
+### Features
+
+* add an open lid frame pushed onto the drawer wall tops from above ([#42](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/42)) ([ef43541](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/ef4354161439cfea227e971c23095eddce95ab6f))
+
 ## [6.6.14](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.13...v6.6.14) (2026-12-29)
 
 
