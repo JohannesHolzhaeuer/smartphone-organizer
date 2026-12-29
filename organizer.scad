@@ -100,13 +100,13 @@
    "open honeycomb" the orientation does not matter (through openings). With
    "honeycomb with skin" the skin lies on the print bed if possible (first
    layer, no printing over open cells): for this, the
-   plates (except the base plate), drawer bottom, drawer side walls and the
+   plates (except the base plate), drawer bottom, drawer side walls, drawer back wall and the
    three PSU walls (front, back, sides) are flipped for printing (modules *_p); the
    front panel already lies with the skin at the bottom. The rack plate is always flipped,
    because its tenons point downwards in the installed position. They cannot be flipped:
-   the base plate (pockets on top), back walls (blade rebate inside), the drawer back wall
-   (rebates inside - its skin is printed on top), fins
-   (cable clamp) and box side walls with rail and stop block.
+   the base plate (pockets on top), back walls (blade rebate inside), fins
+   (cable clamp) and box side walls with rail and stop block. The drawer back wall's
+   rebate ends float 1.8 mm above the bed when flipped - it needs supports.
 
    Cables (v6.6): the USB-C slots (14 x 8 mm, one per slot, centred on the
    wall) sit in the FRONT PSU wall
@@ -1914,7 +1914,8 @@ module drawer_back() {
   hy1 = d_h - notch_h - hex_t + 0.5;   // honeycomb up to 5 mm below the top edge: one more row (see drawer_side_dir)
   difference() {
     // inner skin (z = dwt = drawer inside), 1 layer, independent of wall_style;
-    // not flipped for printing (rebates at the ends inside, see print orientation)
+    // flipped for printing with the skin on the bed (see print orientation): the
+    // rebate ends then float 1.8 mm above the bed and need supports in the slicer
     rbox(body_w, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
       if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1);
     }
@@ -2110,17 +2111,19 @@ function drawer_z() = plate_t;                       // drawer bottom edge in th
 //  whose skin would otherwise lie on top; without skin (open honeycomb, solid) they remain in
 //  installed position. Exception: rack plate: its tenons point downwards in the installed position
 //  and must point upwards when printing - it is always flipped.
-//  The drawer parts (drawer bottom, drawer side walls) flip with their own 1-layer inner skin
-//  (drawer_skin_t, drawer_skin) even with open honeycomb elsewhere, so the skin is printed
-//  directly on the bed; the drawer back wall is the exception (see below).
+//  The drawer parts (drawer bottom, drawer side walls, drawer back wall) flip with their
+//  own 1-layer inner skin (drawer_skin_t, drawer_skin) even with open honeycomb elsewhere,
+//  so the skin is printed directly on the bed. The drawer back wall's rebate ends then
+//  float 1.8 mm above the bed (the rebate cuts 1.8 mm into the wall from the inside face):
+//  this part needs supports under the two ends in the slicer.
 //  Flipped: plates (honeycomb skin on top), rack plate (always), drawer bottom
 //  (groove = recess, catch tabs in the plate plane), side walls of the
-//  drawer (forks in the wall plane), PSU walls left and right
+//  drawer (forks in the wall plane), drawer back wall (skin on the bed, ends need
+//  supports), PSU walls left and right
 //  (slots through), box side walls without rail and stop block
 //  (with_rails = false). The front panel already lies with the skin at the bottom.
 //  Not flipped: base plate (pockets on top, skin at the bottom), back walls (blade
-//  rebate at the ends inside: the ends would float above the bed), the drawer back wall
-//  (same reason: rebates at the ends inside - its inner skin is printed on top),
+//  rebate at the ends inside: the ends would float above the bed),
 //  fins (foot and cable clamp protrude above the blade plane), box side walls
 //  with rail and stop block.
 //  bed_flip(ymax, t): ymax = largest y coordinate of the part body, t = thickness; the flipped
@@ -2148,7 +2151,7 @@ module rack_plate_p()        { translate([0, rack_d, rack_t]) rotate([180, 0, 0]
 // remaining printed parts: print orientation = part coordinates (structure on the inner face or behind the blade); walls shifted by tenon_h (tenons below the bottom edge)
 module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
 module drawer_front_p()      { drawer_front(); }
-module drawer_back_p()       { drawer_back(); }
+module drawer_back_p()       { drawer_bed_flip(d_h, dwt) drawer_back(); }   // skin on the bed; rebate ends float (supports)
 module drawer_lid_p()        { drawer_lid(); }      // print orientation = module coordinates (legs on the bed)
 module fin_p()               { fin_std(); }
 module fin_rear_p()          { fin_tab(); }
