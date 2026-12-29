@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.13](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.12...v6.6.13) (2026-12-29)
+
+
+### Bug Fixes
+
+* run the drawer directly on the plate without rollers, keeping rails and pull-out stop ([#38](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/38)) ([ba9268c](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/ba9268c74075715b873c71467a7254c4783f6c2a))
+
 ## [6.6.12](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.11...v6.6.12) (2026-12-28)
 
 
