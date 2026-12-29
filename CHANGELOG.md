@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.8.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.8.0...v6.8.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* print the drawer back wall on its 1-layer inner skin ([#56](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/56)) ([c1a5e15](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/c1a5e157b541da7308b8ba8726ab7a459c68154e))
+
 ## [6.8.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.5...v6.8.0) (2026-12-29)
 
 
