@@ -403,8 +403,9 @@ fin_len    = base_d - 2 * fin_y0;   // length of the fin blade in the depth dire
 fin_foot_l = fin_len - 2 * fin_sh;                               // length of the foot area (centre of the foot): 115
 fin_tab_gap = (fin_foot_l - fin_tabs * fin_tab_l) / (fin_tabs - 1);   // spacing between the columns: 16.25
 function fin_tab_x(k) = fin_sh + k * (fin_tab_l + fin_tab_gap);       // start of the k-th column in print-orientation x
-fin_foot   = 5;               // solid foot of the fins on the plate (honeycomb-free area above the blade bottom edge)
-fin_cap    = 3;               // solid top edge of the fins (support surface for the devices)
+// Honeycomb area of the fin blades: full height [0, h - hex_t] (cells always stay
+// hex_t away from the bottom and top edges), so one more row fits than with the
+// former 5 mm foot / 3 mm cap margins.
 
 // Slot widths: the slots now lie side by side in x; slot i (0-based) between fin i (left) and fin i+1 (right)
 function fy(i) = i <= 0 ? 0 : fy(i - 1) + fin_t + slots[i - 1];
@@ -1703,10 +1704,11 @@ module fin(h, ring = true, shift = 0) {
   zc  = fin_holder_zc(shift);
   difference() {
     union() {
-      // honeycomb cells in the blade (2D in the core), area fin_foot..h - fin_cap above the blade bottom edge
+      // honeycomb cells in the blade (2D in the core), full height [0, h - hex_t]:
+      // cells stay hex_t clear of the bottom and top edges (one more row than before)
       translate([0, fin_base_h, 0]) fin_blade(fin_len, h, fin_t, fin_r, re, sharp_front = with_holder) {
-        if (hex_cut && h - fin_foot - fin_cap > hex_c + 2 * hex_t)
-          hex_2d(hex_border, fin_len - hex_border, fin_foot, h - fin_cap);
+        if (hex_cut && h > hex_c + 3 * hex_t)
+          hex_2d(hex_border, fin_len - hex_border, 0, h - hex_t);
       }
       for (k = [0 : fin_tabs - 1]) {                                           // foot per column: foot plate + narrow ribs
         x0 = fin_tab_x(k);
