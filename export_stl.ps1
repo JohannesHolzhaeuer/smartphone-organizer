@@ -31,7 +31,7 @@ param(
                         'watch_galaxy_stem', 'watch_galaxy_plate', 'watch_galaxy_tray',
                         'watch_withings_stem', 'watch_withings_plate', 'watch_withings_tray',
                         'watch_xplora_stem', 'watch_xplora_plate', 'watch_xplora_tray',
-                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back'),
+                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'drawer_lid'),
   [switch]$Solid
 )
 $ErrorActionPreference = 'Stop'

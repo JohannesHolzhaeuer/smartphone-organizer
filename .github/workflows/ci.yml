@@ -91,7 +91,7 @@ jobs:
           & ./export_stl.ps1 -OpenScad $env:OPENSCAD
           if ($LASTEXITCODE -ne 0) { throw 'STL export failed' }
           $n = @(Get-ChildItem ./stl/*.stl).Count
-          if ($n -ne 25) { throw "Expected 25 STL files, found: $n" }
+          if ($n -ne 26) { throw "Expected 26 STL files, found: $n" }
 
       - name: Check STL meshes
         shell: pwsh
@@ -111,7 +111,7 @@ jobs:
           & ./make_3mf.ps1 -Version $mm
           if (-not $?) { throw '3MF build failed' }
           $n = @(Get-ChildItem ./plates/*.3mf).Count
-          if ($n -ne 12) { throw "Expected 12 3MF files, found: $n" }
+          if ($n -ne 13) { throw "Expected 13 3MF files, found: $n" }
           $proj = Get-ChildItem ./plates -Filter "smartphone-organizer_v$mm.3mf"
           if (-not $proj) { throw "Combined project file smartphone-organizer_v$mm.3mf missing" }
 
