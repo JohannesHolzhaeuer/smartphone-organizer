@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.14](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.13...v6.6.14) (2026-12-29)
+
+
+### Bug Fixes
+
+* keep 3MF parts clear of the P1S bed exclusion area (18x28 mm cutter corner) ([#40](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/40)) ([d23609c](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/d23609c9b1810d7e8be12ee52d67c6643775fbab))
+
 ## [6.6.13](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.6.12...v6.6.13) (2026-12-29)
 
 
