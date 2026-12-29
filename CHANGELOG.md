@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.5](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.4...v6.7.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* centre the honeycomb rows in all plates ([#52](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/52)) ([0bbf454](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/0bbf454d7575db2071405dcd10146bdacae4ffb4))
+
 ## [6.7.4](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.3...v6.7.4) (2026-12-29)
 
 
