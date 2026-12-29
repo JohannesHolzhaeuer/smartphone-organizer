@@ -4,7 +4,7 @@ Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 
 
 Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
 
-**Standard volume:** 963.7 cm³ (23 parts, 17 different printed parts). **With the three optional watch holders:** 1044.4 cm³ (32 parts, 26 different printed parts; watch holders 80.7 cm³).
+**Standard volume:** 953.8 cm³ (23 parts, 17 different printed parts). **With the three optional watch holders:** 1034.5 cm³ (32 parts, 26 different printed parts; watch holders 80.7 cm³).
 
 ## Print Plan (12 Plates)
 
