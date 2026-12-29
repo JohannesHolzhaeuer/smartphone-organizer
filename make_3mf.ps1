@@ -55,6 +55,12 @@ $ErrorActionPreference = 'Stop'
 # coordinates from the bed corner (0..256), the bed center is at (128, 128).
 $bedSize = 256.0
 $gap     = 6.0      # Spacing between the parts on the plate
+# Bed exclude area of the Bambu Lab P1S / X1C (filament cutter) in the
+# front-left corner (0,0): 18 x 28 mm. Bambu Studio flags any object whose
+# bounding box comes too close to it, so the layout keeps $exclClear clearance.
+$exclX   = 18.0
+$exclY   = 28.0
+$exclClear = 6.0
 
 # Print plan: each plate = list of parts (STL name without extension, display name).
 # All parts lie flat (print orientation), the plates are stacked along Y.
@@ -138,6 +144,51 @@ function Get-Mesh([string]$name) {
   return $meshCache[$name]
 }
 
+# ---------- Keep layouts clear of the bed exclusion area ----------
+# Shifts the whole layout right (or, if that does not fit, up) until every
+# part bounding box keeps $exclClear clearance from the exclusion rectangle:
+# a part is safe when its left edge is at/past $exclX + $exclClear or its
+# bottom edge is at/past $exclY + $exclClear.
+function Avoid-ExclusionArea($layout) {
+  $keepX = $exclX + $exclClear
+  $keepY = $exclY + $exclClear
+  $c = $bedSize / 2
+  $ranges = @($layout | ForEach-Object {
+    $m = Get-Mesh $_.Stl
+    $w = $m.Hi[0] - $m.Lo[0]; $h = $m.Hi[1] - $m.Lo[1]
+    [pscustomobject]@{ X0 = $c + $_.Cx - $w / 2; X1 = $c + $_.Cx + $w / 2; Y0 = $c + $_.Cy - $h / 2; Y1 = $c + $_.Cy + $h / 2 }
+  })
+  function Get-Violations($rs) { @($rs | Where-Object { $_.X0 -lt $keepX -and $_.Y0 -lt $keepY }) }
+  $viol = Get-Violations $ranges
+  if ($viol.Count -eq 0) { return $layout }
+  $dx = ($viol | ForEach-Object { $keepX - $_.X0 } | Measure-Object -Maximum).Maximum
+  $maxX1 = ($ranges | Measure-Object -Property X1 -Maximum).Maximum
+  if ($maxX1 + $dx -le $bedSize) {
+    foreach ($e in $layout) { $e.Cx += $dx }
+    return $layout
+  }
+  $dy = ($viol | ForEach-Object { $keepY - $_.Y0 } | Measure-Object -Maximum).Maximum
+  $maxY1 = ($ranges | Measure-Object -Property Y1 -Maximum).Maximum
+  if ($maxY1 + $dy -le $bedSize) {
+    foreach ($e in $layout) { $e.Cy += $dy }
+    return $layout
+  }
+  # Neither alone fits: use the available room in X first, then in Y.
+  $dxAvail = [Math]::Max(0.0, $bedSize - $maxX1)
+  foreach ($e in $layout) { $e.Cx += $dxAvail }
+  foreach ($r in $ranges) { $r.X0 += $dxAvail; $r.X1 += $dxAvail }
+  $viol = Get-Violations $ranges
+  if ($viol.Count -gt 0) {
+    $dyNeeded = ($viol | ForEach-Object { $keepY - $_.Y0 } | Measure-Object -Maximum).Maximum
+    $dyAvail  = [Math]::Max(0.0, $bedSize - $maxY1)
+    $dyUse    = [Math]::Min($dyNeeded, $dyAvail)
+    foreach ($e in $layout) { $e.Cy += $dyUse }
+    foreach ($r in $ranges) { $r.Y0 += $dyUse; $r.Y1 += $dyUse }
+    if ((Get-Violations $ranges).Count -gt 0) { throw "Plate layout cannot avoid the bed exclusion area ($exclX x $exclY mm + $exclClear mm clearance)" }
+  }
+  return $layout
+}
+
 # ---------- Layout: stack the parts of a plate along Y, centered on the bed ----------
 # Returns the center of each part relative to the plate center (Cx, Cy).
 function Get-GridLayout($items) {
@@ -162,7 +213,7 @@ function Get-GridLayout($items) {
     $cy =  $gh / 2 - $row * $ch - ($ch - $gap) / 2
     $res.Add([pscustomobject]@{ Stl = $items[$i].stl; Label = $items[$i].label; Cx = $cx; Cy = $cy })
   }
-  return $res
+  return (Avoid-ExclusionArea $res)
 }
 
 function Get-PlateLayout($plate) {
@@ -183,7 +234,7 @@ function Get-PlateLayout($plate) {
     $res.Add([pscustomobject]@{ Stl = $items[$i].stl; Label = $items[$i].label; Cx = 0; Cy = $cy })
     $y += $sizes[$i] + $g
   }
-  return $res
+  return (Avoid-ExclusionArea $res)
 }
 
 # ---------- Write 3MF ----------
