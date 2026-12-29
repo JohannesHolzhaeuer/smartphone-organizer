@@ -1829,12 +1829,16 @@ module drawer_bottom() {
 // rounding is axis-symmetric and remains untouched). In the assembly mounted rigidly (drawer_right_placed).
 module drawer_side_dir(r = false) {
   fx = [for (ry = roller_y) r ? dside_len - (ry - d_front) : ry - d_front];   // fork centres (depth direction)
+  // Honeycomb up to notch_h + hex_t below the top edge (like the PSU walls), plus 0.5 mm
+  // so the extra row fits at d_h = 92: 11 instead of 10 rows. The top 6 mm stay solid
+  // (grip zone of the lid legs, 3 mm tall).
+  hy1 = d_h - notch_h - hex_t + 0.5;
   difference() {
     union() {
       rbox(dside_len, d_h, dwt, 3, edges = top_round) {
         if (hex_cut) {
-          if (r) mirror([1, 0, 0]) translate([-dside_len, 0, 0]) hex_2d(hex_border, dside_len - hex_border, hex_border, d_h - hex_border);
-          else hex_2d(hex_border, dside_len - hex_border, hex_border, d_h - hex_border);
+          if (r) mirror([1, 0, 0]) translate([-dside_len, 0, 0]) hex_2d(hex_border, dside_len - hex_border, hex_border, hy1);
+          else hex_2d(hex_border, dside_len - hex_border, hex_border, hy1);
         }
       }
       if (with_rollers)
@@ -1856,9 +1860,10 @@ module drawer_side_r()    { drawer_side_dir(true); }                            
 // Back wall 188 x 80 x 3 with rebates at the ends (inside) for the side walls.
 // Bottom of the rebate 0.3 mm below the centre plane (see wall).
 module drawer_back() {
+  hy1 = d_h - notch_h - hex_t + 0.5;   // honeycomb up to 5 mm below the top edge: one more row (see drawer_side_dir)
   difference() {
     rbox(body_w, d_h, dwt, 3, edges = top_round) {
-      if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, d_h - hex_border);
+      if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1);
     }
     for (sx = [0, 1])
       translate([sx ? body_w - dwt - fit : -1, -1, dwt / 2 - 0.3])
