@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.2](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.1...v6.7.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* use one more honeycomb row in the drawer side and back walls ([#46](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/46)) ([ebe9c94](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/ebe9c949f807d1b935beeb6dc31e4e770a92b44f))
+
 ## [6.7.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.0...v6.7.1) (2026-12-29)
 
 
