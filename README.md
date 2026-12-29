@@ -4,7 +4,7 @@ Modular charging station for **3 smartphones (6")**, **2 power banks**, and **1 
 
 Every part is printed individually and flat, then only plugged together – no screws, glue, or supports. Plates, walls, fins, and drawer use an open honeycomb structure. Optionally, three watch holders (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi) replace one fin row. Each holder is three printed parts, all printable without supports: an upright stem (slim Ø 10 mm honeycomb stem on a groove foot, 45° top face with a snap pin), a flat Ø 50 mm carrier disc (printed face down; its socket receives the stem pin and it carries the central snap pin and four detents), and a rotating adapter tray (adapter pocket with cable slot) that snaps onto the pin, clicks into 90° detents (0/90/180/270°), and cannot simply fall off. The platform tilts 45° upward. Intentional removal: lift the tray by about 2 mm, the carrier disc by about 1.4 mm.
 
-**Standard volume:** 969.9 cm³ (26 parts, 17 different printed parts). **With the three optional watch holders:** 1050.6 cm³ (35 parts, 26 different printed parts; watch holders 80.7 cm³).
+**Standard volume:** 971.4 cm³ (22 parts, 16 different printed parts). **With the three optional watch holders:** 1052.1 cm³ (31 parts, 25 different printed parts; watch holders 80.7 cm³).
 
 ## Print Plan (11 Plates)
 
@@ -16,7 +16,7 @@ Each plate is a separate Bambu Studio file in `plates/`. Printer settings (P1S 0
 | `plates/plate_2.3mf` | `wall_back`, `wall_side` | Drawer box: rear wall + left side wall |
 | `plates/plate_3.3mf` | `wall_side_r`, `drawer_front` | Drawer box: right side wall (mirror image) + drawer front panel |
 | `plates/plate_4.3mf` | `drawer_bottom`, `drawer_side` | Drawer bottom + left drawer side wall |
-| `plates/plate_5.3mf` | `drawer_back`, `drawer_side_r`, `roller` ×4 | Drawer rear wall + right side wall + 4 rollers |
+| `plates/plate_5.3mf` | `drawer_back`, `drawer_side_r` | Drawer rear wall + right side wall (mirror image) |
 | `plates/plate_6.3mf` | `plate` | Plate between drawer level and power-supply compartment, 3 mm |
 | `plates/plate_7.3mf` | `psu_wall_front`, `psu_wall_back`, `psu_wall_side` ×2 | Power-supply box walls (USB front, C7 rear, 2 side walls) |
 | `plates/plate_8.3mf` | `rack_plate` | Rack plate, 6 mm, 15 continuous grooves, honeycomb layer, tenons; flipped for printing |
@@ -31,7 +31,7 @@ Combined project with all plates: `plates/smartphone-organizer_v6.6.3mf`.
 ## Assembly and Use
 
 1. **Stack:** `base_plate` → drawer box (`wall_back`, `wall_side`, `wall_side_r`) → `plate` → power-supply box (`psu_wall_front`, `psu_wall_back`, `psu_wall_side` ×2) → `rack_plate`. Walls carry tenons on the bottom and closed pockets on top; the rack plate is always printed flipped (tenons up).
-2. **Drawer:** plug `drawer_front`, `drawer_bottom`, `drawer_side`, `drawer_side_r`, and `drawer_back` together; insert `roller` ×4 into the forks. The drawer runs on rails and is limited to 45 mm travel (`with_stop = true`).
+2. **Drawer:** plug `drawer_front`, `drawer_bottom`, `drawer_side`, `drawer_side_r`, and `drawer_back` together. The drawer runs directly on the plate, guided by the side rails, and is limited to 45 mm travel by the pull-out stop (`with_stop = true`).
 3. **Rack:** plug the fins (`fin`, `fin_rear`) and optional watch holder bases into the 15 continuous grooves (5 columns × 3 ribs); spacing along the grooves is freely selectable. The rack plate has 212 open honeycomb cells between the groove columns.
 4. **Cables:** USB-C slots are in `psu_wall_front`; the C7 mains hole is on the right in `psu_wall_back`. Route cables through the fin cable holders (`with_holder = true`) to the devices.
 5. **Watch holders (optional):** plug the three stems into one fin row instead of the fin, leaving two slots empty on each side. Press each carrier disc onto its stem until the snap pin clicks into the socket; the detent nubs lock the disc's azimuth, so it seats at 45° and cannot rotate on the stem (the platform floats on the snap pin, the tray and its load rest on the carrier snap pin). Insert the charging adapter into the tray pocket, route the cable through the open slot, then press the tray onto the carrier snap pin until the barbs click into the socket. Each stem has an open cable groove (full height, with a foldable flap) that runs down through the foot into a 13.5 × 9 mm hole in the rack plate at the right fin row under the watch columns – large enough to push a USB-A plug through. Lay the cable into the groove (no threading needed) and plug the holders into the right fin row to route the cable directly into the power-supply compartment. Turn the tray in 90° steps; the 0.5 mm detent lift stays clear of the snap barbs. Pull upward by about 2 mm to remove a tray; lift the carrier disc by about 1.4 mm to release it from the stem pin.
@@ -48,7 +48,7 @@ Set in `organizer.scad` (OpenSCAD Customizer or MakerWorld).
 | Device holders | `slot_1` … `slot_8` | `pbank`, `pbank`, `phone`, `phone`, `phone`, `tablet`, `none`, `none` | Device type per slot: `none`, `pbank`, `phone`, `tablet` |
 | Drawers | `drawer_levels` | `1` | Number of drawer levels, 1–4 |
 | Drawers | `drawer_h` | `100` | Height of one drawer level in mm, 60–160 |
-| Drawers | `with_rollers` | `true` | Drawer on 4 loose rollers |
+| Drawers | `with_rollers` | `false` | Drawer on 4 loose rollers (off: runs directly on the plate, rails and pull-out stop stay) |
 | Drawers | `with_stop` | `true` | Pull-out stop |
 | Power supply | `psu_h_inner` | `45` | Inner height of PSU compartment in mm, 40–120 |
 | Power supply | `n_usb` | `6` | Number of USB-C slots in the front PSU wall, 0–8 |

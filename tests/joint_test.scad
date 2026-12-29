@@ -19,7 +19,6 @@
 //   drawer         drawer (closed position) in the drawer box (empty)
 //   drawer_pushed  drawer 4 mm beyond the closed position: only the front panel
 //                  at the wall front edges (approx. 3.8 cm^3)
-//   roller_parts   roller drawer: rollers against bottom, walls, front panel and plate (empty)
 //   drawer_pulled  drawer at the stop (pulled out stop_travel mm): free (empty)
 //   drawer_stop    drawer 3 mm beyond the stop: only the catch tabs against the
 //                  stop blocks (expected > 0, otherwise the pull-out stop is missing)
@@ -124,11 +123,6 @@ else if (which == "drawer_pushed") intersection() { drawer_at(4 - (panel_t - rim
 else if (which == "drawer_parts") intersection() {
   union() { drawer_front_placed(); drawer_bottom_placed(); }
   union() { drawer_left_placed(); drawer_right_placed(); drawer_back_placed(); }
-}
-// Roller drawer: rollers against bottom, walls, front panel and plate
-else if (which == "roller_parts") intersection() {
-  rollers_placed();
-  union() { drawer_front_placed(); drawer_bottom_placed(); drawer_left_placed(); drawer_right_placed(); drawer_back_placed(); translate([0, 0, -plate_t]) lv_drawer_plate(); }
 }
 // at the stop (pulled out stop_travel): free - the catch tabs only touch the stop blocks
 else if (which == "drawer_pulled") intersection() { drawer_at(-(panel_t - rim_w) - stop_travel); union() { lv_drawer_plate(); lv_drawer_walls(); } }

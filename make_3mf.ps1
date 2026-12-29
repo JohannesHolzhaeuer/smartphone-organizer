@@ -10,7 +10,7 @@
     plate_2.3mf    Back wall + left side wall of the drawer box
     plate_3.3mf    Right side wall of the drawer box (mirrored) + drawer front panel
     plate_4.3mf    Bottom + left side wall of the drawer
-    plate_5.3mf    Back wall + right side wall of the drawer (mirrored) + 4 rollers
+    plate_5.3mf    Back wall + right side wall of the drawer (mirrored)
     plate_6.3mf    Plate (power-supply compartment)
     plate_7.3mf    4 walls of the power-supply box (front with USB slot holes, back with
                     C7 power cable hole on the right, 2x the same side wall)
@@ -73,14 +73,9 @@ for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
   $plates.Add(@{ name = ("Plate: Drawer {0} - Bottom + Side wall" -f $lvl); items = @(
       @{ stl = 'drawer_bottom'; label = ("Drawer bottom {0}" -f $lvl) },
       @{ stl = 'drawer_side'; label = ("Drawer side wall {0} left" -f $lvl) } ) })
-  $plates.Add(@{ name = ("Plate: Drawer {0} - Back wall + Side wall + Rollers" -f $lvl); items = @(
+  $plates.Add(@{ name = ("Plate: Drawer {0} - Back wall + Side wall" -f $lvl); items = @(
       @{ stl = 'drawer_back'; label = ("Drawer back wall {0}" -f $lvl) },
-      @{ stl = 'drawer_side_r'; label = ("Drawer side wall {0} right (mirrored)" -f $lvl) },
-      @{ stl = 'roller'; label = ("Roller {0} 1" -f $lvl) },
-      @{ stl = 'roller'; label = ("Roller {0} 2" -f $lvl) },
-      @{ stl = 'roller'; label = ("Roller {0} 3" -f $lvl) },
-      @{ stl = 'roller'; label = ("Roller {0} 4" -f $lvl) } ) })
-}
+      @{ stl = 'drawer_side_r'; label = ("Drawer side wall {0} right (mirrored)" -f $lvl) } ) })
 $plates.Add(@{ name = 'Plate: Plate - Power-supply compartment'; items = @(
     @{ stl = 'plate'; label = 'Plate power-supply compartment' } ) })
 $plates.Add(@{ name = 'Plate: Power-supply box walls'; items = @(
