@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.4](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.3...v6.7.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* centre the honeycomb rows in the fin blades ([#50](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/50)) ([70a1e87](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/70a1e87842a29f225ce1d775834325f1d07596a2))
+
 ## [6.7.3](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.7.2...v6.7.3) (2026-12-29)
 
 
