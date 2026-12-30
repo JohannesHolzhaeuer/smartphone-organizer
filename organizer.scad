@@ -179,7 +179,7 @@
 
 /* [Output] */
 // Part to print. "Assembly" shows everything (preview only); to print, choose a part and download it as STL.
-part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with snap pin), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, snap socket, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with snap pin), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, snap socket, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with snap pin), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, snap socket, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, drawer_lid:Drawer lid (open frame, pushed onto the wall tops), roller:Roller]
+part = "assembly"; // [assembly:Assembly (preview), layout:All parts side by side (preview), rack_only:Rack (preview), psu_only:Power-supply box (preview), drawer_level_only:Drawer box (preview), drawer_exploded:Drawer (preview), base_plate:Base plate (lowest plate, pockets only), plate:Plate (top of the drawer levels, bottom of the PSU compartment), rack_plate:Rack plate (honeycomb + grooves, with tenons), wall_back:Back wall of drawer box, wall_side:Side wall of drawer box left, wall_side_r:Side wall of drawer box right (mirror image), psu_wall_front:PSU wall front with USB holes, psu_wall_back:PSU wall back with mains cable hole on the right, psu_wall_side:PSU wall left and right (1 each), fin:Fin standard, fin_rear:Fin behind tablet slot (tall), watch_galaxy_stem:Watch holder stem Galaxy Watch 7 (groove foot + honeycomb stem with snap pin), watch_galaxy_plate:Watch carrier disc Galaxy Watch 7 (Ø50, snap socket, snap pin), watch_galaxy_tray:Rotating adapter tray Galaxy Watch 7 (EP-OR900), watch_withings_stem:Watch holder stem Withings ScanWatch (groove foot + honeycomb stem with snap pin), watch_withings_plate:Watch carrier disc Withings ScanWatch (Ø50, snap socket, snap pin), watch_withings_tray:Rotating adapter tray Withings ScanWatch (charging puck), watch_xplora_stem:Watch holder stem Xplora Kidzi (groove foot + honeycomb stem with snap pin), watch_xplora_plate:Watch carrier disc Xplora Kidzi (Ø50, snap socket, snap pin), watch_xplora_tray:Rotating adapter tray Xplora Kidzi (magnetic charging cable), drawer_front:Drawer front panel, drawer_handle:Drawer handle (separate, plugged into the front panel), drawer_bottom:Drawer bottom, drawer_side:Drawer side wall left, drawer_side_r:Drawer side wall right (mirror image), drawer_back:Drawer back wall, drawer_lid:Drawer lid (open frame, pushed onto the wall tops), roller:Roller]
 // Show devices in assembly
 show_devices = true;
 
@@ -292,8 +292,9 @@ hex_border = 10; // [4:1:15]
 hex_skin = 0.2; // [0.2:0.2:0.8]
 // 1-layer inner skin for the drawer (side walls, back wall, bottom, front panel), independent of
 // wall_style: the inside is sealed even with open honeycomb elsewhere. Thickness = hex_skin
-// (0.2 = one layer); printed on the print bed where possible (drawer_bottom, drawer_side,
-// drawer_front - the back wall keeps its rebates on the bed, see print orientation).
+// (0.2 = one layer); drawer_bottom and the side walls print with the skin on the bed, while the
+// front panel and the back wall print with the outer face on the bed (honeycomb -> inner skin ->
+// applied divider clamp strips on top, see print orientation).
 drawer_skin = true; // [true, false]
 // Smartphone incl. case: [length, height (standing upright), thickness]
 phone = [146, 70, 11];
@@ -1033,22 +1034,31 @@ dwt      = 3;                    // wall thickness of the drawer
 dt       = 3;                    // bottom thickness of the drawer
 dz0      = dt - chan_d;                      // wall bottom edge in the drawer bottom: 2
 dchan_w  = dwt + chan_slack;     // groove in the drawer bottom
-body_w   = base_w - 2 * rim_w - 2 * wall - 6;   // 188 (3 mm clearance per side to the box walls)
-body_d   = base_d - 20;                      // insertion depth: 125
+body_w   = base_w - 2 * rim_w - 2 * wall - 6;   // 208 (3 mm clearance per side to the box walls)
+body_d   = base_d - 20;                      // insertion depth: 145
 body_h   = drawer_h - plate_t - 1 - lift - dz0;   // height of the drawer body: 94 (without rollers)
 dx0      = (base_w - body_w) / 2;            // 11
-panel_w  = base_w - 1;                       // 209 (0.5 mm clearance per side)
+panel_w  = base_w - 1;                       // 229 (0.5 mm clearance per side)
 panel_h  = drawer_h - plate_t - 1 - (with_rollers ? panel_gap : 0);   // 96 (with rollers 94: 1 mm clearance to the plate above, panel_gap below)
 panel_t  = 4;
 pk_d     = 3;                                // pocket depth in the front panel (side walls and tongue of the bottom); 1 mm front panel remains
 handle_w  = 60;                              // handle on the front panel: width
-handle_h  = 8;                               //   height of the handle bar (full rounding = half the height)
+handle_h  = 8;                               //   height of the handle bar
 handle_d  = 12;                              //   protrudes this far in front of the front panel
+handle_r  = 4;                               //   rounding of the two front corners in plan view
 handle_y  = panel_h / 2;                     //   centre of the front panel above its bottom edge
-d_h      = body_h - dz0;                     // wall height of the drawer: 80
+// Handle attachment: two press-fit pegs on the back face of the separate handle engage blind
+// pockets in the front face of the front panel (hidden under the handle mounting pad, no glue/screws).
+handle_peg_w = 8;                            // width of each rectangular peg (along the handle length)
+handle_peg_h = 5;                            // height of each peg above the lower edge of the handle
+handle_peg_l = 3;                            // length of the pegs (into the front panel thickness)
+handle_grip  = 0.05;                         // press fit of the pegs in their pockets (per side)
+handle_peg_x = [handle_w / 4, 3 * handle_w / 4];   // peg centres along the handle length
+handle_socket_d = handle_peg_l + 0.1;        // pocket depth in the front panel (0.1 mm axial clearance)
+d_h      = body_h - dz0;                     // wall height of the drawer: 92
 d_front  = panel_t - pk_d + fit;             // side wall start (in the front panel pocket): 1.1
-d_back   = panel_t + body_d - dwt / 2 - fit; // side wall end (in the back wall rebate): 127.4
-dside_len = d_back - d_front;                // 125.3
+d_back   = panel_t + body_d - dwt / 2 - fit; // side wall end (in the back wall rebate): 147.4
+dside_len = d_back - d_front;                // 146.3
 // Open lid: U-shaped channel frame pushed onto the side and back wall tops from above
 // (front open, so the drawer can still be pulled by the front panel). The channel
 // (hat section) wraps each wall top: slot = wall thickness + fit per side, two legs
@@ -1058,32 +1068,32 @@ lid_web_t = 1.5;                             // web thickness on top of the legs
 lid_leg_w = 1.8;                             // leg width
 lid_y0    = 1;                               // front end of the side rails (1 mm behind the front panel back face)
 // Drawer divider: full-height vertical plate (printed flat, 2 mm) that slides in from above
-// into one of div_slots groove pairs in the front panel (back face) and the back wall
-// (inner face). Each groove has three clamp bands (bottom/middle/top) that narrow to
-// div_t - 2 * div_grip and grip the front and back edges of the divider; matching press-fit
+// between applied clamp strips on the inner skin of the front panel and the back wall (the
+// honeycomb walls and their 1-layer inner skin stay continuous; the strips sit on top of the
+// skin). Each position has three clamp strips (bottom/middle/top), each with a slot that narrows
+// to div_t - 2 * div_grip in the clamp band and grips the divider faces; matching press-fit
 // pockets in the drawer bottom (one pair per position) receive two feet of the divider.
-// All grooves and pockets are recesses in the print bed face (no supports); the divider top
-// stays below the lid legs, so the lid can be pushed on and off over it.
-div_slots    = 12;               // number of divider positions (clamp groove pairs)
+// The divider top stays below the lid legs, so the lid can be pushed on and off over it.
+div_slots    = 12;               // number of divider positions (clamp strip pairs)
 div_t        = 2;                // thickness of the divider plate
-div_fit      = 0.15;             // clearance of the divider in the grooves (per side)
-div_grip     = 0.05;             // press fit of the clamp bands and floor pockets (per side)
+div_fit      = 0.15;             // clearance of the divider face in the clamp strips (per side)
+div_grip     = 0.05;             // press fit of the clamp strips and floor pockets (per side)
 div_band     = 6;                // height of each clamp band
 div_taper    = 2;                // lead-in taper above and below each clamp band
 div_top_gap  = 0.5;              // gap between divider top edge and the lid legs
-div_gd_f     = 2;                // groove depth in the front panel (back face)
-div_gd_b     = 1.5;              // groove depth in the back wall (inner face)
+div_strip_t  = 2;                // protrusion of the clamp strips from the inner skin into the drawer
+div_strip_w  = 2;                // width of the clamp strip material beside the slot
 div_foot_len = 5;                // length of the two feet at the divider bottom edge
 div_foot_h   = 1.2;              // height of the feet below the divider bottom edge
 div_foot_m   = 0.5;              // margin of the floor pockets from the front panel / back wall inner face
 div_pk_d     = 1.5;              // depth of the floor pockets (top face of the drawer bottom)
 div_pos      = 6;                // divider position shown in the assembly preview (1 .. div_slots)
-div_w        = div_t + 2 * div_fit;                    // groove width between the clamp bands
-div_cw       = div_t - 2 * div_grip;                   // width in the clamp bands and floor pockets (press fit)
+div_w        = div_t + 2 * div_fit;                    // slot width between the clamp bands
+div_cw       = div_t - 2 * div_grip;                   // slot width in the clamp bands and floor pockets (press fit)
 div_h        = body_h - lid_leg_h - div_top_gap - dt;  // plate height above the drawer bottom top face: 87.5
-div_y0       = -(div_gd_f - div_fit);                  // front end of the plate (in the front panel groove): -1.85
-div_y1       = body_d - dwt + div_gd_b - div_fit;      // back end (in the back wall groove): 143.35
-div_depth    = div_y1 - div_y0;                        // depth of the divider plate: 145.2
+div_y0       = div_fit;                                // front end of the plate (clearance to front inner face): 0.15
+div_y1       = body_d - dwt - div_fit;                 // back end (clearance to back wall inner face): 141.85
+div_depth    = div_y1 - div_y0;                        // depth of the divider plate: 141.7
 div_pk_u     = div_foot_len + 2 * div_fit;             // length of a floor pocket (along the depth): 5.3
 div_clamp_frac = [0.15, 0.5, 0.85];                    // clamp band centres (bottom, middle, top) as fraction of div_h
 function div_x(k) = dwt + (k - 0.5) * (body_w - 2 * dwt) / div_slots;   // x of position k (1 .. div_slots) in bottom coordinates
@@ -1121,7 +1131,11 @@ assert(n_usb == 0 || (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >
 assert(body_h >= 20, "Drawer level too low (increase drawer_h)");
 assert(div_slots >= 10 && div_slots <= 20, "div_slots must be between 10 and 20 (at least 10 clamp positions)");
 assert(div_t > 2 * div_grip && div_fit > 0 && div_grip > 0, "Invalid divider thickness or fit (div_t, div_fit, div_grip)");
-assert(div_gd_f <= panel_t - 1 && div_gd_b <= dwt - 0.5, "Divider grooves too deep for the front panel or back wall");
+assert(div_strip_t > 0 && div_strip_w > 0 && div_strip_t < div_depth / 2,
+       "Invalid divider clamp strip size (div_strip_t, div_strip_w)");
+assert(div_x(1) - (div_w / 2 + div_strip_w) > dwt + fit &&
+       div_x(div_slots) + (div_w / 2 + div_strip_w) < body_w - dwt - fit,
+       "Divider clamp strips do not fit between the drawer side rebates (reduce div_strip_w or div_slots)");
 assert(div_top_gap > 0 && div_h > 3 * div_band + 2 * div_taper &&
        div_clamp_z(0) - div_band / 2 - div_taper > dt &&
        div_clamp_z(2) + div_band / 2 + div_taper < dt + div_h,
@@ -1129,6 +1143,11 @@ assert(div_top_gap > 0 && div_h > 3 * div_band + 2 * div_taper &&
 assert(div_foot_m + div_pk_u <= hex_border && div_foot_h < div_pk_d && div_pk_d < dt,
        "Divider floor pockets must stay in the solid border of the drawer bottom (reduce div_foot_len / div_pk_u or increase hex_border)");
 assert(div_pos >= 1 && div_pos <= div_slots, "div_pos must be between 1 and div_slots");
+assert(handle_grip > 0 && handle_peg_l > 0 && handle_peg_w > 2 * handle_grip && handle_peg_h > 2 * handle_grip &&
+       handle_peg_h <= handle_h && handle_peg_l < panel_t,
+       "Invalid handle pegs or grip (handle_peg_w, handle_peg_h, handle_peg_l, handle_grip)");
+assert(handle_socket_d <= panel_t - 0.5,
+       "Handle pockets too deep for the front panel (reduce handle_peg_l)");
 assert(fy(n_slots) + fin_foot_d <= base_w - 2 * rim_w,
        "The slot row does not fit on the rack plate (increase base_w or use narrower slots)");
 assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box too narrow for the fin feet (increase base_d)");
@@ -1847,43 +1866,58 @@ function fin_part_h(h) = fin_base_h + h + (with_holder ? fin_holder_top() : 0);
 
 // ======================================================================
 //  Drawer (drawer coordinates: x as box, front panel y = 0..4,
-//  body y = 4..194, bottom z = 0..3). All parts in print orientation.
+//  body y = 4..149, bottom z = 0..3). All parts in print orientation.
 // ======================================================================
-// Handle of the front panel: bar on the front side (print-orientation z from panel_t), length along X.
-// Cross-section (Y/Z): rectangle in full width (handle_h) from the front panel to the centre of the
-// front rounding, in front of it a semicircle (radius half handle height) - at the front panel the
-// handle has a sharp edge (no rounding to the front panel face). In top view rounded ends.
-// Composed of primitives (core, tubes, spheres).
+// Handle of the front panel (separate print part): bar on the front side, length along X,
+// rectangular 8 mm high with rounded front corners in plan view; flat back face against the
+// front panel. Two press-fit pegs on the back face engage blind pockets in the front panel.
+// Printed lying on its flat lower side (drawer_handle_p): body with vertical walls, pegs
+// rising from the bed - no supports. In the assembly local x = along the bar, y = height
+// above the lower edge, z = distance in front of the front panel (back face z = 0,
+// pegs extend to z = -handle_peg_l into the front panel).
 function handle_x0() = (panel_w - handle_w) / 2;
-function handle_z1() = panel_t + handle_d - handle_h / 2;    // centre of the front rounding
 function handle_rect() = [handle_x0() - 1.5, handle_y - handle_h / 2 - 1.5,
                           handle_x0() + handle_w + 1.5, handle_y + handle_h / 2 + 1.5];
-module tube_z(r, z0, z1, x, y) { translate([x, y, z0]) rotate([0, 0, 180 / 24]) cylinder(r = tube_r(r, 24), h = z1 - z0, $fn = 24); }
-module handle() {
-  hr = handle_h / 2;
-  x0 = handle_x0() + hr;
-  x1 = handle_x0() + handle_w - hr;
-  zb = panel_t - 1;                              // starts 1 mm inside the front panel (fuses with it)
-  z1 = handle_z1();
-  translate([x0, handle_y - hr, zb]) cube([x1 - x0, 2 * hr, z1 - zb]);   // core: full width, sharp at the front panel
-  tube_x(hr, x0, x1, handle_y, z1);                                       // rounding at the front
-  for (x = [x0, x1]) {                                                    // rounded ends
-    tube_z(hr, zb, z1, x, handle_y);
-    translate([x, handle_y, z1]) sphere(d = handle_h, $fn = 24);
-  }
+function handle_peg_xs() = [for (x = handle_peg_x) handle_x0() + x];   // peg centres in front panel x
+// Blind pockets in the front face for the handle pegs (press fit: smaller than the pegs by handle_grip per side)
+function handle_socket_rects() =
+  [for (xc = handle_peg_xs())
+     let (sw = handle_peg_w - 2 * handle_grip, sh = handle_peg_h - 2 * handle_grip,
+          y0 = handle_y - handle_h / 2 + handle_grip)
+       [xc - sw / 2, y0, xc + sw / 2, y0 + sh]];
+module drawer_handle() {
+  // body: footprint in X/Z (rounded front corners) extruded over the height Y
+  translate([0, handle_h, 0]) rotate([90, 0, 0])
+    linear_extrude(handle_h)
+      polygon(rrect4(0, 0, handle_w, handle_d, 0, 0, handle_r, handle_r));
+  // pegs on the back face (z = -handle_peg_l .. 0, slightly overlapping into the body)
+  for (xc = handle_peg_x)
+    translate([xc - handle_peg_w / 2, 0, -handle_peg_l])
+      cube([handle_peg_w, handle_peg_h, handle_peg_l + 0.1]);
 }
-// Divider groove cut: variable-width slot centred at xc, from z_local = zlo to zhi
-// (mapped to the part's y by + yoff), extruded from ez0 over ed (print coordinates).
-module div_groove(xc, zlo, zhi, yoff, ez0, ed) {
+// Applied divider clamp strip (2D footprint in the wall plane): block around the divider slot
+// at xc, height centre zc in drawer coordinates (mapped to the wall's local y by + yoff).
+// The slot follows the former groove profile: narrow press fit in the clamp band, wider with
+// clearance above and below, with lead-in tapers; material remains on both sides of the slot.
+module div_clamp_strip_2d(xc, zc, yoff = 0) {
+  e = div_band / 2 + div_taper;
+  w = div_w / 2 + div_strip_w;
+  zlo = zc - e;
+  zhi = zc + e;
   zs = div_z_levels(zlo, zhi);
-  translate([0, 0, ez0]) linear_extrude(ed)
+  difference() {
+    translate([xc - w, zlo + yoff]) square([2 * w, 2 * e]);
     polygon(concat([for (z = zs) [xc - div_hw(z), z + yoff]],
                    [for (i = [len(zs) - 1 : -1 : 0]) [xc + div_hw(zs[i]), zs[i] + yoff]]));
+  }
 }
-// Honeycomb avoid rectangles of all divider grooves (x shifted by dxf, y from y0 to y1)
-function div_groove_avoid(y0, y1, dxf = 0) =
-  [for (k = [1 : div_slots]) let (x = div_x(k) + dxf)
-     [x - div_w / 2, y0, x + div_w / 2, y1]];
+// All three clamp strips (bottom/middle/top) of one wall, extruded from ez0 over ed;
+// xoff shifts the positions in wall x, yoff maps drawer z to the wall's local y.
+module div_clamp_strips(xoff = 0, yoff = 0, ez0 = 0, ed = 1) {
+  translate([0, 0, ez0]) linear_extrude(ed)
+    for (k = [1 : div_slots], i = [0 : 2])
+      translate([xoff, 0]) div_clamp_strip_2d(div_x(k), div_clamp_z(i), yoff);
+}
 // Floor pockets (front and back pair) for the two divider feet at position k:
 // rectangles [x0, y0, x1, y1] in drawer-bottom coordinates
 function div_pocket_rects(k) =
@@ -1891,10 +1925,13 @@ function div_pocket_rects(k) =
        uf = div_foot_m + div_pk_u, ub = body_d - dwt - div_foot_m)
   [[x - hw, div_foot_m, x + hw, uf], [x - hw, ub - div_pk_u, x + hw, ub]];
 function div_pocket_avoid() = [for (k = [1 : div_slots], r = div_pocket_rects(k)) r];
-// Front panel 209 x 96 x 4: front side on top (z = 4), back side on the bed.
-// Pockets in the back side: two vertical for the side walls, one horizontal at the
-// bottom edge of the bottom for its tongue (pk_d deep). Handle bar on the front side.
-// Honeycomb through (openings face front and back; with skin it lies at the bottom).
+// Front panel 229 x 96 x 4: outer/front face z = 4, inner skin z = 0.
+// Continuous honeycomb (openings face front, 1-layer skin on the inside) with applied divider
+// clamp strips on the inner skin (protruding into the drawer, z < 0) and a separate handle
+// (drawer_handle) plugged onto the front face. Pockets in the back side: two vertical for the
+// side walls, one horizontal at the bottom edge of the bottom for its tongue (pk_d deep).
+// Blind press-fit pockets in the front face for the handle pegs (inside the solid mounting pad
+// behind the handle). Prints with the front face on the bed (drawer_front_p).
 module drawer_front() {
   pk  = lift - (with_rollers ? panel_gap : 0);          // offset of the pockets: side walls stand this much higher than the front panel
   yb  = lift - (with_rollers ? panel_gap : 0);         // bottom edge of the drawer bottom in front panel coordinates
@@ -1904,19 +1941,22 @@ module drawer_front() {
              [xr, d_front - fit / 2 + pk, xr + dwt + fit, body_h + fit / 2 + pk],      // side wall right
              [xl + dwt + fit, yb - fit / 2, xr, yb + dt + fit / 2]];                   // tongue of the bottom
   difference() {
-    // inner skin at z = 0 (back face = drawer inside, on the print bed), 1 layer,
-    // independent of wall_style
-    rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false, sk = drawer_skin_t) {
-      if (hex_cut)
-        hex_2d(hex_border, panel_w - hex_border, hex_border, panel_h - hex_border,
-               concat(grow(pockets, 1.5), [handle_rect()], div_groove_avoid(0, panel_h, dx0 - 0.5)));
+    union() {
+      // inner skin at z = 0 (back face = drawer inside), 1 layer, independent of wall_style
+      rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false, sk = drawer_skin_t) {
+        if (hex_cut)
+          hex_2d(hex_border, panel_w - hex_border, hex_border, panel_h - hex_border,
+                 concat(grow(pockets, 1.5), [handle_rect()]));
+      }
+      // applied divider clamp strips on the inner skin (overlap 0.1 mm into the skin)
+      div_clamp_strips(dx0 - 0.5, pk, -div_strip_t, div_strip_t + 0.1);
     }
     for (p = pockets)                                                  // pockets in the back side
       translate([p[0], p[1], -1]) cube([p[2] - p[0], p[3] - p[1], pk_d + 1]);
-    for (k = [1 : div_slots])                                          // divider grooves, open to the top edge
-      div_groove(div_x(k) + dx0 - 0.5, dt, panel_h - pk + 1, pk, -1, div_gd_f + 1);
+    for (r = handle_socket_rects())                                    // blind handle peg pockets in the front face
+      translate([r[0], r[1], panel_t - handle_socket_d])
+        cube([r[2] - r[0], r[3] - r[1], handle_socket_d + 1]);
   }
-  handle();
 }
 
 // Bottom body_w x body_d x 3 with groove on the top side (left, right, back) and tongue at the
@@ -1988,22 +2028,26 @@ module drawer_side_dir(r = false) {
 module drawer_side()      { drawer_side_dir(false); }                                  // left side wall
 module drawer_side_r()    { drawer_side_dir(true); }                                   // right side wall (mirror image)
 
-// Back wall 188 x 80 x 3 with rebates at the ends (inside) for the side walls.
+// Back wall 208 x 92 x 3 with rebates at the ends (inside) for the side walls.
 // Bottom of the rebate 0.3 mm below the centre plane (see wall).
+// Continuous honeycomb (openings face outside, 1-layer inner skin at z = dwt) with applied
+// divider clamp strips on the inner skin (protruding into the drawer). Prints with the outer
+// face on the bed (drawer_back_p): honeycomb, skin, then the clamp strips on top; the rebates
+// open upward and no longer float, so no supports are needed.
 module drawer_back() {
   hy1 = d_h - notch_h - hex_t + 0.5;   // honeycomb up to 5 mm below the top edge: one more row (see drawer_side_dir)
   difference() {
-    // inner skin (z = dwt = drawer inside), 1 layer, independent of wall_style;
-    // flipped for printing with the skin on the bed (see print orientation): the
-    // rebate ends then float 1.8 mm above the bed and need supports in the slicer
-    rbox(body_w, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
-      if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1, div_groove_avoid(0, hy1));
+    union() {
+      // inner skin (z = dwt = drawer inside), 1 layer, independent of wall_style
+      rbox(body_w, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
+        if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1);
+      }
+      // applied divider clamp strips on the inner skin (overlap 0.1 mm into the skin)
+      div_clamp_strips(0, -dz0, dwt - 0.1, div_strip_t + 0.1);
     }
     for (sx = [0, 1])
       translate([sx ? body_w - dwt - fit : -1, -1, dwt / 2 - 0.3])
         cube([dwt + fit + 1, d_h + 2, dwt + 1]);
-    for (k = [1 : div_slots])                                           // divider grooves, open to the top edge
-      div_groove(div_x(k), dt, dz0 + d_h + 1, -dz0, dwt - div_gd_b, div_gd_b + 1);
   }
 }
 
@@ -2031,7 +2075,8 @@ module drawer_lid() {
 
 // Drawer divider in print orientation (flat on the bed): x = drawer depth (drawer-bottom
 // coordinates y), y = height above the drawer bottom top face, z = plate thickness 0..div_t.
-// The plate spans div_y0 .. div_y1 (ends in the front panel and back wall grooves) and has
+// The plate spans div_y0 .. div_y1 (ends between the applied clamp strips on the front panel
+// and back wall inner skins, with a small clearance to the skins) and has
 // height div_h with rounded top corners; two feet (div_foot_len x div_foot_h) below the bottom
 // edge sit in the press-fit floor pockets of the drawer bottom. In the drawer it stands
 // vertical (drawer_divider_placed) and splits the interior left/right at one of div_slots positions.
@@ -2170,6 +2215,8 @@ module drawer_placed(z) {
   color("#b9c0c7") translate([0, 0, z]) drawer_assembly();
 }
 module drawer_front_placed(e = 0)  { translate([0.5, panel_t - e, with_rollers ? panel_gap : 0]) rotate([90, 0, 0]) drawer_front(); }   // front panel
+module drawer_handle_placed(e = 0) { translate([0.5, panel_t - e, with_rollers ? panel_gap : 0]) rotate([90, 0, 0])
+                                       translate([handle_x0(), handle_y - handle_h / 2, panel_t]) drawer_handle(); }   // separate handle plugged into the front panel
 module drawer_bottom_placed(e = 0) { translate([dx0, panel_t, lift - e]) drawer_bottom(); }                                           // bottom
 module drawer_left_placed(e = 0)   { translate([dx0 - e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) drawer_side(); }                // left
 module drawer_right_placed(e = 0)  { translate([dx0 + body_w + e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-dside_len, 0, 0]) drawer_side_r(); }   // right (mirror image, mounted rigidly)
@@ -2193,6 +2240,7 @@ module rollers_placed() {
 }
 module drawer_assembly(e = 0) {
   drawer_front_placed(e);
+  drawer_handle_placed(e);
   drawer_bottom_placed(e);
   drawer_left_placed(e);
   drawer_right_placed(e);
@@ -2214,21 +2262,22 @@ function drawer_z() = plate_t;                       // drawer bottom edge in th
 //  whose skin would otherwise lie on top; without skin (open honeycomb, solid) they remain in
 //  installed position. Exception: rack plate: its tenons point downwards in the installed position
 //  and must point upwards when printing - it is always flipped.
-//  The drawer parts (drawer bottom, drawer side walls, drawer back wall) flip with their
-//  own 1-layer inner skin (drawer_skin_t, drawer_skin) even with open honeycomb elsewhere,
-//  so the skin is printed directly on the bed. The drawer back wall's rebate ends then
-//  float 1.8 mm above the bed (the rebate cuts 1.8 mm into the wall from the inside face):
-//  this part needs supports under the two ends in the slicer.
+//  The drawer parts flip with their own 1-layer inner skin (drawer_skin_t, drawer_skin) even
+//  with open honeycomb elsewhere: drawer_bottom and the side walls (no clamp strips) print
+//  with the skin directly on the bed. The front panel and the back wall carry the applied
+//  divider clamp strips on their inner skin, so they print with the OUTER face on the bed:
+//  honeycomb wall first, then the 1-layer inner skin, then the clamp strips on top. This is
+//  support-free, and the back wall rebate ends no longer float above the bed. The front
+//  panel lies flat with its front face on the bed (the handle is a separate part,
+//  drawer_handle, printed lying on its flat lower side). No part needs supports.
 //  Flipped: plates (honeycomb skin on top), rack plate (always), drawer bottom
 //  (groove = recess, catch tabs in the plate plane), side walls of the
-//  drawer (forks in the wall plane), drawer back wall (skin on the bed, ends need
-//  supports), PSU walls left and right
+//  drawer (forks in the wall plane), PSU walls left and right
 //  (slots through), box side walls without rail and stop block
-//  (with_rails = false). The front panel already lies with the skin at the bottom.
-//  Not flipped: base plate (pockets on top, skin at the bottom), back walls (blade
-//  rebate at the ends inside: the ends would float above the bed),
-//  fins (foot and cable clamp protrude above the blade plane), box side walls
-//  with rail and stop block.
+//  (with_rails = false). Drawer front panel: flipped with the outer face on the bed.
+//  Not flipped: base plate (pockets on top, skin at the bottom), drawer back wall
+//  (outer face on the bed, rebates open upward), fins (foot and cable clamp protrude
+//  above the blade plane), box side walls with rail and stop block.
 //  bed_flip(ymax, t): ymax = largest y coordinate of the part body, t = thickness; the flipped
 //  part lies at y = 0 .. ymax - ymin, z = 0 .. t. The tenons of the walls protrude in wall coordinates
 //  below the bottom edge (y < 0): for printing all walls are first shifted by tenon_h
@@ -2253,8 +2302,9 @@ module rack_plate_p()        { translate([0, rack_d, rack_t]) rotate([180, 0, 0]
 // rack_plate_p is the print orientation; the grooves also run continuously there (in x).
 // remaining printed parts: print orientation = part coordinates (structure on the inner face or behind the blade); walls shifted by tenon_h (tenons below the bottom edge)
 module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
-module drawer_front_p()      { drawer_front(); }
-module drawer_back_p()       { drawer_bed_flip(d_h, dwt) drawer_back(); }   // skin on the bed; rebate ends float (supports)
+module drawer_front_p()      { translate([0, panel_h, panel_t]) rotate([180, 0, 0]) drawer_front(); }   // outer face on the bed; skin + clamp strips up
+module drawer_handle_p()     { translate([0, handle_d, 0]) rotate([90, 0, 0]) drawer_handle(); }        // lying on its flat lower side, pegs from the bed
+module drawer_back_p()       { drawer_back(); }   // outer face on the bed; skin + clamp strips up, rebates open upward
 module drawer_lid_p()        { drawer_lid(); }      // print orientation = module coordinates (legs on the bed)
 module divider_p()           { divider(); }         // print orientation = module coordinates (flat on the bed)
 module fin_p()               { fin_std(); }
@@ -2302,6 +2352,7 @@ module layout() {
     translate([xc, yd3, 0]) drawer_side_r_p();
     translate([xc, yd3 + dside_ph + g, 0]) drawer_lid_p();
     translate([xc + body_w + g, yd1, 0]) divider_p();                        // divider (to the right of the lid, below the watch holders)
+    translate([xc + body_w + g, yd1 + div_depth + g, 0]) drawer_handle_p();  // separate handle
     if (with_rollers)
       for (i = [0 : 3])                                                     // rollers
         translate([xc + dside_len + g + 12 + i * 18, yd3 + dside_ph + g + 10, 0]) roller_p();
@@ -2349,11 +2400,11 @@ echo(str("Part: ", part, "   Rack depth: ", rack_d, " mm (box depth ", base_d, "
 echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, back wall of drawer box x", drawer_levels,
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
-         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", drawer lid (open frame) x", drawer_levels, ", drawer divider x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
+         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", drawer lid (open frame) x", drawer_levels, ", drawer divider x", drawer_levels, ", drawer handle x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
 echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a snap pin), a flat carrier disc Ø", watch_plat_d, " mm (snap socket, snap pin, 4 detent nubs) that snaps onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
-echo(str("Drawer divider: ", div_slots, " positions (groove pairs in front panel and back wall with 3 clamp bands each at bottom/middle/top, press-fit floor pockets in the drawer bottom); plate ", div_depth, " x ", div_h, " x ", div_t, " mm, top ", div_top_gap, " mm below the lid legs"));
+echo(str("Drawer divider: ", div_slots, " positions (applied clamp strip pairs on the inner skin of front panel and back wall with 3 clamp bands each at bottom/middle/top, press-fit floor pockets in the drawer bottom); plate ", div_depth, " x ", div_h, " x ", div_t, " mm, top ", div_top_gap, " mm below the lid legs"));
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
 
 module output() {
@@ -2378,6 +2429,7 @@ module output() {
   else if (part == "watch_xplora_plate") color("#c3cad1") watch_plate_p(3);
   else if (part == "watch_xplora_tray") color("#c3cad1") watch_tray_p(3);
   else if (part == "drawer_front") color("#b9c0c7") drawer_front_p();
+  else if (part == "drawer_handle") color("#b9c0c7") drawer_handle_p();
   else if (part == "drawer_bottom") color("#b9c0c7") drawer_bottom_p();
   else if (part == "drawer_side")  color("#b9c0c7") drawer_side_p();
   else if (part == "drawer_side_r") color("#b9c0c7") drawer_side_r_p();

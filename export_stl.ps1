@@ -1,9 +1,10 @@
 <#
-  export_stl.ps1  –  exports all print parts of the slot-together system (v6.6, parametric)
-  from organizer.scad as STL into .\stl (each part in print orientation) – 27 parts,
-  including the drawer divider (divider, flat plate 145.2 x 87.5 x 2 mm with two feet; slides
-  into one of 12 groove pairs in the front panel and back wall and clamps in three height
-  layers plus floor pockets),
+  export_stl.ps1  -  exports all print parts of the slot-together system (v6.6, parametric)
+  from organizer.scad as STL into .\stl (each part in print orientation) - 28 parts,
+  including the separate drawer handle (drawer_handle, plugged into the front panel with two
+  press-fit pegs) and the drawer divider (divider, flat plate 141.7 x 87.5 x 2 mm with two
+  feet; slides between applied clamp strips on the inner skin of the front panel and back
+  wall and clamps in three height layers plus floor pockets),
   including the base plate (base_plate, 7 mm thick, bottom plate, pockets only), the plate
   (plate, power-supply compartment and upper drawer levels, holes only) and the rack plate
   (rack_plate, two layers with a honeycomb layer and a groove layer, 15 continuous narrow
@@ -34,7 +35,7 @@ param(
                         'watch_galaxy_stem', 'watch_galaxy_plate', 'watch_galaxy_tray',
                         'watch_withings_stem', 'watch_withings_plate', 'watch_withings_tray',
                         'watch_xplora_stem', 'watch_xplora_plate', 'watch_xplora_tray',
-                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'drawer_lid', 'divider'),
+                         'drawer_front', 'drawer_handle', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'drawer_lid', 'divider'),
   [switch]$Solid
 )
 $ErrorActionPreference = 'Stop'
