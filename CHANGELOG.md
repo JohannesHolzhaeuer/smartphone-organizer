@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.9.2](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.9.1...v6.9.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* use 5.75 mm honeycomb cells for even wall margins ([#62](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/62)) ([2e6d5af](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/2e6d5afbdde651cb5d91b031761b316366053e73))
+
 ## [6.9.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.9.0...v6.9.1) (2026-12-30)
 
 
