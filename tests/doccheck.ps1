@@ -125,5 +125,5 @@ if ($errors.Count -gt 0) {
   Write-Host "DOCCHECK: FAILED ($($errors.Count) errors)"
   exit 1
 }
-Write-Host "DOCCHECK: OK (README, CHANGELOG, $($shotNames.Count) images, $($parts.Count) parts, 12 plates, version $verTxt)"
+Write-Host "DOCCHECK: OK (README, CHANGELOG, $($shotNames.Count) images, $($parts.Count) parts, $plateCount plate definitions, version $verTxt)"
 exit 0
