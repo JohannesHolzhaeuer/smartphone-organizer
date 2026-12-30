@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.9.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.9.0...v6.9.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* update release workflow asset gates for the divider plate ([#60](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/60)) ([30fcf46](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/30fcf46a91f1c4c306daae6bfa4e3e264bfb8c25))
+
 ## [6.9.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.8.1...v6.9.0) (2026-12-30)
 
 
