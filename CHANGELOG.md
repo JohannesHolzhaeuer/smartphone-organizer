@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.10.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.9.2...v6.10.0) (2026-12-30)
+
+
+### Features
+
+* apply divider clamps on continuous drawer skin and split handle ([#64](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/64)) ([5d17f43](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/5d17f43877fb0f12a6087ce92a77068a97800853))
+
 ## [6.9.2](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.9.1...v6.9.2) (2026-12-30)
 
 
