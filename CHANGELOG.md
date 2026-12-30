@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.9.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.8.1...v6.9.0) (2026-12-30)
+
+
+### Features
+
+* add drawer divider with 12 clamp positions in three height layers ([#58](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/58)) ([f0faef1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/f0faef1ed017bbcda5f0ab30496748cc0b078a38))
+
 ## [6.8.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.8.0...v6.8.1) (2026-12-29)
 
 
