@@ -36,7 +36,7 @@
   0.20mm Standard, Bambu PLA Basic); other profiles via -PrinterId/-ProcessId/-FilamentId.
   Plate names must not contain any of the characters <>:/\|?* (Bambu Studio rejects them otherwise).
 
-  Stack additional drawer level(s) below (each level = 6 plates):
+  Stack additional drawer level(s) below (each level = 7 plates, incl. the divider plate):
                                 pwsh -File .\make_3mf.ps1 -DrawerLevels 2
 #>
 param(
@@ -65,8 +65,9 @@ $exclClear = 6.0
 
 # Print plan: each plate = list of parts (STL name without extension, display name).
 # All parts lie flat (print orientation), the plates are stacked along Y.
-# Base set: 1 drawer level (6 plates), power-supply box (2), rack (3);
-# each additional drawer level (-DrawerLevels) adds 6 plates.
+# Base set: 1 drawer level (6 plates), power-supply box (2), rack (3), watch holders (1);
+# each drawer level adds a divider plate at the end (one plate per level, appended so the
+# plate numbers above stay fixed: 13 plates for 1 level, +7 per additional level).
 $plates = [System.Collections.Generic.List[object]]::new()
 for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
   $plates.Add(@{ name = ("Plate: Base plate - Drawer level {0}" -f $lvl); items = @(
@@ -111,6 +112,11 @@ $plates.Add(@{ name = 'Plate: Rack - Watch holders'; grid = $true; items = @(
     @{ stl = 'watch_galaxy_tray'; label = 'Adapter tray Galaxy Watch 7' },
     @{ stl = 'watch_withings_tray'; label = 'Adapter tray Withings ScanWatch' },
     @{ stl = 'watch_xplora_tray'; label = 'Adapter tray Xplora Kidzi' } ) })
+# Drawer divider: one plate per drawer level (appended so the plate numbers above stay fixed)
+for ($lvl = 1; $lvl -le $DrawerLevels; $lvl++) {
+  $plates.Add(@{ name = ("Plate: Drawer {0} - Divider" -f $lvl); items = @(
+      @{ stl = 'divider'; label = ("Drawer divider {0}" -f $lvl) } ) })
+}
 
 # ---------- Read ASCII STL, merge vertices ----------
 function Read-Stl([string]$path) {

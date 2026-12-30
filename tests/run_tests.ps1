@@ -49,7 +49,7 @@
 param(
   [string]$OpenScad = 'openscad',
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','rack_hex','fins','fin_free','engage_fin',
-                        'drawer','drawer_pushed','drawer_parts','drawer_lid','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
+                        'drawer','drawer_pushed','drawer_parts','drawer_lid','drawer_divider','drawer_divider_clamp','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
                         'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release','watch_stem_fit','watch_stem_snap','watch_stem_release','watch_stem_turn','watch_tray_cable','watch_stem_cable','rack_cable'),
   # Variant: additional -D assignments (comma separated), e.g. 'n_slots=4,slot_4="tablet",n_usb=4'
@@ -67,9 +67,9 @@ New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
 # Declared expectation per test: empty = no overlap, solid = positive engagement volume
 $expectEmpty = @('level1','corners','corners_open','stack','rack','rack_hex','fins','fin_free',
-                 'drawer','drawer_pulled','drawer_parts','drawer_lid','two_levels',
+                 'drawer','drawer_pulled','drawer_parts','drawer_lid','drawer_divider','two_levels',
                  'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release','watch_stem_fit','watch_stem_release','watch_tray_cable','watch_stem_cable','rack_cable')
-$expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop',
+$expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop','drawer_divider_clamp',
                  'holder_pad','pocket_closed','watch_foot','watch_detent','watch_snap','watch_stem_snap','watch_stem_turn')
 $expectations = @{}
 foreach ($t in $expectEmpty) { $expectations[$t] = 'empty' }

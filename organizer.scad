@@ -1055,6 +1055,51 @@ lid_leg_h = 3;                               // leg height of the channel (down 
 lid_web_t = 1.5;                             // web thickness on top of the legs
 lid_leg_w = 1.8;                             // leg width
 lid_y0    = 1;                               // front end of the side rails (1 mm behind the front panel back face)
+// Drawer divider: full-height vertical plate (printed flat, 2 mm) that slides in from above
+// into one of div_slots groove pairs in the front panel (back face) and the back wall
+// (inner face). Each groove has three clamp bands (bottom/middle/top) that narrow to
+// div_t - 2 * div_grip and grip the front and back edges of the divider; matching press-fit
+// pockets in the drawer bottom (one pair per position) receive two feet of the divider.
+// All grooves and pockets are recesses in the print bed face (no supports); the divider top
+// stays below the lid legs, so the lid can be pushed on and off over it.
+div_slots    = 12;               // number of divider positions (clamp groove pairs)
+div_t        = 2;                // thickness of the divider plate
+div_fit      = 0.15;             // clearance of the divider in the grooves (per side)
+div_grip     = 0.05;             // press fit of the clamp bands and floor pockets (per side)
+div_band     = 6;                // height of each clamp band
+div_taper    = 2;                // lead-in taper above and below each clamp band
+div_top_gap  = 0.5;              // gap between divider top edge and the lid legs
+div_gd_f     = 2;                // groove depth in the front panel (back face)
+div_gd_b     = 1.5;              // groove depth in the back wall (inner face)
+div_foot_len = 5;                // length of the two feet at the divider bottom edge
+div_foot_h   = 1.2;              // height of the feet below the divider bottom edge
+div_foot_m   = 0.5;              // margin of the floor pockets from the front panel / back wall inner face
+div_pk_d     = 1.5;              // depth of the floor pockets (top face of the drawer bottom)
+div_pos      = 6;                // divider position shown in the assembly preview (1 .. div_slots)
+div_w        = div_t + 2 * div_fit;                    // groove width between the clamp bands
+div_cw       = div_t - 2 * div_grip;                   // width in the clamp bands and floor pockets (press fit)
+div_h        = body_h - lid_leg_h - div_top_gap - dt;  // plate height above the drawer bottom top face: 87.5
+div_y0       = -(div_gd_f - div_fit);                  // front end of the plate (in the front panel groove): -1.85
+div_y1       = body_d - dwt + div_gd_b - div_fit;      // back end (in the back wall groove): 143.35
+div_depth    = div_y1 - div_y0;                        // depth of the divider plate: 145.2
+div_pk_u     = div_foot_len + 2 * div_fit;             // length of a floor pocket (along the depth): 5.3
+div_clamp_frac = [0.15, 0.5, 0.85];                    // clamp band centres (bottom, middle, top) as fraction of div_h
+function div_x(k) = dwt + (k - 0.5) * (body_w - 2 * dwt) / div_slots;   // x of position k (1 .. div_slots) in bottom coordinates
+function div_clamp_z(i) = dt + div_h * div_clamp_frac[i];               // clamp band centre i in drawer coordinates
+// Half width of the groove at height z (drawer coordinates): groove width outside the bands,
+// clamp width inside, linear taper in between.
+function div_hw(z) =
+  let (gw = div_w / 2, cw = div_cw / 2, hb = div_band / 2)
+  min([for (i = [0 : 2]) let (d = abs(z - div_clamp_z(i)))
+         d <= hb ? cw : d >= hb + div_taper ? gw : cw + (gw - cw) * (d - hb) / div_taper]);
+// Break points of the groove profile between z = s0 and s1 (drawer coordinates, ascending)
+function div_z_levels(s0, s1) =
+  let (e = div_band / 2 + div_taper)
+  concat([s0],
+         [for (i = [0 : 2], q = [-e, -div_band / 2, div_band / 2, e])
+            let (z = div_clamp_z(i) + q)
+            if (z > s0 + 1e-6 && z < s1 - 1e-6) z],
+         [s1]);
 // Roller centre in station z: the roller stands roller_d / 2 above the plate top
 roller_cz = plate_t + roller_d / 2;                    // 9
 fork_cy   = roller_cz - plate_t - dz0 - lift;         // roller axis in side wall coordinates (height): -8
@@ -1072,6 +1117,16 @@ assert(n_usb >= 0 && n_usb <= 8, "n_usb must be between 0 and 8");
 assert(n_usb == 0 || (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >= 1.5,
        "USB slots do not fit side by side in the front PSU wall (reduce the number)");
 assert(body_h >= 20, "Drawer level too low (increase drawer_h)");
+assert(div_slots >= 10 && div_slots <= 20, "div_slots must be between 10 and 20 (at least 10 clamp positions)");
+assert(div_t > 2 * div_grip && div_fit > 0 && div_grip > 0, "Invalid divider thickness or fit (div_t, div_fit, div_grip)");
+assert(div_gd_f <= panel_t - 1 && div_gd_b <= dwt - 0.5, "Divider grooves too deep for the front panel or back wall");
+assert(div_top_gap > 0 && div_h > 3 * div_band + 2 * div_taper &&
+       div_clamp_z(0) - div_band / 2 - div_taper > dt &&
+       div_clamp_z(2) + div_band / 2 + div_taper < dt + div_h,
+       "Drawer too low for the divider (increase drawer_h or reduce the clamp bands)");
+assert(div_foot_m + div_pk_u <= hex_border && div_foot_h < div_pk_d && div_pk_d < dt,
+       "Divider floor pockets must stay in the solid border of the drawer bottom (reduce div_foot_len / div_pk_u or increase hex_border)");
+assert(div_pos >= 1 && div_pos <= div_slots, "div_pos must be between 1 and div_slots");
 assert(fy(n_slots) + fin_foot_d <= base_w - 2 * rim_w,
        "The slot row does not fit on the rack plate (increase base_w or use narrower slots)");
 assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box too narrow for the fin feet (increase base_d)");
@@ -1815,6 +1870,25 @@ module handle() {
     translate([x, handle_y, z1]) sphere(d = handle_h, $fn = 24);
   }
 }
+// Divider groove cut: variable-width slot centred at xc, from z_local = zlo to zhi
+// (mapped to the part's y by + yoff), extruded from ez0 over ed (print coordinates).
+module div_groove(xc, zlo, zhi, yoff, ez0, ed) {
+  zs = div_z_levels(zlo, zhi);
+  translate([0, 0, ez0]) linear_extrude(ed)
+    polygon(concat([for (z = zs) [xc - div_hw(z), z + yoff]],
+                   [for (i = [len(zs) - 1 : -1 : 0]) [xc + div_hw(zs[i]), zs[i] + yoff]]));
+}
+// Honeycomb avoid rectangles of all divider grooves (x shifted by dxf, y from y0 to y1)
+function div_groove_avoid(y0, y1, dxf = 0) =
+  [for (k = [1 : div_slots]) let (x = div_x(k) + dxf)
+     [x - div_w / 2, y0, x + div_w / 2, y1]];
+// Floor pockets (front and back pair) for the two divider feet at position k:
+// rectangles [x0, y0, x1, y1] in drawer-bottom coordinates
+function div_pocket_rects(k) =
+  let (x = div_x(k), hw = div_cw / 2,
+       uf = div_foot_m + div_pk_u, ub = body_d - dwt - div_foot_m)
+  [[x - hw, div_foot_m, x + hw, uf], [x - hw, ub - div_pk_u, x + hw, ub]];
+function div_pocket_avoid() = [for (k = [1 : div_slots], r = div_pocket_rects(k)) r];
 // Front panel 209 x 96 x 4: front side on top (z = 4), back side on the bed.
 // Pockets in the back side: two vertical for the side walls, one horizontal at the
 // bottom edge of the bottom for its tongue (pk_d deep). Handle bar on the front side.
@@ -1833,10 +1907,12 @@ module drawer_front() {
     rbox(panel_w, panel_h, panel_t, corner_r, flat = true, skin_top = false, sk = drawer_skin_t) {
       if (hex_cut)
         hex_2d(hex_border, panel_w - hex_border, hex_border, panel_h - hex_border,
-               concat(grow(pockets, 1.5), [handle_rect()]));
+               concat(grow(pockets, 1.5), [handle_rect()], div_groove_avoid(0, panel_h, dx0 - 0.5)));
     }
     for (p = pockets)                                                  // pockets in the back side
       translate([p[0], p[1], -1]) cube([p[2] - p[0], p[3] - p[1], pk_d + 1]);
+    for (k = [1 : div_slots])                                          // divider grooves, open to the top edge
+      div_groove(div_x(k) + dx0 - 0.5, dt, panel_h - pk + 1, pk, -1, div_gd_f + 1);
   }
   handle();
 }
@@ -1850,7 +1926,7 @@ module drawer_bottom() {
     union() {
       // inner skin (top face = drawer inside), 1 layer, independent of wall_style
       rbox(body_w, body_d, dt, 3, edges = no_round, sk = drawer_skin_t) {
-        if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, body_d - hex_border);
+        if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, body_d - hex_border, div_pocket_avoid());
       }
       // Tongue: in the plane of the bottom, reaches (pk_d - fit) in front of the front edge into the front panel pocket,
       // between the side walls (fit clearance each)
@@ -1868,6 +1944,8 @@ module drawer_bottom() {
       for (ry = roller_y, sx = [0, 1])                                              // fork slots
         translate([sx ? body_w - dwt - fit / 2 : -1, ry - panel_t - fork_w / 2 - fit / 2, -1])
           cube([dwt + fit / 2 + 1, fork_w + fit, dt + 2]);
+    for (k = [1 : div_slots], r = div_pocket_rects(k))                              // divider clamp pockets (feet)
+      translate([r[0], r[1], dt - div_pk_d]) cube([r[2] - r[0], r[3] - r[1], div_pk_d + 1]);
   }
 }
 
@@ -1917,11 +1995,13 @@ module drawer_back() {
     // flipped for printing with the skin on the bed (see print orientation): the
     // rebate ends then float 1.8 mm above the bed and need supports in the slicer
     rbox(body_w, d_h, dwt, 3, edges = top_round, sk = drawer_skin_t) {
-      if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1);
+      if (hex_cut) hex_2d(hex_border, body_w - hex_border, hex_border, hy1, div_groove_avoid(0, hy1));
     }
     for (sx = [0, 1])
       translate([sx ? body_w - dwt - fit : -1, -1, dwt / 2 - 0.3])
         cube([dwt + fit + 1, d_h + 2, dwt + 1]);
+    for (k = [1 : div_slots])                                           // divider grooves, open to the top edge
+      div_groove(div_x(k), dt, dz0 + d_h + 1, -dz0, dwt - div_gd_b, div_gd_b + 1);
   }
 }
 
@@ -1945,6 +2025,22 @@ module drawer_lid() {
   translate([-lid_leg_w - fit, yo - lid_leg_w, 0]) cube([xw, lid_leg_w, lid_leg_h]);
   translate([-lid_leg_w - fit, yo + slot, 0]) cube([xw, lid_leg_w, lid_leg_h]);
   translate([-lid_leg_w - fit, yo - lid_leg_w, lid_leg_h]) cube([xw, slot + 2 * lid_leg_w, lid_web_t]);
+}
+
+// Drawer divider in print orientation (flat on the bed): x = drawer depth (drawer-bottom
+// coordinates y), y = height above the drawer bottom top face, z = plate thickness 0..div_t.
+// The plate spans div_y0 .. div_y1 (ends in the front panel and back wall grooves) and has
+// height div_h with rounded top corners; two feet (div_foot_len x div_foot_h) below the bottom
+// edge sit in the press-fit floor pockets of the drawer bottom. In the drawer it stands
+// vertical (drawer_divider_placed) and splits the interior left/right at one of div_slots positions.
+module divider() {
+  rr = 3;
+  linear_extrude(div_t) {
+    polygon(rrect4(div_y0, 0, div_y1, div_h, 0, 0, rr, rr));
+    translate([div_foot_m + div_fit, -div_foot_h]) square([div_foot_len, div_foot_h + 0.01]);
+    translate([body_d - dwt - div_foot_m - div_fit - div_foot_len, -div_foot_h])
+      square([div_foot_len, div_foot_h + 0.01]);
+  }
 }
 
 // ======================================================================
@@ -2077,6 +2173,10 @@ module drawer_left_placed(e = 0)   { translate([dx0 - e, d_front, dz0 + lift]) r
 module drawer_right_placed(e = 0)  { translate([dx0 + body_w + e, d_front, dz0 + lift]) rotate([0, 0, 90]) rotate([90, 0, 0]) rotate([0, 180, 0]) translate([-dside_len, 0, 0]) drawer_side_r(); }   // right (mirror image, mounted rigidly)
 module drawer_back_placed(e = 0)   { translate([dx0, panel_t + body_d + e, dz0 + lift]) rotate([90, 0, 0]) drawer_back(); }  // back
 module drawer_lid_placed(e = 0)    { translate([dx0, panel_t, lift + body_h + e]) drawer_lid(); }                          // open lid on the wall tops
+// Divider at position k (1 .. div_slots), standing in the drawer (drawer coordinates; bottom top face = lift + dt)
+module drawer_divider_placed(e = 0, k = div_pos) {
+  translate([dx0 + div_x(k) - div_t / 2, panel_t, lift + dt + e]) rotate([90, 0, 90]) divider();
+}
 // Roller in the fork (side = -1 left, +1 right): disc inside next to the fork, hub through the fork hole, mushroom head outside behind it
 module roller_placed(ry, side) {
   x0 = side < 0 ? dx0 + dwt + roller_gap + roller_t : dx0 + body_w - dwt - roller_gap - roller_t;
@@ -2096,6 +2196,7 @@ module drawer_assembly(e = 0) {
   drawer_right_placed(e);
   drawer_back_placed(e);
   drawer_lid_placed(e);
+  drawer_divider_placed(e);
   rollers_placed();
 }
 function drawer_z() = plate_t;                       // drawer bottom edge in the box
@@ -2153,6 +2254,7 @@ module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
 module drawer_front_p()      { drawer_front(); }
 module drawer_back_p()       { drawer_bed_flip(d_h, dwt) drawer_back(); }   // skin on the bed; rebate ends float (supports)
 module drawer_lid_p()        { drawer_lid(); }      // print orientation = module coordinates (legs on the bed)
+module divider_p()           { divider(); }         // print orientation = module coordinates (flat on the bed)
 module fin_p()               { fin_std(); }
 module fin_rear_p()          { fin_tab(); }
 module roller_p()            { roller(); }
@@ -2197,6 +2299,7 @@ module layout() {
     translate([xc, yd2, 0]) drawer_side_p();
     translate([xc, yd3, 0]) drawer_side_r_p();
     translate([xc, yd3 + dside_ph + g, 0]) drawer_lid_p();
+    translate([xc + body_w + g, yd1, 0]) divider_p();                        // divider (to the right of the lid, below the watch holders)
     if (with_rollers)
       for (i = [0 : 3])                                                     // rollers
         translate([xc + dside_len + g + 12 + i * 18, yd3 + dside_ph + g + 10, 0]) roller_p();
@@ -2244,10 +2347,11 @@ echo(str("Part: ", part, "   Rack depth: ", rack_d, " mm (box depth ", base_d, "
 echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, back wall of drawer box x", drawer_levels,
          ", side wall of drawer box left x", drawer_levels, ", side wall of drawer box right (mirror image) x", drawer_levels, ", PSU wall front (USB) x1, PSU wall back (C7 right) x1, PSU wall side x2,",
          " fin standard x", n_std_fins, ", fin right of tablet slot x", n_tab_fins, ", front panel x", drawer_levels, ", drawer bottom x", drawer_levels,
-         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", drawer lid (open frame) x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
+         ", drawer side wall left x", drawer_levels, ", drawer side wall right (mirror image) x", drawer_levels, ", drawer back wall x", drawer_levels, ", drawer lid (open frame) x", drawer_levels, ", drawer divider x", drawer_levels, ", roller x", with_rollers ? 4 * drawer_levels : 0));
 echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a snap pin), a flat carrier disc Ø", watch_plat_d, " mm (snap socket, snap pin, 4 detent nubs) that snaps onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
+echo(str("Drawer divider: ", div_slots, " positions (groove pairs in front panel and back wall with 3 clamp bands each at bottom/middle/top, press-fit floor pockets in the drawer bottom); plate ", div_depth, " x ", div_h, " x ", div_t, " mm, top ", div_top_gap, " mm below the lid legs"));
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
 
 module output() {
@@ -2277,6 +2381,7 @@ module output() {
   else if (part == "drawer_side_r") color("#b9c0c7") drawer_side_r_p();
   else if (part == "drawer_back")  color("#b9c0c7") drawer_back_p();
   else if (part == "drawer_lid")   color("#b9c0c7") drawer_lid_p();
+  else if (part == "divider")      color("#b9c0c7") divider_p();
   else if (part == "roller")       color("#b9c0c7") roller_p();
 
   else if (part == "layout")        layout();
