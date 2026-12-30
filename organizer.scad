@@ -280,8 +280,10 @@ slot_tab = 25; // [15:1:45]
 round_edges = true;
 // Corner radius of plates and front panel in plan view
 corner_r = 4; // [0:1:10]
-// Honeycomb cell size (distance between opposite sides)
-hex_c = 6; // [4:0.5:12]
+// Honeycomb cell size (distance between opposite sides); 5.75 keeps the outer
+// margins on the walls at least one long cell diagonal (2 * hex_c / sqrt(3))
+// and centres the patterns in all wall areas without dropping edge cells
+hex_c = 5.75; // [4:0.25:12]
 // Web between honeycomb cells (= 4 perimeters of 0.42 mm)
 hex_t = 1.7; // [0.8:0.1:3]
 // Solid border around each honeycomb area
@@ -383,9 +385,9 @@ tp_side_c = [for (p = tp_side) p - yf_closed];       // closed box (wall starts 
 // narrow grooves that are cut only into the upper layer (groove bottom = honeycomb layer). The grooves
 // run through across the full rack width without interruption: fins and watch holders can be
 // positioned freely along the grooves, the spacing between them is freely selectable.
-// The rack honeycomb: rack_hex_centers() / rack_hex_2d() place two centred hex rows in every free band
-// between the five groove columns (default 4 gaps x 2 rows, 24 + 23 staggered cells per gap = 188 open cells;
-// the end bands are too narrow), avoiding grooves, groove rims and tenons. The rings around the grooves
+// The rack honeycomb: rack_hex_centers() / rack_hex_2d() place centred hex rows in every free band
+// between the five groove columns (with the default 5.75 mm cells: 216 open cells in total; the end
+// bands are too narrow), avoiding grooves, groove rims and tenons. The rings around the grooves
 // (1.5 mm) and the tenons remain solid.
 // The watch holders use the same groove grid: one column (3 ribs) per holder.
 // The rack plate is now base_w x rack_d = base_w x base_d (box footprint, no overhang).
@@ -1484,10 +1486,10 @@ function rack_grooves() =
 
 // Rack plate honeycomb (installed position): between the groove blocks of each column
 // lies a free band. There the cell rows are placed centred so that
-// two rows of honeycomb cells fit between the grooves (with smaller cells accordingly
+// multiple rows of honeycomb cells fit between the grooves (with smaller cells accordingly
 // more, with larger ones fewer). The rings around the grooves (1.5 mm) and the tenons
-// remain solid. With the default values this gives 4 free bands x 2 centred rows
-// (24 + 23 staggered cells per band = 188 open cells in total; the end bands are too narrow).
+// remain solid. With the default values this gives 216 open cells in total
+// (the end bands are too narrow).
 // Return: [cu, cv] per cell.
 function rack_hex_centers() =
   let (R = hex_c / sqrt(3), p = hex_c + hex_t, dy = p * sqrt(3) / 2,
