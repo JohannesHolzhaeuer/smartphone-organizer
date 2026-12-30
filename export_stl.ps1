@@ -3,8 +3,9 @@
   from organizer.scad as STL into .\stl (each part in print orientation) - 28 parts,
   including the separate drawer handle (drawer_handle, plugged into the front panel with two
   press-fit pegs) and the drawer divider (divider, flat plate 141.7 x 87.5 x 2 mm with two
-  feet; slides between applied clamp strips on the inner skin of the front panel and back
-  wall and clamps in three height layers plus floor pockets),
+  feet, sealed honeycomb core and a 1-layer skin on both faces; slides between applied clamp
+  strips on the inner skin of the front panel and back wall and clamps in three height layers
+  plus floor pockets),
   including the base plate (base_plate, 7 mm thick, bottom plate, pockets only), the plate
   (plate, power-supply compartment and upper drawer levels, holes only) and the rack plate
   (rack_plate, two layers with a honeycomb layer and a groove layer, 15 continuous narrow

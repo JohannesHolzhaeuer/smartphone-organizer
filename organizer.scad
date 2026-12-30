@@ -87,9 +87,10 @@
 
    Honeycomb (wall_style): hexagonal openings (hex_c / hex_t) in plates,
    walls, fins, front panel and drawer with hex_border mm solid border;
-   solid remain groove, tenons, pockets, wall ends, fin feet and
-   top edges, the cable clamps and the 2-mm frame around each cable
-   slot (the full honeycomb pattern remains).
+   the drawer divider carries a sealed honeycomb core between two 1-layer
+   skins (thickness hex_skin on both faces). Solid remain groove, tenons,
+   pockets, wall ends, fin feet and top edges, the cable clamps and the
+   2-mm frame around each cable slot (the full honeycomb pattern remains).
    Default: "honeycomb_open" = open honeycomb (no skin; both sides
    show the open cells, nothing is printed over cells).
    Option "honeycomb_skin": skin (hex_skin mm) on one side.
@@ -294,7 +295,8 @@ hex_skin = 0.2; // [0.2:0.2:0.8]
 // wall_style: the inside is sealed even with open honeycomb elsewhere. Thickness = hex_skin
 // (0.2 = one layer); drawer_bottom and the side walls print with the skin on the bed, while the
 // front panel and the back wall print with the outer face on the bed (honeycomb -> inner skin ->
-// applied divider clamp strips on top, see print orientation).
+// applied divider clamp strips on top, see print orientation). The divider always receives a
+// 1-layer skin on both faces around its sealed honeycomb core (thickness hex_skin each).
 drawer_skin = true; // [true, false]
 // Smartphone incl. case: [length, height (standing upright), thickness]
 phone = [146, 70, 11];
@@ -1070,7 +1072,9 @@ lid_y0    = 1;                               // front end of the side rails (1 m
 // Drawer divider: full-height vertical plate (printed flat, 2 mm) that slides in from above
 // between applied clamp strips on the inner skin of the front panel and the back wall (the
 // honeycomb walls and their 1-layer inner skin stay continuous; the strips sit on top of the
-// skin). Each position has three clamp strips (bottom/middle/top), each with a slot that narrows
+// skin). The divider itself always has a sealed honeycomb core with a 1-layer skin on both
+// faces (thickness hex_skin, 0.2 mm by default), so both visible sides are closed. Each position
+// has three clamp strips (bottom/middle/top), each with a slot that narrows
 // to div_t - 2 * div_grip in the clamp band and grips the divider faces; matching press-fit
 // pockets in the drawer bottom (one pair per position) receive two feet of the divider.
 // The divider top stays below the lid legs, so the lid can be pushed on and off over it.
@@ -1131,6 +1135,7 @@ assert(n_usb == 0 || (cable_x1 - cable_x0 - n_usb * usb_slot[0]) / (n_usb + 1) >
 assert(body_h >= 20, "Drawer level too low (increase drawer_h)");
 assert(div_slots >= 10 && div_slots <= 20, "div_slots must be between 10 and 20 (at least 10 clamp positions)");
 assert(div_t > 2 * div_grip && div_fit > 0 && div_grip > 0, "Invalid divider thickness or fit (div_t, div_fit, div_grip)");
+assert(div_t > 2 * hex_skin, "Divider too thin for the 1-layer skins on both sides (increase div_t or reduce hex_skin)");
 assert(div_strip_t > 0 && div_strip_w > 0 && div_strip_t < div_depth / 2,
        "Invalid divider clamp strip size (div_strip_t, div_strip_w)");
 assert(div_x(1) - (div_w / 2 + div_strip_w) > dwt + fit &&
@@ -2078,15 +2083,23 @@ module drawer_lid() {
 // The plate spans div_y0 .. div_y1 (ends between the applied clamp strips on the front panel
 // and back wall inner skins, with a small clearance to the skins) and has
 // height div_h with rounded top corners; two feet (div_foot_len x div_foot_h) below the bottom
-// edge sit in the press-fit floor pockets of the drawer bottom. In the drawer it stands
-// vertical (drawer_divider_placed) and splits the interior left/right at one of div_slots positions.
+// edge sit in the press-fit floor pockets of the drawer bottom. Honeycomb core (hex_c / hex_t,
+// hex_border solid border) is cut only through the middle layer, leaving a 1-layer skin on both
+// faces (hex_skin each, independent of drawer_skin). In the drawer it stands vertical
+// (drawer_divider_placed) and splits the interior left/right at one of div_slots positions.
 module divider() {
   rr = 3;
-  linear_extrude(div_t) {
-    polygon(rrect4(div_y0, 0, div_y1, div_h, 0, 0, rr, rr));
-    translate([div_foot_m + div_fit, -div_foot_h]) square([div_foot_len, div_foot_h + 0.01]);
-    translate([body_d - dwt - div_foot_m - div_fit - div_foot_len, -div_foot_h])
-      square([div_foot_len, div_foot_h + 0.01]);
+  hs = hex_skin;
+  difference() {
+    linear_extrude(div_t) {
+      polygon(rrect4(div_y0, 0, div_y1, div_h, 0, 0, rr, rr));
+      translate([div_foot_m + div_fit, -div_foot_h]) square([div_foot_len, div_foot_h + 0.01]);
+      translate([body_d - dwt - div_foot_m - div_fit - div_foot_len, -div_foot_h])
+        square([div_foot_len, div_foot_h + 0.01]);
+    }
+    if (hex_cut)
+      translate([0, 0, hs]) linear_extrude(div_t - 2 * hs)
+        hex_2d(div_y0 + hex_border, div_y1 - hex_border, hex_border, div_h - hex_border);
   }
 }
 
@@ -2404,7 +2417,7 @@ echo(str("Parts list: base plate x1, plate x", drawer_levels, ", rack plate x1, 
 echo(str("Watch holders (optional, 1 each): watch_galaxy_stem + watch_galaxy_plate + watch_galaxy_tray, watch_withings_stem + watch_withings_plate + watch_withings_tray, watch_xplora_stem + watch_xplora_plate + watch_xplora_tray - each with a stem (groove foot 10 x 12 mm, 3 continuous ribs, slim round Ø", watch_col_w, " mm honeycomb stem with a snap pin), a flat carrier disc Ø", watch_plat_d, " mm (snap socket, snap pin, 4 detent nubs) that snaps onto the stem with the platform centre offset ", watch_stem_off, " mm toward the front, tilted by ", watch_tilt, " degrees, and a snap-on rotating adapter tray (Ø", watch_pivot_d, " mm snap socket, 4 spring fingers) with adapter pocket + cable slot",
          watch_row > 0 ? str("; mounted in fin row ", watch_row, " (columns 1, 3, 5 instead of the fin)") : " (watch_row = 0: not mounted)"));
 echo("Grooves: 5 columns x 3 narrow grooves (2.1 mm wide) continuously from left to right - fins/watch holders freely pluggable along x");
-echo(str("Drawer divider: ", div_slots, " positions (applied clamp strip pairs on the inner skin of front panel and back wall with 3 clamp bands each at bottom/middle/top, press-fit floor pockets in the drawer bottom); plate ", div_depth, " x ", div_h, " x ", div_t, " mm, top ", div_top_gap, " mm below the lid legs"));
+echo(str("Drawer divider: ", div_slots, " positions (applied clamp strip pairs on the inner skin of front panel and back wall with 3 clamp bands each at bottom/middle/top, press-fit floor pockets in the drawer bottom); plate ", div_depth, " x ", div_h, " x ", div_t, " mm, sealed honeycomb core with ", hex_skin, " mm skin on both faces, top ", div_top_gap, " mm below the lid legs"));
 echo(str("Cables: USB slots (", usb_slot[0], " x ", usb_slot[1], " mm) front in psu_wall_front, mains cable hole C7 (", c7_slot[0], " x ", c7_slot[1], " mm) back right in psu_wall_back"));
 
 module output() {
