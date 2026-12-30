@@ -24,6 +24,8 @@
                     top face and a locating peg), 3 flat carrier discs (face down, peg recess,
                     snap pin, detent nubs), all for Galaxy Watch 7 / Withings ScanWatch /
                     Xplora Kidzi; plus 3 rotating adapter trays, flat, with adapter pocket + cable slot
+    plate_13.3mf   Drawer divider (flat plate with a sealed honeycomb core and a 1-layer skin on
+                    both faces) + separate handle (two press-fit pegs)
 
   Usage (in the project folder):   pwsh -File .\make_3mf.ps1
   Optional:                        pwsh -File .\make_3mf.ps1 -Open   (opens Bambu Studio directly)

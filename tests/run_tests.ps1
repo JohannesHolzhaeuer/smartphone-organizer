@@ -7,6 +7,8 @@
   engage_base about 1.1 cm^3, engage_stack about 0.7 cm^3, engage_rack about 0.7 cm^3, engage_fin > 0);
   drawer_pushed checks the stop (front panel against the wall front edges, about 3.8 cm^3);
   drawer_stop checks the pull-out stop (catch tabs on the stop blocks, expected > 0);
+  divider_core_hex checks that the divider honeycomb cells are open in the middle core layer (empty), and
+  divider_skin_bottom / divider_skin_top check that both 1-layer skins are closed (expected > 0);
   cable_wall checks that the USB slots of the front wall and the C7 hole of the rear power-supply wall are clear (empty);
   devices checks that the devices (including the wide ones overhanging front/back) do not hit the fins or
   cable holders (empty);
@@ -49,7 +51,7 @@
 param(
   [string]$OpenScad = 'openscad',
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','rack_hex','fins','fin_free','engage_fin',
-                        'drawer','drawer_pushed','drawer_parts','drawer_lid','drawer_divider','drawer_divider_clamp','drawer_handle_fit','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
+                        'drawer','drawer_pushed','drawer_parts','drawer_lid','drawer_divider','drawer_divider_clamp','divider_core_hex','divider_skin_bottom','divider_skin_top','drawer_handle_fit','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
                         'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side','watch_turn','watch_detent','watch_ride','watch_snap','watch_release','watch_stem_fit','watch_stem_snap','watch_stem_release','watch_stem_turn','watch_tray_cable','watch_stem_cable','rack_cable'),
   # Variant: additional -D assignments (comma separated), e.g. 'n_slots=4,slot_4="tablet",n_usb=4'
@@ -67,9 +69,9 @@ New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
 # Declared expectation per test: empty = no overlap, solid = positive engagement volume
 $expectEmpty = @('level1','corners','corners_open','stack','rack','rack_hex','fins','fin_free',
-                 'drawer','drawer_pulled','drawer_parts','drawer_lid','drawer_divider','two_levels',
+                 'drawer','drawer_pulled','drawer_parts','drawer_lid','drawer_divider','divider_core_hex','two_levels',
                  'devices','holder_cable','cable_wall','watch_fit','watch_cases','watch_rack','watch_fins','watch_side_by_side','watch_turn','watch_ride','watch_release','watch_stem_fit','watch_stem_release','watch_tray_cable','watch_stem_cable','rack_cable')
-$expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop','drawer_divider_clamp','drawer_handle_fit',
+$expectSolid = @('engage_base','engage_fin','engage_stack','engage_rack','drawer_pushed','drawer_stop','drawer_divider_clamp','divider_skin_bottom','divider_skin_top','drawer_handle_fit',
                  'holder_pad','pocket_closed','watch_foot','watch_detent','watch_snap','watch_stem_snap','watch_stem_turn')
 $expectations = @{}
 foreach ($t in $expectEmpty) { $expectations[$t] = 'empty' }

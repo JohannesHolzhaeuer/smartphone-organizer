@@ -28,6 +28,8 @@
 //   drawer_divider_clamp  divider pressed into the clamp bands of the applied clamp strips on the
 //                  inner skin of the front panel / back wall and into the floor pockets of the
 //                  drawer bottom (expected > 0)
+//   divider_core_hex  divider honeycomb cell centres through the middle core layer are open (empty)
+//   divider_skin_bottom, divider_skin_top  both 1-layer divider skins are closed at the cell centres (expected > 0)
 //   drawer_handle_fit  handle pegs pressed into the blind press-fit pockets of the front panel
 //                  (expected > 0, small overlap of the press fit)
 //   two_levels     second drawer level: tenons of the walls above in the pockets of the walls below (empty)
@@ -146,6 +148,19 @@ else if (which == "drawer_divider") intersection() {
 else if (which == "drawer_divider_clamp") intersection() {
   drawer_divider_placed();
   union() { drawer_front_placed(); drawer_back_placed(); drawer_bottom_placed(); }
+}
+// Divider honeycomb core: probe cylinders at the cell centres through the middle layer (between
+// the two skins) stay free (empty); the same probes in the bottom and top 1-layer skin hit
+// material (expected > 0 each)
+else if (which == "divider_core_hex" || which == "divider_skin_bottom" || which == "divider_skin_top") {
+  hs = hex_skin;
+  z0 = which == "divider_core_hex" ? hs + 0.05 : which == "divider_skin_bottom" ? 0.03 : div_t - hs + 0.03;
+  z1 = which == "divider_core_hex" ? div_t - hs - 0.05 : which == "divider_skin_bottom" ? 0.03 + hs - 0.06 : div_t - 0.03;
+  intersection() {
+    divider();
+    for (c = hex_centers(div_y0 + hex_border, div_y1 - hex_border, hex_border, div_h - hex_border))
+      translate([c[0], c[1], z0]) cylinder(d = 2, h = z1 - z0, $fn = 12);
+  }
 }
 // Handle pegs pressed into the blind press-fit pockets of the front panel (expected > 0, small
 // overlap of the press fit; the handle body itself stays clear in front of the panel)
