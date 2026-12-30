@@ -24,6 +24,9 @@
 //                  stop blocks (expected > 0, otherwise the pull-out stop is missing)
 //   drawer_parts   drawer parts against each other (empty)
 //   drawer_lid     open lid channel over the side and back wall tops (empty)
+//   drawer_divider drawer divider at all positions (1 .. div_slots) against the side walls and the lid (empty)
+//   drawer_divider_clamp  divider pressed into the clamp bands of the front panel / back wall grooves
+//                  and into the floor pockets of the drawer bottom (expected > 0, about 7 mm^3)
 //   two_levels     second drawer level: tenons of the walls above in the pockets of the walls below (empty)
 //   engage_stack   tenon volume of the power-supply walls under the power-supply plate, in the pockets of the
 //                  drawer box walls below (expected approx. 0.7 cm^3, narrow tenons)
@@ -128,6 +131,17 @@ else if (which == "drawer_parts") intersection() {
 else if (which == "drawer_lid") intersection() {
   drawer_lid_placed();
   union() { drawer_left_placed(); drawer_right_placed(); drawer_back_placed(); }
+}
+// Divider at every position (1 .. div_slots): clears the side walls and stays below the lid legs (empty)
+else if (which == "drawer_divider") intersection() {
+  union() { for (k = [1 : div_slots]) drawer_divider_placed(0, k); }
+  union() { drawer_left_placed(); drawer_right_placed(); drawer_lid_placed(); }
+}
+// Divider clamp: press fit in the three clamp bands of the front panel and back wall grooves
+// and in the floor pockets (feet) of the drawer bottom (expected > 0, about 7 mm^3)
+else if (which == "drawer_divider_clamp") intersection() {
+  drawer_divider_placed();
+  union() { drawer_front_placed(); drawer_back_placed(); drawer_bottom_placed(); }
 }
 // at the stop (pulled out stop_travel): free - the catch tabs only touch the stop blocks
 else if (which == "drawer_pulled") intersection() { drawer_at(-(panel_t - rim_w) - stop_travel); union() { lv_drawer_plate(); lv_drawer_walls(); } }
