@@ -25,8 +25,11 @@
 //   drawer_parts   drawer parts against each other (empty)
 //   drawer_lid     open lid channel over the side and back wall tops (empty)
 //   drawer_divider drawer divider at all positions (1 .. div_slots) against the side walls and the lid (empty)
-//   drawer_divider_clamp  divider pressed into the clamp bands of the front panel / back wall grooves
-//                  and into the floor pockets of the drawer bottom (expected > 0, about 7 mm^3)
+//   drawer_divider_clamp  divider pressed into the clamp bands of the applied clamp strips on the
+//                  inner skin of the front panel / back wall and into the floor pockets of the
+//                  drawer bottom (expected > 0)
+//   drawer_handle_fit  handle pegs pressed into the blind press-fit pockets of the front panel
+//                  (expected > 0, small overlap of the press fit)
 //   two_levels     second drawer level: tenons of the walls above in the pockets of the walls below (empty)
 //   engage_stack   tenon volume of the power-supply walls under the power-supply plate, in the pockets of the
 //                  drawer box walls below (expected approx. 0.7 cm^3, narrow tenons)
@@ -137,11 +140,18 @@ else if (which == "drawer_divider") intersection() {
   union() { for (k = [1 : div_slots]) drawer_divider_placed(0, k); }
   union() { drawer_left_placed(); drawer_right_placed(); drawer_lid_placed(); }
 }
-// Divider clamp: press fit in the three clamp bands of the front panel and back wall grooves
-// and in the floor pockets (feet) of the drawer bottom (expected > 0, about 7 mm^3)
+// Divider clamp: press fit in the three clamp bands of the applied clamp strips on the inner
+// skin of the front panel and back wall, and in the floor pockets (feet) of the drawer bottom
+// (expected > 0)
 else if (which == "drawer_divider_clamp") intersection() {
   drawer_divider_placed();
   union() { drawer_front_placed(); drawer_back_placed(); drawer_bottom_placed(); }
+}
+// Handle pegs pressed into the blind press-fit pockets of the front panel (expected > 0, small
+// overlap of the press fit; the handle body itself stays clear in front of the panel)
+else if (which == "drawer_handle_fit") intersection() {
+  drawer_handle_placed();
+  drawer_front_placed();
 }
 // at the stop (pulled out stop_travel): free - the catch tabs only touch the stop blocks
 else if (which == "drawer_pulled") intersection() { drawer_at(-(panel_t - rim_w) - stop_travel); union() { lv_drawer_plate(); lv_drawer_walls(); } }

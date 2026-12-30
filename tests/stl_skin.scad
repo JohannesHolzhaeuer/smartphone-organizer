@@ -6,20 +6,21 @@
 // Probe window: tall walls (box, drawer) y 25..55 - away from the stop block (y <= 20) and
 // rail (y >= 56); power-supply walls (48 mm high, honeycomb area y 3..45) y 12..28 - on the
 // front wall (elongated USB slots) the window lies between the slot rows and the edges.
-// Print orientation (v6.6): skin at the BOTTOM (print bed) for plate, drawer_bottom, drawer_front, drawer_side,
-// drawer_side_r, drawer_back (rebate ends float above the bed - supports needed), psu_wall_front,
-// psu_wall_back, psu_wall_side as well as wall_side/wall_side_r without
+// Print orientation: skin at the BOTTOM (print bed) for plate, drawer_bottom, drawer_side,
+// drawer_side_r, psu_wall_front, psu_wall_back, psu_wall_side as well as wall_side/wall_side_r without
 // rail and stop (flipped, see organizer.scad "print orientation with the honeycomb skin on the print bed");
-// skin at the TOP for wall_back (blade notch inside), rack_plate (corner blocks),
+// skin at the TOP for drawer_front and drawer_back (outer face on the bed: honeycomb -> skin ->
+// applied clamp strips, no supports), wall_back (blade notch inside), rack_plate (corner blocks),
 // fin/fin_rear (cable holder) and wall_side/wall_side_r with rail.
 //   openscad --render -D part_file="drawer_bottom" -D seite="top" -o out.stl stl_skin.scad
-part_file = "drawer_bottom";   // plate, drawer_bottom, drawer_side, drawer_side_r, drawer_back, wall_side, wall_side_r, wall_back, psu_wall_front, psu_wall_back, psu_wall_side
+part_file = "drawer_bottom";   // plate, drawer_bottom, drawer_front, drawer_back, drawer_side, drawer_side_r, wall_side, wall_side_r, wall_back, psu_wall_front, psu_wall_back, psu_wall_side
 seite = "top";                 // top = top surface in print orientation, bottom = underside (print bed), mid = mid position (reference: webs only)
 no_output = 1;
 include <../organizer.scad>
 
 t = part_file == "plate" ? plate_t
   : part_file == "drawer_bottom" ? dt
+  : part_file == "drawer_front" ? panel_t
   : (part_file == "drawer_side" || part_file == "drawer_side_r" || part_file == "drawer_back") ? dwt : wall;
 z = seite == "top" ? t - 0.18 : seite == "mid" ? t / 2 - 0.075 : 0.03;
 is_psu = part_file == "psu_wall_front" || part_file == "psu_wall_back" || part_file == "psu_wall_side";
